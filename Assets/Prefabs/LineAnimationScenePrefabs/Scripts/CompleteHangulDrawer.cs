@@ -8,6 +8,7 @@ public class CompleteHangulDrawer : MonoBehaviour
     public class Stroke
     {
         public Vector3[] points;
+        public float drawDuration = 0.5f;
         public float drawDelay = 2f; // Time to wait before drawing this stroke
         public bool isCircle = false; // Flag to indicate if this stroke is a circle/arc
         public CircleData circleData; // Only used if isCircle is true
@@ -27,7 +28,7 @@ public class CompleteHangulDrawer : MonoBehaviour
     }
 
     public List<Stroke> strokes = new List<Stroke>();
-    public float drawDuration = 0.5f; // Time to draw each stroke
+
     public Color lineColor = Color.black;
     public float lineWidth = 0.01f;
     public Material lineMaterial;
@@ -115,7 +116,7 @@ public class CompleteHangulDrawer : MonoBehaviour
         lineRenderer.SetPosition(1, firstPoint); // Start with both at the same position
 
         // Animate the drawing segment by segment
-        float pointDuration = drawDuration / segments;
+        float pointDuration = stroke.drawDuration / segments;
 
         // Animate the first segment
         float segmentStartTime = Time.time;
@@ -194,7 +195,7 @@ public class CompleteHangulDrawer : MonoBehaviour
 
         // Animate the line point by point
         float startTime = Time.time;
-        float pointDuration = drawDuration / (stroke.points.Length - 1);
+        float pointDuration = stroke.drawDuration / (stroke.points.Length - 1);
 
         for (int targetPoint = 1; targetPoint < stroke.points.Length; targetPoint++)
         {
