@@ -1,5 +1,6 @@
 {
     "name": "LeanGUI",
+    "rootNamespace": "",
     "references": [
         "LeanCommon",
         "LeanTransition",

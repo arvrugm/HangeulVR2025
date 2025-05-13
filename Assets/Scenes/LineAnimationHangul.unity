@@ -5654,7 +5654,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2059332785}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 2b1372349c7bd4acab1626795ac65b70, type: 3}
   m_Name: 
@@ -5663,36 +5663,35 @@ MonoBehaviour:
   - points:
     - {x: 0, y: 5, z: 10}
     - {x: 0, y: 0, z: 10}
+    drawDuration: 2
     drawDelay: 0
-    drawDuration: 1
     isCircle: 0
-    directionGuidance:
-      guidePoints:
-      - {x: 0, y: 5, z: 10}
-      - {x: 0, y: 0, z: 10}
-      arrowSize: 1
-      guideColor: {r: 0, g: 0, b: 0, a: 0}
-      guideWidth: 1
-      fadeDelay: 1
-      fadeDuration: 1
-      showBeforeStroke: 0
+    circleData:
+      center: {x: 0, y: 0, z: 0}
+      radiusX: 0.2
+      radiusY: 0.3
+      startAngle: 0
+      endAngle: 360
+      segments: 36
   - points: []
+    drawDuration: 2
     drawDelay: 0
-    drawDuration: 0
-    isCircle: 0
-    directionGuidance:
-      guidePoints: []
-      arrowSize: 0
-      guideColor: {r: 0, g: 0, b: 0, a: 0}
-      guideWidth: 0
-      fadeDelay: 0
-      fadeDuration: 0
-      showBeforeStroke: 0
+    isCircle: 1
+    circleData:
+      center: {x: 0, y: 5, z: 10}
+      radiusX: 2
+      radiusY: 2
+      startAngle: 0
+      endAngle: 360
+      segments: 36
   lineColor: {r: 0, g: 0, b: 0, a: 1}
-  lineWidth: 0.01
-  lineMaterial: {fileID: 0}
+  lineWidth: 0.2
+  lineMaterial: {fileID: 10306, guid: 0000000000000000f000000000000000, type: 0}
   cornerVertices: 2
   endCapVertices: 2
+  arrowPrefab: {fileID: 0}
+  arrowSize: 2
+  arrowColor: {r: 1, g: 0, b: 0, a: 1}
 --- !u!114 &2059332790
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5700,7 +5699,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2059332785}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: db95e746e3183428983a06bf214ca856, type: 3}
   m_Name: 
