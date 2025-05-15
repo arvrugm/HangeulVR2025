@@ -1,29 +1,27 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-
+public class Stroke
+{
+    public Vector3[] points;
+    public float drawDuration = 0.5f;
+    public float drawDelay = 2f;
+    public bool isCircle = false;
+    public CircleData circleData;
+}
+public class CircleData
+{
+    public Vector3 center = Vector3.zero;
+    public float radiusX = 0.2f;
+    public float radiusY = 0.3f;
+    public float startAngle = 0f;
+    public float endAngle = 360f;
+    public int segments = 36;
+}
 public class HangulDrawerWithGuidence : MonoBehaviour
 {
-    [System.Serializable]
-    public class Stroke
-    {
-        public Vector3[] points;
-        public float drawDuration = 0.5f;
-        public float drawDelay = 2f;
-        public bool isCircle = false;
-        public CircleData circleData;
-    }
 
-    [System.Serializable]
-    public class CircleData
-    {
-        public Vector3 center = Vector3.zero;
-        public float radiusX = 0.2f;
-        public float radiusY = 0.3f;
-        public float startAngle = 0f;
-        public float endAngle = 360f;
-        public int segments = 36;
-    }
+
 
     public List<Stroke> strokes = new List<Stroke>();
 
@@ -39,14 +37,27 @@ public class HangulDrawerWithGuidence : MonoBehaviour
     public float arrowSize = 0.1f;
     public Color arrowColor = Color.red;
 
-    void Start()
+    // void Start()
+    // {
+    //     // Create arrow if not assigned
+    //     EnsureArrowPrefab();
+    //     StartCoroutine(DrawHangulCharacter());
+    // }
+
+
+    public void PlayHanguel(List<Stroke> strokesParams)
     {
-        // Create arrow if not assigned
+        strokes = strokesParams;
         EnsureArrowPrefab();
         StartCoroutine(DrawHangulCharacter());
+
     }
 
-    void EnsureArrowPrefab()
+    public void Halo() { }
+
+
+
+    private void EnsureArrowPrefab()
     {
         if (arrowPrefab == null)
         {
@@ -85,7 +96,7 @@ public class HangulDrawerWithGuidence : MonoBehaviour
         }
     }
 
-    IEnumerator DrawHangulCharacter()
+    private IEnumerator DrawHangulCharacter()
     {
         foreach (Stroke stroke in strokes)
         {
@@ -104,7 +115,7 @@ public class HangulDrawerWithGuidence : MonoBehaviour
     }
 
     // Draw a circle stroke
-    IEnumerator DrawCircleStroke(Stroke stroke)
+    private IEnumerator DrawCircleStroke(Stroke stroke)
     {
         // Create arrow if it doesn't exist
         CreateDrawingArrow();
@@ -206,7 +217,7 @@ public class HangulDrawerWithGuidence : MonoBehaviour
     }
 
     // Draw a line stroke
-    IEnumerator DrawLineStroke(Stroke stroke)
+    private IEnumerator DrawLineStroke(Stroke stroke)
     {
         // Create arrow if it doesn't exist
         CreateDrawingArrow();
@@ -291,7 +302,7 @@ public class HangulDrawerWithGuidence : MonoBehaviour
     }
 
     // Remove the arrow
-    void DestroyArrow()
+    private void DestroyArrow()
     {
         if (currentArrow != null)
         {
@@ -301,7 +312,7 @@ public class HangulDrawerWithGuidence : MonoBehaviour
     }
 
     // Update the arrow position and rotation
-    void UpdateArrowPosition(Vector3 position, Vector3 direction)
+    private void UpdateArrowPosition(Vector3 position, Vector3 direction)
     {
         if (currentArrow != null)
         {
@@ -319,8 +330,8 @@ public class HangulDrawerWithGuidence : MonoBehaviour
                 Vector3 perpendicularDirection = new Vector3(-normalizedDirection.y, normalizedDirection.x, 0).normalized;
 
                 // Parameters for positioning adjustments
-                float forwardOffset = 0.35f;  // How far ahead/behind the arrow is (+ is ahead, - is behind)
-                float sideShift = 0.18f;      // How far to the side the arrow is (+ is right, - is left)
+                float forwardOffset = 0.1f;  // How far ahead/behind the arrow is (+ is ahead, - is behind)
+                float sideShift = 0.0515f;      // How far to the side the arrow is (+ is right, - is left)
 
                 // Calculate final position with both offsets
                 Vector3 offsetPosition = position
