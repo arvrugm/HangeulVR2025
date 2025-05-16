@@ -76,7 +76,100 @@ public class HangulDrawerWithGuidence : MonoBehaviour
 
     }
 
-    public void Halo() { }
+    public void TestPlayHanguel()
+    {
+
+        List<Stroke> myStrokes = new List<Stroke>()
+        {
+
+        };
+
+
+
+        ClearAllStrokes();
+        strokes = CreateVowel_RE();
+        EnsureArrowPrefab();
+        StartCoroutine(DrawHangulCharacter());
+    }
+
+    List<Stroke> Konsonan_Silent()
+    {
+
+        HangulData a = new HangulData(
+                   "ㅇ",
+                   "Resources/Hanguel/Sounds/o.wav",
+                   "Resources/Hanguel/Images/o.png",
+                   5);
+        List<Stroke> listStroke = new List<Stroke>(){
+         new Stroke()
+        {
+
+            drawDuration = 2f,
+            drawDelay = .3f,
+            isCircle = true,
+            circleData = new CircleData(){
+                center = new Vector3(0,1, 3.2f),
+                radiusX = 0.29f,
+                radiusY = 0.28f,
+                startAngle = 0f,
+                endAngle = 360f,
+                segments = 36,
+            }
+        }
+        };
+        return listStroke;
+    }
+
+
+
+    List<Stroke> CreateVowel_RE()
+    {
+
+        HangulData a = new HangulData(
+                   "ㅇ",
+                   "Resources/Hanguel/Sounds/o.wav",
+                   "Resources/Hanguel/Images/o.png",
+                   5);
+        List<Stroke> listStroke = new List<Stroke>(){
+           new Stroke()
+        {
+            points = new Vector3[] { new Vector3(-0.285f, 1.3f, 3.2f), new Vector3(0.285f, 1.3f, 3.2f) },
+            drawDuration = 1f,
+            drawDelay = .3f,
+            isCircle = false
+        },
+        new Stroke()
+        {
+            points = new Vector3[] { new Vector3(0.285f, 1.3f, 3.2f), new Vector3(0.285f, 1.075f, 3.2f) },
+            drawDuration = 1f,
+            drawDelay = 0f,
+            isCircle = false,
+        },
+            new Stroke()
+        {
+            points = new Vector3[] { new Vector3(-0.285f, 1.075f, 3.2f), new Vector3(0.285f, 1.075f, 3.2f) },
+            drawDuration = 1f,
+            drawDelay = .2f,
+            isCircle = false
+        },
+        new Stroke()
+        {
+            points = new Vector3[] { new Vector3(-0.285f, 1.075f, 3.2f), new Vector3(-0.285f, 0.85f, 3.2f) },
+            drawDuration = 1f,
+            drawDelay = .2f,
+            isCircle = false
+        },
+        new Stroke()
+        {
+            points = new Vector3[] { new Vector3(-0.285f, 0.85f, 3.2f), new Vector3(0.285f, 0.85f, 3.2f) },
+            drawDuration = 1f,
+            drawDelay = 0f,
+            isCircle = false,
+        }
+
+       };
+        return listStroke;
+    }
 
 
 

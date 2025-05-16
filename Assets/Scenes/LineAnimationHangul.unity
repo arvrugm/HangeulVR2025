@@ -4624,6 +4624,7 @@ GameObject:
   - component: {fileID: 939371393}
   - component: {fileID: 939371392}
   - component: {fileID: 939371391}
+  - component: {fileID: 939371397}
   m_Layer: 5
   m_Name: RightModal
   m_TagString: Untagged
@@ -4734,7 +4735,7 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 939371390}
   m_LocalRotation: {x: -0.14356609, y: 0.17249429, z: -0.017791105, w: 0.97432953}
-  m_LocalPosition: {x: 0, y: 0, z: 2.97}
+  m_LocalPosition: {x: 0, y: 0, z: 3.46}
   m_LocalScale: {x: 0.011487774, y: 0.029340584, z: 0.01966}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -4743,9 +4744,21 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: -15.88, y: 20.78, z: -5.022}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 3.89, y: 2.99}
+  m_AnchoredPosition: {x: 2.5, y: 3.11}
   m_SizeDelta: {x: 150, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!225 &939371397
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 939371390}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &957705968
 GameObject:
   m_ObjectHideFlags: 0
@@ -6393,6 +6406,11 @@ MonoBehaviour:
     mengumpulkan koin untuk masuk ke level berikutnya.<br><br><color=red><b>Penting</b></color>
     : Penulisan karakter Hanguel sangat memperhatikan urutan dan arah penulisannya'
   - Anda telah menyelesaikan Pembelajaran bagian vowel
+  - "Selamat datang di Pembelajaran konsonan satu. Teman-teman, di ruangan ini kita
+    akan belajar lima\_ konsonan. Jika Anda menekan tombol di depan, akan terdengar
+    cara pelafalan dan akan terlihat cara penulisannya. Silakan tekan tombol satu
+    per satu. Kita bisa belajar Hangeul sambil mengumpulkan koin untuk masuk ke level
+    berikutnya"
   fadeMode: 0
   fadeLastLine: 1
   delayBeforeFadeOut: 1
@@ -6585,6 +6603,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   canvasRect: {fileID: 1247360532}
+  rightModalCanvasGroup: {fileID: 0}
   titleTMP: {fileID: 0}
   subtitleTMP: {fileID: 0}
   tmpTextButton: {fileID: 0}
@@ -7453,6 +7472,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   canvasRect: {fileID: 1492093385}
+  rightModalCanvasGroup: {fileID: 939371397}
   titleTMP: {fileID: 274048113}
   subtitleTMP: {fileID: 1511854837}
   tmpTextButton: {fileID: 129611619}

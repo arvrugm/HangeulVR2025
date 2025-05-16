@@ -23,6 +23,8 @@ public class GameManager : MonoBehaviour
     public List<List<HangulData>> listOfListHangulData = new List<List<HangulData>>();
 
     public List<HangulData> listOfHangulVowelData = new List<HangulData>();
+    public List<HangulData> listOfHangulKonsonanData = new List<HangulData>();
+
 
     // Awake is called when the script instance is being loaded
     private void Awake()
@@ -171,6 +173,17 @@ public class GameManager : MonoBehaviour
     {
         // Create basic vowels (모음)
         CreateBasicVowelData();
+        CreateBasilKonsonanData();
+    }
+
+    void CreateBasilKonsonanData()
+    {
+        CreateKonsonan_Silent();
+        CreateKonsonan_GE();
+        CreateKonsonan_NE();
+        CreateKonsonan_DE();
+        CreateKonsonan_RE();
+        listOfListHangulData.Add(listOfHangulKonsonanData);
     }
 
     void CreateBasicVowelData()
@@ -197,7 +210,7 @@ public class GameManager : MonoBehaviour
         {
             points = new Vector3[] { new Vector3(0, 1.3f, 3.2f), new Vector3(0, 0.5f, 3.2f) },
             drawDuration = 1f,
-            drawDelay = 1f,
+            drawDelay = .3f,
             isCircle = false
         },
         new Stroke()
@@ -224,7 +237,7 @@ public class GameManager : MonoBehaviour
         {
             points = new Vector3[] { new Vector3(0, 1.3f, 3.2f), new Vector3(0, 0.5f, 3.2f) },
             drawDuration = 1f,
-            drawDelay = 1f,
+            drawDelay = .3f,
             isCircle = false
         },
         new Stroke()
@@ -252,7 +265,7 @@ public class GameManager : MonoBehaviour
         {
             points = new Vector3[] { new Vector3(0, 1.3f, 3.2f), new Vector3(0, 0.9f, 3.2f) },
             drawDuration = 1f,
-            drawDelay = 1f,
+            drawDelay = .3f,
             isCircle = false
         },
         new Stroke()
@@ -280,7 +293,7 @@ public class GameManager : MonoBehaviour
         {
             points = new Vector3[] { new Vector3(-0.4f, 0.9f, 3.2f), new Vector3(0.4f, 0.9f, 3.2f) },
             drawDuration = 1f,
-            drawDelay = 0f,
+            drawDelay = .3f,
             isCircle = false,
         },
         new Stroke()
@@ -309,7 +322,7 @@ public class GameManager : MonoBehaviour
         {
             points = new Vector3[] { new Vector3(-0.4f, 0.9f, 3.2f), new Vector3(0.4f, 0.9f, 3.2f) },
             drawDuration = 1f,
-            drawDelay = 0f,
+            drawDelay = .3f,
             isCircle = false,
         },
         };
@@ -330,7 +343,7 @@ public class GameManager : MonoBehaviour
         {
             points = new Vector3[] { new Vector3(0, 1.3f, 3.2f), new Vector3(0, 0.5f, 3.2f) },
             drawDuration = 1f,
-            drawDelay = 1f,
+            drawDelay = .3f,
             isCircle = false
         },
         };
@@ -339,6 +352,176 @@ public class GameManager : MonoBehaviour
         listOfHangulVowelData.Add(a);
     }
 
+
+    void CreateKonsonan_Silent()
+    {
+
+        HangulData a = new HangulData(
+                   "ㅇ",
+                   "Resources/Hanguel/Sounds/o.wav",
+                   "Resources/Hanguel/Images/o.png",
+                   5);
+        List<Stroke> listStroke = new List<Stroke>(){
+         new Stroke()
+        {
+
+            drawDuration = 2f,
+            drawDelay = .3f,
+            isCircle = true,
+            circleData = new CircleData(){
+                center = new Vector3(0,1, 3.2f),
+                radiusX = 0.29f,
+                radiusY = 0.28f,
+                startAngle = 0f,
+                endAngle = 360f,
+                segments = 36,
+            }
+        }
+        };
+        a.strokes = listStroke;
+        listOfHangulKonsonanData.Add(a);
+    }
+
+    void CreateKonsonan_GE()
+    {
+
+        HangulData a = new HangulData(
+                   "ㅇ",
+                   "Resources/Hanguel/Sounds/o.wav",
+                   "Resources/Hanguel/Images/o.png",
+                   5);
+        List<Stroke> listStroke = new List<Stroke>(){
+        new Stroke()
+        {
+            points = new Vector3[] { new Vector3(-0.285f, 1.3f, 3.2f), new Vector3(0.285f, 1.3f, 3.2f) },
+            drawDuration = 1f,
+            drawDelay = .3f,
+            isCircle = false
+        },
+        new Stroke()
+        {
+            points = new Vector3[] { new Vector3(0.285f, 1.3f, 3.2f), new Vector3(0.285f, 0.85f, 3.2f) },
+            drawDuration = 1f,
+            drawDelay = 0f,
+            isCircle = false,
+        }
+       };
+        a.strokes = listStroke;
+        listOfHangulKonsonanData.Add(a);
+    }
+
+    void CreateKonsonan_NE()
+    {
+
+        HangulData a = new HangulData(
+                   "ㅇ",
+                   "Resources/Hanguel/Sounds/o.wav",
+                   "Resources/Hanguel/Images/o.png",
+                   5);
+        List<Stroke> listStroke = new List<Stroke>(){
+        new Stroke()
+        {
+            points = new Vector3[] { new Vector3(-0.285f, 1.3f, 3.2f), new Vector3(-0.285f, 0.85f, 3.2f) },
+            drawDuration = 1f,
+            drawDelay = .3f,
+            isCircle = false
+        },
+        new Stroke()
+        {
+            points = new Vector3[] { new Vector3(-0.285f, 0.85f, 3.2f), new Vector3(0.285f, 0.85f, 3.2f) },
+            drawDuration = 1f,
+            drawDelay = 0f,
+            isCircle = false,
+        }
+       };
+        a.strokes = listStroke;
+        listOfHangulKonsonanData.Add(a);
+    }
+
+    void CreateKonsonan_DE()
+    {
+
+        HangulData a = new HangulData(
+                   "ㅇ",
+                   "Resources/Hanguel/Sounds/o.wav",
+                   "Resources/Hanguel/Images/o.png",
+                   5);
+        List<Stroke> listStroke = new List<Stroke>(){
+            new Stroke()
+        {
+            points = new Vector3[] { new Vector3(-0.285f, 1.3f, 3.2f), new Vector3(0.285f, 1.3f, 3.2f) },
+            drawDuration = 1f,
+            drawDelay = .3f,
+            isCircle = false
+        },
+        new Stroke()
+        {
+            points = new Vector3[] { new Vector3(-0.285f, 1.3f, 3.2f), new Vector3(-0.285f, 0.85f, 3.2f) },
+            drawDuration = 1f,
+            drawDelay = .2f,
+            isCircle = false
+        },
+        new Stroke()
+        {
+            points = new Vector3[] { new Vector3(-0.285f, 0.85f, 3.2f), new Vector3(0.285f, 0.85f, 3.2f) },
+            drawDuration = 1f,
+            drawDelay = 0f,
+            isCircle = false,
+        }
+       };
+        a.strokes = listStroke;
+        listOfHangulKonsonanData.Add(a);
+    }
+
+    void CreateKonsonan_RE()
+    {
+
+        HangulData a = new HangulData(
+                   "ㅇ",
+                   "Resources/Hanguel/Sounds/o.wav",
+                   "Resources/Hanguel/Images/o.png",
+                   5);
+        List<Stroke> listStroke = new List<Stroke>(){
+           new Stroke()
+        {
+            points = new Vector3[] { new Vector3(-0.285f, 1.3f, 3.2f), new Vector3(0.285f, 1.3f, 3.2f) },
+            drawDuration = 1f,
+            drawDelay = .3f,
+            isCircle = false
+        },
+        new Stroke()
+        {
+            points = new Vector3[] { new Vector3(0.285f, 1.3f, 3.2f), new Vector3(0.285f, 1.075f, 3.2f) },
+            drawDuration = 1f,
+            drawDelay = 0f,
+            isCircle = false,
+        },
+            new Stroke()
+        {
+            points = new Vector3[] { new Vector3(-0.285f, 1.075f, 3.2f), new Vector3(0.285f, 1.075f, 3.2f) },
+            drawDuration = 1f,
+            drawDelay = .2f,
+            isCircle = false
+        },
+        new Stroke()
+        {
+            points = new Vector3[] { new Vector3(-0.285f, 1.075f, 3.2f), new Vector3(-0.285f, 0.85f, 3.2f) },
+            drawDuration = 1f,
+            drawDelay = .2f,
+            isCircle = false
+        },
+        new Stroke()
+        {
+            points = new Vector3[] { new Vector3(-0.285f, 0.85f, 3.2f), new Vector3(0.285f, 0.85f, 3.2f) },
+            drawDuration = 1f,
+            drawDelay = 0f,
+            isCircle = false,
+        }
+
+       };
+        a.strokes = listStroke;
+        listOfHangulKonsonanData.Add(a);
+    }
 }
 
 
