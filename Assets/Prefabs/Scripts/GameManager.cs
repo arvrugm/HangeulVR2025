@@ -11,6 +11,7 @@ public class GameManager : MonoBehaviour
     // Current game state
     public enum GameState { Menu, Playing, Paused, GameOver }
     public GameState currentState = GameState.Menu;
+
     // private PersistentXRManager xrManager;
 
     // Scene loading settings
@@ -19,6 +20,9 @@ public class GameManager : MonoBehaviour
 
     // Track loaded scenes
     private List<string> loadedScenes = new List<string>();
+    public List<List<HangulData>> listOfListHangulData = new List<List<HangulData>>();
+
+    public List<HangulData> listOfHangulVowelData = new List<HangulData>();
 
     // Awake is called when the script instance is being loaded
     private void Awake()
@@ -33,7 +37,11 @@ public class GameManager : MonoBehaviour
         {
             Destroy(gameObject);
         }
+        InitializeHangulData();
     }
+
+
+
 
 
 
@@ -158,5 +166,234 @@ public class GameManager : MonoBehaviour
         }
     }
 
+
+    void InitializeHangulData()
+    {
+        // Create basic vowels (모음)
+        CreateBasicVowelData();
+    }
+
+    void CreateBasicVowelData()
+    {
+        CreateVowel_A();
+        CreateVowel_EO();
+        CreateVowel_O();
+        CreateVowel_U();
+        CreateVowel_EU();
+        CreateVowel_I();
+        listOfListHangulData.Add(listOfHangulVowelData);
+    }
+
+
+    void CreateVowel_A()
+    {
+        HangulData a = new HangulData(
+            "ㅏ",
+            "Resources/Hanguel/Sounds/a.wav",
+            "Resources/Hanguel/Images/a.png",
+            5);
+        List<Stroke> listStroke = new List<Stroke>(){
+             new Stroke()
+        {
+            points = new Vector3[] { new Vector3(0, 1.3f, 3.2f), new Vector3(0, 0.5f, 3.2f) },
+            drawDuration = 1f,
+            drawDelay = 1f,
+            isCircle = false
+        },
+        new Stroke()
+        {
+            points = new Vector3[] { new Vector3(0, 0.9f, 3.2f), new Vector3(0.12f, 0.9f, 3.2f) },
+            drawDuration = 1f,
+            drawDelay = 0f,
+            isCircle = false,
+        }
+        };
+        a.strokes = listStroke;
+
+        listOfHangulVowelData.Add(a);
+    }
+    void CreateVowel_EO()
+    {
+        HangulData a = new HangulData(
+            "ㅓ",
+            "Resources/Hanguel/Sounds/eo.wav",
+            "Resources/Hanguel/Images/eo.png",
+            5);
+        List<Stroke> listStroke = new List<Stroke>(){
+        new Stroke()
+        {
+            points = new Vector3[] { new Vector3(0, 1.3f, 3.2f), new Vector3(0, 0.5f, 3.2f) },
+            drawDuration = 1f,
+            drawDelay = 1f,
+            isCircle = false
+        },
+        new Stroke()
+        {
+            points = new Vector3[] { new Vector3(-0.12f, 0.9f, 3.2f), new Vector3(0, 0.9f, 3.2f) },
+            drawDuration = 1f,
+            drawDelay = 0f,
+            isCircle = false,
+        }
+        };
+        a.strokes = listStroke;
+
+        listOfHangulVowelData.Add(a);
+    }
+
+    void CreateVowel_O()
+    {
+        HangulData a = new HangulData(
+            "ㅗ",
+            "Resources/Hanguel/Sounds/o.wav",
+            "Resources/Hanguel/Images/o.png",
+            5);
+        List<Stroke> listStroke = new List<Stroke>(){
+         new Stroke()
+        {
+            points = new Vector3[] { new Vector3(0, 1.3f, 3.2f), new Vector3(0, 0.9f, 3.2f) },
+            drawDuration = 1f,
+            drawDelay = 1f,
+            isCircle = false
+        },
+        new Stroke()
+        {
+            points = new Vector3[] { new Vector3(-0.4f, 0.9f, 3.2f), new Vector3(0.4f, 0.9f, 3.2f) },
+            drawDuration = 1f,
+            drawDelay = 0f,
+            isCircle = false,
+        }
+        };
+        a.strokes = listStroke;
+
+        listOfHangulVowelData.Add(a);
+    }
+
+    void CreateVowel_U()
+    {
+        HangulData a = new HangulData(
+            "ㅜ",
+            "Resources/Hanguel/Sounds/u.wav",
+            "Resources/Hanguel/Images/u.png",
+            5);
+        List<Stroke> listStroke = new List<Stroke>(){
+         new Stroke()
+        {
+            points = new Vector3[] { new Vector3(-0.4f, 0.9f, 3.2f), new Vector3(0.4f, 0.9f, 3.2f) },
+            drawDuration = 1f,
+            drawDelay = 0f,
+            isCircle = false,
+        },
+        new Stroke()
+        {
+            points = new Vector3[] { new Vector3(0, 0.9f, 3.2f), new Vector3(0, 0.5f, 3.2f) },
+            drawDuration = 1f,
+            drawDelay = 0f,
+            isCircle = false,
+        }
+        };
+        a.strokes = listStroke;
+
+        listOfHangulVowelData.Add(a);
+    }
+
+
+    void CreateVowel_EU()
+    {
+        HangulData a = new HangulData(
+            "ㅡ",
+            "Resources/Hanguel/Sounds/eu.wav",
+            "Resources/Hanguel/Images/eu.png",
+            5);
+        List<Stroke> listStroke = new List<Stroke>(){
+         new Stroke()
+        {
+            points = new Vector3[] { new Vector3(-0.4f, 0.9f, 3.2f), new Vector3(0.4f, 0.9f, 3.2f) },
+            drawDuration = 1f,
+            drawDelay = 0f,
+            isCircle = false,
+        },
+        };
+        a.strokes = listStroke;
+
+        listOfHangulVowelData.Add(a);
+    }
+
+    void CreateVowel_I()
+    {
+        HangulData a = new HangulData(
+            "ㅣ",
+            "Resources/Hanguel/Sounds/i.wav",
+            "Resources/Hanguel/Images/i.png",
+            5);
+        List<Stroke> listStroke = new List<Stroke>(){
+        new Stroke()
+        {
+            points = new Vector3[] { new Vector3(0, 1.3f, 3.2f), new Vector3(0, 0.5f, 3.2f) },
+            drawDuration = 1f,
+            drawDelay = 1f,
+            isCircle = false
+        },
+        };
+        a.strokes = listStroke;
+
+        listOfHangulVowelData.Add(a);
+    }
+
+}
+
+
+public class Stroke
+{
+    public Vector3[] points;
+    public float drawDuration = 0.5f;
+    public float drawDelay = 2f;
+    public bool isCircle = false;
+    public CircleData circleData;
+}
+
+// The existing CircleData class you provided
+
+public class CircleData
+{
+    public Vector3 center = Vector3.zero;
+    public float radiusX = 0.2f;
+    public float radiusY = 0.3f;
+    public float startAngle = 0f;
+    public float endAngle = 360f;
+    public int segments = 36;
+}
+
+
+public class HangulData
+{
+    // Character information
+    public string hangulWord;
+    public string soundPath;
+    public string imagePath;
+    public bool isLearned;
+    public int coinBonus;
+    public Vector2 imageSize;
+    public List<Stroke> strokes = new List<Stroke>();
+
+    // Constructor with required fields
+    public HangulData(string hangulWord, string soundPath, string imagePath, int coinBonus = 10, Vector2 imageSize = new Vector2())
+    {
+        this.hangulWord = hangulWord;
+        this.soundPath = soundPath;
+        this.imagePath = imagePath;
+        this.isLearned = false;
+        this.coinBonus = coinBonus;
+        this.imageSize = imageSize;
+    }
+
+    public int MarkAsLearned()
+    {
+        if (!isLearned)
+        {
+            isLearned = true;
+            return coinBonus;
+        }
+        return 0; // No bonus if already learned
+    }
 
 }

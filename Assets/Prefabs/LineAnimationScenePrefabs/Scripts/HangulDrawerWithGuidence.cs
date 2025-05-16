@@ -1,23 +1,23 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-public class Stroke
-{
-    public Vector3[] points;
-    public float drawDuration = 0.5f;
-    public float drawDelay = 2f;
-    public bool isCircle = false;
-    public CircleData circleData;
-}
-public class CircleData
-{
-    public Vector3 center = Vector3.zero;
-    public float radiusX = 0.2f;
-    public float radiusY = 0.3f;
-    public float startAngle = 0f;
-    public float endAngle = 360f;
-    public int segments = 36;
-}
+// public class Stroke
+// {
+//     public Vector3[] points;
+//     public float drawDuration = 0.5f;
+//     public float drawDelay = 2f;
+//     public bool isCircle = false;
+//     public CircleData circleData;
+// }
+// public class CircleData
+// {
+//     public Vector3 center = Vector3.zero;
+//     public float radiusX = 0.2f;
+//     public float radiusY = 0.3f;
+//     public float startAngle = 0f;
+//     public float endAngle = 360f;
+//     public int segments = 36;
+// }
 public class HangulDrawerWithGuidence : MonoBehaviour
 {
 
@@ -44,9 +44,32 @@ public class HangulDrawerWithGuidence : MonoBehaviour
     //     StartCoroutine(DrawHangulCharacter());
     // }
 
+    void ClearAllStrokes()
+    {
+        // Find all Line Stroke and Circle Stroke objects
+        Transform[] allChildren = transform.GetComponentsInChildren<Transform>();
+
+        foreach (Transform child in allChildren)
+        {
+            // Check if this is a stroke object (by name or tag)
+            if (child != transform && // Don't destroy the parent
+                (child.name.Contains("Line Stroke") || child.name.Contains("Circle Stroke")))
+            {
+                Destroy(child.gameObject);
+            }
+        }
+
+        // Also ensure any existing arrow is destroyed
+        DestroyArrow();
+
+        // Log for debugging
+        Debug.Log("All previous strokes cleared");
+    }
+
 
     public void PlayHanguel(List<Stroke> strokesParams)
     {
+        ClearAllStrokes();
         strokes = strokesParams;
         EnsureArrowPrefab();
         StartCoroutine(DrawHangulCharacter());

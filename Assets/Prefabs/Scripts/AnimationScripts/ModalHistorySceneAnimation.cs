@@ -48,10 +48,10 @@ public class ModalHistorySceneAnimation : MonoBehaviour
         // Animate to end size
         canvasRect.DOSizeDelta(endSizeCanvas, 1f).SetEase(easeType);
         titleRect.DOAnchorPos(endPositionTitle, 3f).SetEase(Ease.OutQuint);
-        subtitleRect.DOAnchorPos(endPositionSubtitle, 3f)
+        subtitleRect.DOAnchorPos(endPositionSubtitle, 1.5f)
         .SetEase(Ease.OutQuint).OnComplete(() =>
         {
-            SejongKingImage.DOFade(1f, 3f).SetEase(Ease.OutQuint);
+            SejongKingImage.DOFade(1f, 1.5f).SetEase(Ease.OutQuint);
         });
         buttonRect.DOAnchorPos(endPositionButton, 3f).SetEase(Ease.OutQuint);
         SejongKingImage.rectTransform.DOAnchorPos(endPositionSejongKingImage, 3f).SetEase(Ease.OutQuint);
