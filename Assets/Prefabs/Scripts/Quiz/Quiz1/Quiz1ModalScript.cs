@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using BitWave_Labs.AnimatedTextReveal;
 using DG.Tweening;
 using TMPro;
@@ -38,13 +39,16 @@ public class Quiz1ModalScript : MonoBehaviour
 
     private ButtonMode buttonMode = ButtonMode.Initial;
 
-    public void ShowQuestion(string question, string[] options, int correctAnswerIndex)
+    public void ShowQuestion(string question, string[] options, string[] soundOptions, int correctAnswerIndex)
     {
+        Debug.Log($"Answer Options: {options.Count()}");
+
+        Debug.Log($"Sound Options: {soundOptions.Count()}");
         textQuestion.text = question;
         textQuestion.gameObject.SetActive(true);
 
         // Generate option buttons
-        buttonGenerator.GenerateOptionButtons(options, fontSizeParams: 20f, onOptionSelected: (selectedIndex) =>
+        buttonGenerator.GenerateOptionButtons(options, soundOptions, fontSizeParams: 20f, onOptionSelected: (selectedIndex) =>
         {
             bool isCorrect = (selectedIndex == correctAnswerIndex);
             HandleAnswer(isCorrect);
@@ -151,14 +155,17 @@ public class Quiz1ModalScript : MonoBehaviour
 
     private void DoingQuiz()
     {
+
+
         List<QuizItem> quizItems = quizManager.quizItems;
 
-        QuizItem firstQuiz = quizItems[0];
-
-        if (firstQuiz is TextMultipleChoiceQuiz)
+        for (int i = 0; i < quizItems.Count; i++)
         {
-            TextMultipleChoiceQuiz multipleChoiceQuiz = firstQuiz as TextMultipleChoiceQuiz;
-            ShowQuestion(multipleChoiceQuiz.questionText, multipleChoiceQuiz.answerOptions, 1);
+            if (quizItems[i] is TextMultipleChoiceQuiz)
+            {
+                TextMultipleChoiceQuiz multipleChoiceQuiz = quizItems[i] as TextMultipleChoiceQuiz;
+                ShowQuestion(multipleChoiceQuiz.questionText, multipleChoiceQuiz.answerOptions, multipleChoiceQuiz.answerSounds, 1);
+            }
         }
     }
 }

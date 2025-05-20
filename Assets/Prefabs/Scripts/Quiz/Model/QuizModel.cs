@@ -19,6 +19,8 @@ public class TextMultipleChoiceQuiz : QuizItem
     public string[] answerOptions;
     public int correctAnswerIndex;
 
+    public string[] answerSounds;
+
 
     // Other overridden methods...
 }

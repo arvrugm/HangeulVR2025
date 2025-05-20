@@ -1,6 +1,8 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
+using EasyTextEffects.Editor.MyBoxCopy.Extensions;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -13,7 +15,7 @@ public class ButtonOptionsGenerator : MonoBehaviour
     [SerializeField] private Color buttonSelectedColor = new Color(0.3f, 0.3f, 0.3f);
     [SerializeField] private Color buttonPressedColor = new Color(0.3f, 0.3f, 0.3f);
 
-
+    [SerializeField] private AudioSource audioSource;
     [SerializeField] private Color textColor = Color.black;
 
     [SerializeField] private TMP_FontAsset defaultFont;
@@ -27,7 +29,7 @@ public class ButtonOptionsGenerator : MonoBehaviour
     /// </summary>
     /// <param name="optionTexts">Array of texts for each option button</param>
     /// <param name="onOptionSelected">Action that gets called with the selected option index (0-based)</param>
-    public void GenerateOptionButtons(string[] optionTexts, Action<int> onOptionSelected, float fontSizeParams = 8, Vector2? buttonSizeParams = null, float spacingParams = 20f)
+    public void GenerateOptionButtons(string[] optionTexts, string[] soundOptionTexts, Action<int> onOptionSelected, float fontSizeParams = 8, Vector2? buttonSizeParams = null, float spacingParams = 20f)
     {
 
         Debug.Log("Generate Question");
@@ -111,6 +113,7 @@ public class ButtonOptionsGenerator : MonoBehaviour
             RectTransform rectTransform = buttonObj.AddComponent<RectTransform>();
             buttonObj.transform.SetParent(buttonsContainer.transform, false);
 
+
             // Set size
             rectTransform.sizeDelta = buttonSize;
 
@@ -127,6 +130,7 @@ public class ButtonOptionsGenerator : MonoBehaviour
             // Add Button component
             Button button = buttonObj.AddComponent<Button>();
             button.targetGraphic = buttonImage;
+
 
             // Set up color transition
             ColorBlock colors = button.colors;
@@ -161,8 +165,12 @@ public class ButtonOptionsGenerator : MonoBehaviour
                 if (onOptionSelected != null)
                 {
                     onOptionSelected.Invoke(optionIndex);
+                    if (!soundOptionTexts.IsNullOrEmpty())
+                    {
+                        PlaySoundFromPath(soundOptionTexts[optionIndex]);
+                    }
                 }
-                Debug.Log($"Selected option {optionIndex}: {buttonText}");
+                Debug.Log($"Selected option {optionIndex}");
             });
         }
 
@@ -182,35 +190,62 @@ public class ButtonOptionsGenerator : MonoBehaviour
         }
     }
 
-    public void CreateExampleOptions()
+
+
+    private void PlaySoundFromPath(string soundPath, Action onComplete = null)
     {
-        string[] options = new string[]
-        {
-            "A",
-            "B",
-            "C",
-            "D"
-
-        };
-
-        GenerateOptionButtons(options, (selectedIndex) =>
-        {
-            // Handle the selected option
-            Debug.Log($"Option {selectedIndex} was selected!");
-
-            // You can add your game logic here
-            // For example, check if it's the correct answer
-            bool isCorrect = (selectedIndex == 2); // If option C (index 2) is correct
-            if (isCorrect)
-            {
-                Debug.Log("Correct answer!");
-                // Add reward logic here
-            }
-            else
-            {
-                Debug.Log("Wrong answer!");
-                // Add failure logic here
-            }
-        });
+        StartCoroutine(LoadAndPlaySound(soundPath, onComplete));
     }
+
+    private IEnumerator LoadAndPlaySound(string soundPath, Action onComplete)
+    {
+        // Extract the filename without extension or path
+        string filename = System.IO.Path.GetFileNameWithoutExtension(soundPath);
+
+        // Get the correct path for Resources.Load
+        // Remove the path prefix up to Resources/ and the file extension
+        string resourcePath = soundPath;
+
+        // If the path contains "Resources/", extract only what comes after
+        int resourcesIndex = resourcePath.IndexOf("Resources/");
+        if (resourcesIndex >= 0)
+        {
+            resourcePath = resourcePath.Substring(resourcesIndex + 10); // +10 to skip "Resources/"
+        }
+
+        // Remove the file extension if present
+        resourcePath = System.IO.Path.ChangeExtension(resourcePath, null);
+
+        // For example, converts "Assets/Hanguel/Resources/Sounds/a.wav" to "Sounds/a"
+        // or just uses "a" if the full path isn't in the expected format
+
+        // Try to load the audio clip
+        AudioClip clip = Resources.Load<AudioClip>(resourcePath);
+
+        // If we couldn't load using the path, try just the filename as a fallback
+        if (clip == null)
+        {
+            clip = Resources.Load<AudioClip>(filename);
+
+            if (clip == null)
+            {
+                Debug.LogError($"Could not load audio clip at path: {resourcePath} or with name: {filename}");
+
+                // Call the completion callback even if we couldn't play the sound
+                onComplete?.Invoke();
+                yield break;
+            }
+        }
+
+        // Assign and play the clip
+        audioSource.clip = clip;
+        audioSource.Play();
+
+        // Wait for the sound to finish playing
+        yield return new WaitForSeconds(clip.length);
+
+        // Execute the callback
+        onComplete?.Invoke();
+    }
+
 }
