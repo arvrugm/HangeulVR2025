@@ -18,20 +18,28 @@ public class ButtonOptionsGenerator : MonoBehaviour
     [SerializeField] private AudioSource audioSource;
     [SerializeField] private Color textColor = Color.black;
 
+
+    private PlaySoundFromPath playSoundFromPath;
+
     [SerializeField] private TMP_FontAsset defaultFont;
     [SerializeField] private Vector2 buttonSize = new Vector2(30, 30);
     private float fontSize = 8;
+    private List<TextMeshProUGUI> buttonTexts = new List<TextMeshProUGUI>();
+    public List<Button> buttons = new List<Button>();
+
+
+    private int currentSelectedIndex = -1;
     [SerializeField] private float spacing = 20f; // Space between buttons
     [SerializeField] private bool verticalLayout = true; // True for vertical layout, false for horizontal
 
-    /// <summary>
-    /// Generates option buttons as children of the TextAndSoundAnswer GameObject
-    /// </summary>
-    /// <param name="optionTexts">Array of texts for each option button</param>
-    /// <param name="onOptionSelected">Action that gets called with the selected option index (0-based)</param>
+    void Start()
+    {
+        playSoundFromPath = gameObject.AddComponent<PlaySoundFromPath>();
+        playSoundFromPath.audioSource = audioSource;
+    }
     public void GenerateOptionButtons(string[] optionTexts, string[] soundOptionTexts, Action<int> onOptionSelected, float fontSizeParams = 8, Vector2? buttonSizeParams = null, float spacingParams = 20f)
     {
-
+        currentSelectedIndex = 0;
         Debug.Log("Generate Question");
 
         if (buttonSizeParams != null)
@@ -132,6 +140,7 @@ public class ButtonOptionsGenerator : MonoBehaviour
             button.targetGraphic = buttonImage;
 
 
+
             // Set up color transition
             ColorBlock colors = button.colors;
             colors.normalColor = buttonColor;
@@ -139,6 +148,8 @@ public class ButtonOptionsGenerator : MonoBehaviour
             colors.selectedColor = buttonSelectedColor;
             colors.pressedColor = buttonPressedColor;
             button.colors = colors;
+
+            buttons.Add(button);
 
             // Create the text GameObject as a child
             GameObject textObj = new GameObject("ButtonText");
@@ -159,15 +170,19 @@ public class ButtonOptionsGenerator : MonoBehaviour
             tmpText.fontSize = fontSize;
             tmpText.alignment = TextAlignmentOptions.Center;
 
+            buttonTexts.Add(tmpText);
+
             // Set up the click event
             button.onClick.AddListener(() =>
             {
+                UpdateButtonSelection(optionIndex);
                 if (onOptionSelected != null)
                 {
                     onOptionSelected.Invoke(optionIndex);
                     if (!soundOptionTexts.IsNullOrEmpty())
                     {
-                        PlaySoundFromPath(soundOptionTexts[optionIndex]);
+                        tmpText.color = Color.white;
+                        playSoundFromPath.Play(soundOptionTexts[optionIndex]);
                     }
                 }
                 Debug.Log($"Selected option {optionIndex}");
@@ -190,62 +205,23 @@ public class ButtonOptionsGenerator : MonoBehaviour
         }
     }
 
-
-
-    private void PlaySoundFromPath(string soundPath, Action onComplete = null)
+    private void UpdateButtonSelection(int newSelectedIndex)
     {
-        StartCoroutine(LoadAndPlaySound(soundPath, onComplete));
-    }
-
-    private IEnumerator LoadAndPlaySound(string soundPath, Action onComplete)
-    {
-        // Extract the filename without extension or path
-        string filename = System.IO.Path.GetFileNameWithoutExtension(soundPath);
-
-        // Get the correct path for Resources.Load
-        // Remove the path prefix up to Resources/ and the file extension
-        string resourcePath = soundPath;
-
-        // If the path contains "Resources/", extract only what comes after
-        int resourcesIndex = resourcePath.IndexOf("Resources/");
-        if (resourcesIndex >= 0)
+        // Reset previous selection
+        if (currentSelectedIndex >= 0 && currentSelectedIndex < buttonTexts.Count)
         {
-            resourcePath = resourcePath.Substring(resourcesIndex + 10); // +10 to skip "Resources/"
+            buttonTexts[currentSelectedIndex].color = textColor; // Reset to default color
         }
 
-        // Remove the file extension if present
-        resourcePath = System.IO.Path.ChangeExtension(resourcePath, null);
-
-        // For example, converts "Assets/Hanguel/Resources/Sounds/a.wav" to "Sounds/a"
-        // or just uses "a" if the full path isn't in the expected format
-
-        // Try to load the audio clip
-        AudioClip clip = Resources.Load<AudioClip>(resourcePath);
-
-        // If we couldn't load using the path, try just the filename as a fallback
-        if (clip == null)
+        // Set new selection
+        if (newSelectedIndex >= 0 && newSelectedIndex < buttonTexts.Count)
         {
-            clip = Resources.Load<AudioClip>(filename);
-
-            if (clip == null)
-            {
-                Debug.LogError($"Could not load audio clip at path: {resourcePath} or with name: {filename}");
-
-                // Call the completion callback even if we couldn't play the sound
-                onComplete?.Invoke();
-                yield break;
-            }
+            buttonTexts[newSelectedIndex].color = Color.white; // Set to white
+            currentSelectedIndex = newSelectedIndex;
         }
-
-        // Assign and play the clip
-        audioSource.clip = clip;
-        audioSource.Play();
-
-        // Wait for the sound to finish playing
-        yield return new WaitForSeconds(clip.length);
-
-        // Execute the callback
-        onComplete?.Invoke();
     }
+
+
+
 
 }

@@ -14,18 +14,9 @@
     {
       "id": "q2",
       "scoreValue": 15,
-      "instruction": "Listen and repeat the word",
-      "audioClipPath": "Sounds/word1.mp3",
-      "expectedVoiceResponse": "hello"
-    }
-  ],
-  "imageQuizzes": [
-    {
-      "id": "q3",
-      "scoreValue": 20,
-      "instruction": "Draw the character you see",
-      "imagePath": "Images/character1.png",
-      "expectedCharacter": "A"
+      "audioClipPath": "Hanguel/Sounds/kamsahamida",
+      "expectedVoiceResponse": "감사합니다"
     }
   ]
+  
 }

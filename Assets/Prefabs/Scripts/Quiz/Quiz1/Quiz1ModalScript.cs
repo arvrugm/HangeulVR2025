@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using BitWave_Labs.AnimatedTextReveal;
 using DG.Tweening;
+using EasyTextEffects.Editor.MyBoxCopy.Extensions;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -13,14 +14,34 @@ public enum ButtonMode
     DoingQuiz,  // Value = 2
     Finish    // Value = 3
 }
+
+public enum CurrentTypeQuiz
+{
+    multipleChoice,
+    sound,
+    image,
+
+    none
+}
+
 public class Quiz1ModalScript : MonoBehaviour
 {
     // Start is called before the first frame update
     [SerializeField] private RectTransform canvasRect;
 
 
-    [SerializeField] private RectTransform modalButton;
+    private RectTransform modalButtonRect;
     private QuizManager quizManager;
+
+    // Quiz Main Controller Variables
+    private CurrentTypeQuiz currentTypeQuiz = CurrentTypeQuiz.none;
+    private int currentIndexQuiz = 0;
+    private string currentQuizAnswer = "";
+    private int? selectedIndexButtonOption = null;
+
+    private PlaySoundFromPath playSoundFromPath;
+    private bool finishSelectAnswer = false;
+
 
     [SerializeField] private RectTransform backgroundModalButtonRect;
 
@@ -28,18 +49,38 @@ public class Quiz1ModalScript : MonoBehaviour
 
     [SerializeField] private TextMeshProUGUI titleTMP;
     [SerializeField] private TextMeshProUGUI textQuestion;
+    [SerializeField] private GameObject soundQuestion;
+
+    private Button buttonPlaySoundQuestion;
+    private TextMeshProUGUI hangulWordQuestion;
+
+    private TextMeshProUGUI instructionText;
 
 
+
+    [SerializeField] private AudioSource audioSource;
+
+    [SerializeField] private Button buttonModal;
 
     [SerializeField] private Image backgroundModalButton;
-    [SerializeField] private TextMeshProUGUI tmpTextButton;
+    private TextMeshProUGUI tmpTextButton;
     [SerializeField] private GameObject textAnimationObject;
     [SerializeField] private TextMeshProUGUI subtitleTMP;
-    [SerializeField] private ButtonOptionsGenerator buttonGenerator;
+
+    [SerializeField] private GameObject textAndSoundAnswer;
+
+    private bool isRecordingVoice = false;
+
+    private ButtonOptionsGenerator buttonGenerator;
+
+
+
+
 
     private ButtonMode buttonMode = ButtonMode.Initial;
 
-    public void ShowQuestion(string question, string[] options, string[] soundOptions, int correctAnswerIndex)
+
+    public void ShowQuestionMultipleChoice(string question, string[] options, string[] soundOptions)
     {
         Debug.Log($"Answer Options: {options.Count()}");
 
@@ -48,36 +89,67 @@ public class Quiz1ModalScript : MonoBehaviour
         textQuestion.gameObject.SetActive(true);
 
         // Generate option buttons
-        buttonGenerator.GenerateOptionButtons(options, soundOptions, fontSizeParams: 20f, onOptionSelected: (selectedIndex) =>
+        buttonGenerator.GenerateOptionButtons(optionTexts: options, soundOptionTexts: soundOptions, fontSizeParams: 20f, onOptionSelected: (selectedIndex) =>
         {
-            bool isCorrect = (selectedIndex == correctAnswerIndex);
-            HandleAnswer(isCorrect);
+
+            selectedIndexButtonOption = selectedIndex;
+            if (selectedIndexButtonOption != null)
+            {
+                buttonModal.interactable = true;
+            }
+
+
         });
     }
 
-    private void HandleAnswer(bool isCorrect)
-    {
-        // Handle correct/incorrect answer
-        if (isCorrect)
-        {
-            // Correct answer logic
-        }
-        else
-        {
-            // Incorrect answer logic
-        }
-    }
+
     private AnimateText textAnimationScript;
+
+    void Awake()
+    {
+        SetUpQuizConfiguration();
+        SetUpMultipleChoiceQuestion();
+        SetUpSoundPlayerManager();
+        SetUpSoundQuestion();
+    }
 
     void Start()
     {
-        quizManager = gameObject.AddComponent<QuizManager>();
+
+
     }
 
     // Update is called once per frame
     void Update()
     {
 
+    }
+
+    private void SetUpQuizConfiguration()
+    {
+        tmpTextButton = buttonModal.GetComponentInChildren<TextMeshProUGUI>();
+        modalButtonRect = buttonModal.GetComponent<RectTransform>();
+        quizManager = gameObject.AddComponent<QuizManager>();
+    }
+
+    private void SetUpMultipleChoiceQuestion()
+    {
+        buttonGenerator = textAndSoundAnswer.GetComponent<ButtonOptionsGenerator>();
+    }
+
+    private void SetUpSoundQuestion()
+    {
+        if (soundQuestion == null) return;
+
+        buttonPlaySoundQuestion = soundQuestion.GetComponentInChildren<Button>();
+        hangulWordQuestion = soundQuestion.transform.Find("KoreanWord")?.GetComponent<TextMeshProUGUI>();
+        instructionText = soundQuestion.transform.Find("Instruction")?.GetComponent<TextMeshProUGUI>();
+    }
+
+    private void SetUpSoundPlayerManager()
+    {
+        playSoundFromPath = gameObject.AddComponent<PlaySoundFromPath>();
+        playSoundFromPath.audioSource = audioSource;
     }
 
 
@@ -94,12 +166,12 @@ public class Quiz1ModalScript : MonoBehaviour
                     textAnimationScript = textAnimationObject.GetComponent<AnimateText>();
                     textAnimationScript.OnNextAnimation();
                     subtitleTMP.alignment = TextAlignmentOptions.TopGeoAligned;
-                    modalButton.gameObject.SetActive(false);
+                    buttonModal.gameObject.SetActive(false);
                     tmpTextButton.text = "Mulai";
                     backgroundModalButtonRect.anchoredPosition = new Vector3(0, -20, 0);
                     tmpTextButton.DOColor(new Color(targetColor.r, targetColor.g, targetColor.b, 1f), 1f);
-                    modalButton.DOSizeDelta(new Vector2(100, 50), 1f).SetEase(Ease.OutQuint);
-                    modalButton.gameObject.SetActive(true);
+                    modalButtonRect.DOSizeDelta(new Vector2(100, 50), 1f).SetEase(Ease.OutQuint);
+                    buttonModal.gameObject.SetActive(true);
                     buttonMode = ButtonMode.StartQuiz;
 
 
@@ -112,13 +184,22 @@ public class Quiz1ModalScript : MonoBehaviour
         }
         else if (buttonMode == ButtonMode.DoingQuiz)
         {
-
+            if (finishSelectAnswer)
+            {
+                NextQuiz();
+            }
+            else
+            {
+                CheckAnswer();
+            }
         }
         else
         {
 
         }
     }
+
+
 
 
     private void StartQuiz()
@@ -131,41 +212,178 @@ public class Quiz1ModalScript : MonoBehaviour
         Vector2 endSizeButton = new(250, 45); // 100, 50
         Vector2 endSizeBackground = new(270, 100); // 100, 50
 
-        modalButton.DOSizeDelta(new Vector2(0, 0), 1f).SetEase(Ease.OutQuint);
-        modalButton.gameObject.SetActive(false);
+        modalButtonRect.DOSizeDelta(new Vector2(0, 0), 1f).SetEase(Ease.OutQuint);
+        buttonModal.gameObject.SetActive(false);
         subtitleTMP.gameObject.SetActive(false);
         canvasRect.DOAnchorPos(endPositionCanvas, 2f).SetEase(Ease.OutQuint);
         canvasRect.DOSizeDelta(endSizeCanvas, 1f).SetEase(Ease.OutBack).OnComplete(() =>
             {
 
                 titleTMP.rectTransform.DOAnchorPos(endPositionTitle, .3f).SetEase(Ease.OutQuint);
-                modalButton.gameObject.SetActive(false);
+                buttonModal.gameObject.SetActive(false);
                 backgroundModalButtonRect.anchoredPosition = endPositionButton;
-                tmpTextButton.text = "Cek";
-                modalButton.DOSizeDelta(endSizeButton, 1f).SetEase(Ease.OutQuint);
+
+                modalButtonRect.DOSizeDelta(endSizeButton, 1f).SetEase(Ease.OutQuint);
                 backgroundModalButton.rectTransform.DOSizeDelta(endSizeBackground, .5f).SetEase(Ease.OutQuint);
 
-                modalButton.gameObject.SetActive(true);
-                DoingQuiz();
+                buttonModal.gameObject.SetActive(true);
+
+                NextQuiz();
 
             });
         buttonMode = ButtonMode.DoingQuiz;
     }
 
 
-    private void DoingQuiz()
+    private void NextQuiz()
     {
 
 
         List<QuizItem> quizItems = quizManager.quizItems;
 
-        for (int i = 0; i < quizItems.Count; i++)
+        if (currentIndexQuiz < quizItems.Count)
         {
-            if (quizItems[i] is TextMultipleChoiceQuiz)
+            if (quizItems[currentIndexQuiz] is TextMultipleChoiceQuiz)
             {
-                TextMultipleChoiceQuiz multipleChoiceQuiz = quizItems[i] as TextMultipleChoiceQuiz;
-                ShowQuestion(multipleChoiceQuiz.questionText, multipleChoiceQuiz.answerOptions, multipleChoiceQuiz.answerSounds, 1);
+                buttonModal.interactable = false;
+                ColorBlock buttonColors = buttonModal.colors;
+                buttonColors.selectedColor = new Color(0.83137f, 0.4666f, 0.10588f);
+                buttonModal.colors = buttonColors;
+                tmpTextButton.text = "Cek";
+                finishSelectAnswer = false;
+                textQuestion.gameObject.SetActive(true);
+                textAndSoundAnswer.SetActive(true);
+                soundQuestion.SetActive(false);
+                currentTypeQuiz = CurrentTypeQuiz.multipleChoice;
+                TextMultipleChoiceQuiz multipleChoiceQuiz = quizItems[currentIndexQuiz] as TextMultipleChoiceQuiz;
+                currentQuizAnswer = multipleChoiceQuiz.correctAnswerIndex.ToString();
+                ShowQuestionMultipleChoice(multipleChoiceQuiz.questionText, multipleChoiceQuiz.answerOptions, multipleChoiceQuiz.answerSounds);
             }
+            else if (quizItems[currentIndexQuiz] is SoundVoiceQuiz)
+            {
+
+
+                buttonModal.interactable = true;
+                ColorBlock buttonColors = buttonModal.colors;
+                buttonColors.selectedColor = new Color(0.83137f, 0.4666f, 0.10588f);
+                buttonModal.colors = buttonColors;
+                tmpTextButton.text = "Record";
+                finishSelectAnswer = false;
+                textQuestion.gameObject.SetActive(false);
+                textAndSoundAnswer.SetActive(false);
+                soundQuestion.SetActive(true);
+                currentTypeQuiz = CurrentTypeQuiz.sound;
+                SoundVoiceQuiz soundQuestionData = quizItems[currentIndexQuiz] as SoundVoiceQuiz;
+                hangulWordQuestion.text = soundQuestionData.expectedVoiceResponse;
+                buttonPlaySoundQuestion.onClick.AddListener(() =>
+                {
+                    playSoundFromPath.Play(soundQuestionData.audioClipPath);
+                });
+                currentTypeQuiz = CurrentTypeQuiz.sound;
+
+
+            }
+            else
+            {
+                currentTypeQuiz = CurrentTypeQuiz.image;
+
+            }
+
+
+
+            currentIndexQuiz += 1;
+
+        }
+
+
+
+
+    }
+
+    private void CheckAnswer()
+    {
+        if (currentTypeQuiz == CurrentTypeQuiz.multipleChoice)
+        {
+            Debug.Log("Check Answer Multiple Choice");
+            if (selectedIndexButtonOption != null && selectedIndexButtonOption.ToString() == currentQuizAnswer)
+            {
+                ColorBlock colors = buttonGenerator.buttons[selectedIndexButtonOption ?? 0].colors;
+                colors.normalColor = Color.green;
+                colors.disabledColor = Color.green;
+                buttonGenerator.buttons[selectedIndexButtonOption ?? 0].colors = colors;
+                playSoundFromPath.Play("Hanguel/Sounds/correctSound");
+                foreach (Button button in buttonGenerator.buttons)
+                {
+                    button.interactable = false;
+                }
+                ColorBlock buttonColors = buttonModal.colors;
+                buttonColors.selectedColor = Color.green;
+                buttonModal.colors = buttonColors;
+                tmpTextButton.text = "Next";
+                finishSelectAnswer = true;
+
+            }
+            else
+            {
+                ColorBlock colors = buttonGenerator.buttons[selectedIndexButtonOption ?? 0].colors;
+                colors.normalColor = Color.red;
+                colors.disabledColor = Color.red;
+                buttonGenerator.buttons[selectedIndexButtonOption ?? 0].colors = colors;
+                playSoundFromPath.Play("Hanguel/Sounds/wrongSound");
+                foreach (Button button in buttonGenerator.buttons)
+                {
+                    button.interactable = false;
+                }
+
+                ColorBlock buttonColors = buttonModal.colors;
+                buttonColors.selectedColor = Color.red;
+                buttonModal.colors = buttonColors;
+                tmpTextButton.text = "Next";
+                finishSelectAnswer = true;
+
+
+
+
+            }
+        }
+        else if (currentTypeQuiz == CurrentTypeQuiz.sound)
+        {
+            Debug.Log("Check Answer Sound");
+            if (isRecordingVoice)
+            {
+                backgroundModalButton.DOFade(0, .1f);
+                tmpTextButton.fontSize = 20;
+                ColorBlock buttonColors = buttonModal.colors;
+                buttonColors.selectedColor = Color.red;
+                buttonModal.colors = buttonColors;
+                tmpTextButton.text = "Coba Lagi";
+                tmpTextButton.color = Color.white;
+
+                playSoundFromPath.Play("Hanguel/Sounds/wrongSound");
+            }
+            else
+            {
+                backgroundModalButton.DOFade(1, .1f);
+                tmpTextButton.text = "■";
+                tmpTextButton.fontSize = 32;
+                tmpTextButton.color = Color.red;
+                ColorBlock buttonColors = buttonModal.colors;
+                buttonColors.selectedColor = Color.white;
+                buttonModal.colors = buttonColors;
+                playSoundFromPath.Play("Hanguel/Sounds/recordSound");
+                isRecordingVoice = true;
+            }
+
+        }
+        else if (currentTypeQuiz == CurrentTypeQuiz.image)
+        {
+
+
+        }
+        else
+        {
+            Debug.Log("Check Answer None");
+
         }
     }
 }
