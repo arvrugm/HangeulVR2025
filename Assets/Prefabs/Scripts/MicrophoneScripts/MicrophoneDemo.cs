@@ -87,11 +87,11 @@ namespace Whisper.Samples
 
             var text = res.Result;
             if (printLanguage)
-                text += $"\n\nLanguage: {res.Language}";
+                // text += $"\n\nLanguage: {res.Language}";
 
-            LogUtils.Log($"Final text: {res.Result}");
+                // LogUtils.Log($"Final text: {res.Result}");
 
-            outputText.text = text;
+                outputText.text = text;
             // UiUtils.ScrollDown(scroll);
         }
 

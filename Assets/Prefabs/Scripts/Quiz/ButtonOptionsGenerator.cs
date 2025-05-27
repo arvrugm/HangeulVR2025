@@ -40,7 +40,7 @@ public class ButtonOptionsGenerator : MonoBehaviour
     public void GenerateOptionButtons(string[] optionTexts, string[] soundOptionTexts, Action<int> onOptionSelected, float fontSizeParams = 8, Vector2? buttonSizeParams = null, float spacingParams = 20f)
     {
         currentSelectedIndex = 0;
-        Debug.Log("Generate Question");
+        Debug.Log("Generate Question" + soundOptionTexts.Count());
 
         if (buttonSizeParams != null)
         {
@@ -48,7 +48,6 @@ public class ButtonOptionsGenerator : MonoBehaviour
         }
         fontSize = fontSizeParams;
         spacing = spacingParams;
-        // Find required GameObjects
         GameObject answerObj = GameObject.Find("Answer");
         if (answerObj == null)
         {
@@ -63,11 +62,15 @@ public class ButtonOptionsGenerator : MonoBehaviour
             return;
         }
 
+        buttonTexts.Clear();
+        buttons.Clear();
+
         // Clear any existing option buttons
         foreach (Transform child in textAndSoundAnswerTransform)
         {
             if (child.name.StartsWith("OptionButton_"))
             {
+
                 Destroy(child.gameObject);
             }
         }
@@ -107,6 +110,18 @@ public class ButtonOptionsGenerator : MonoBehaviour
                 // layoutGroup.childForceExpandHeight = true;
                 layoutGroup.childControlWidth = false;  // Key addition - don't let layout control width
                 layoutGroup.childControlHeight = false;
+            }
+        }
+
+        if (buttonsContainer != null)
+        {
+            // FIX IS HERE: Iterate over buttonsContainer.transform
+            foreach (Transform child in buttonsContainer.transform)
+            {
+                if (child.name.StartsWith("OptionButton_"))
+                {
+                    Destroy(child.gameObject);
+                }
             }
         }
 

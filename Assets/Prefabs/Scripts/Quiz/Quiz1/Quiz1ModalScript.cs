@@ -50,11 +50,13 @@ public class Quiz1ModalScript : MonoBehaviour
     [SerializeField] private TextMeshProUGUI titleTMP;
     [SerializeField] private TextMeshProUGUI textQuestion;
     [SerializeField] private GameObject soundQuestion;
+    [SerializeField] private GameObject imageQuestion;
+
 
     private Button buttonPlaySoundQuestion;
-    private TextMeshProUGUI hangulWordQuestion;
+    private TextMeshProUGUI hangulWordSoundQuestion;
 
-    private TextMeshProUGUI instructionText;
+    private TextMeshProUGUI hangulWordImageQuestion;
 
 
 
@@ -73,20 +75,16 @@ public class Quiz1ModalScript : MonoBehaviour
 
     private ButtonOptionsGenerator buttonGenerator;
 
+    private string answerSoundHanguel = "";
 
-
-
+    private VoiceQuestionRecognition voiceQuestionRecognition;
 
     private ButtonMode buttonMode = ButtonMode.Initial;
 
 
     public void ShowQuestionMultipleChoice(string question, string[] options, string[] soundOptions)
     {
-        Debug.Log($"Answer Options: {options.Count()}");
-
-        Debug.Log($"Sound Options: {soundOptions.Count()}");
         textQuestion.text = question;
-        textQuestion.gameObject.SetActive(true);
 
         // Generate option buttons
         buttonGenerator.GenerateOptionButtons(optionTexts: options, soundOptionTexts: soundOptions, fontSizeParams: 20f, onOptionSelected: (selectedIndex) =>
@@ -107,14 +105,17 @@ public class Quiz1ModalScript : MonoBehaviour
 
     void Awake()
     {
+
         SetUpQuizConfiguration();
         SetUpMultipleChoiceQuestion();
         SetUpSoundPlayerManager();
         SetUpSoundQuestion();
+        SetUpImageQuestion();
     }
 
     void Start()
     {
+
 
 
     }
@@ -130,6 +131,8 @@ public class Quiz1ModalScript : MonoBehaviour
         tmpTextButton = buttonModal.GetComponentInChildren<TextMeshProUGUI>();
         modalButtonRect = buttonModal.GetComponent<RectTransform>();
         quizManager = gameObject.AddComponent<QuizManager>();
+        GameObject voiceControllerGameObject = GameObject.Find("VoiceController");
+        voiceQuestionRecognition = voiceControllerGameObject.GetComponent<VoiceQuestionRecognition>();
     }
 
     private void SetUpMultipleChoiceQuestion()
@@ -142,8 +145,12 @@ public class Quiz1ModalScript : MonoBehaviour
         if (soundQuestion == null) return;
 
         buttonPlaySoundQuestion = soundQuestion.GetComponentInChildren<Button>();
-        hangulWordQuestion = soundQuestion.transform.Find("KoreanWord")?.GetComponent<TextMeshProUGUI>();
-        instructionText = soundQuestion.transform.Find("Instruction")?.GetComponent<TextMeshProUGUI>();
+        hangulWordSoundQuestion = soundQuestion.transform.Find("KoreanWord")?.GetComponent<TextMeshProUGUI>();
+    }
+
+    private void SetUpImageQuestion()
+    {
+        hangulWordImageQuestion = imageQuestion.transform.Find("KoreanWord")?.GetComponent<TextMeshProUGUI>();
     }
 
     private void SetUpSoundPlayerManager()
@@ -253,6 +260,7 @@ public class Quiz1ModalScript : MonoBehaviour
                 finishSelectAnswer = false;
                 textQuestion.gameObject.SetActive(true);
                 textAndSoundAnswer.SetActive(true);
+                imageQuestion.SetActive(false);
                 soundQuestion.SetActive(false);
                 currentTypeQuiz = CurrentTypeQuiz.multipleChoice;
                 TextMultipleChoiceQuiz multipleChoiceQuiz = quizItems[currentIndexQuiz] as TextMultipleChoiceQuiz;
@@ -271,22 +279,35 @@ public class Quiz1ModalScript : MonoBehaviour
                 finishSelectAnswer = false;
                 textQuestion.gameObject.SetActive(false);
                 textAndSoundAnswer.SetActive(false);
+                imageQuestion.SetActive(false);
                 soundQuestion.SetActive(true);
                 currentTypeQuiz = CurrentTypeQuiz.sound;
                 SoundVoiceQuiz soundQuestionData = quizItems[currentIndexQuiz] as SoundVoiceQuiz;
-                hangulWordQuestion.text = soundQuestionData.expectedVoiceResponse;
+                hangulWordSoundQuestion.text = soundQuestionData.expectedVoiceResponse;
                 buttonPlaySoundQuestion.onClick.AddListener(() =>
                 {
                     playSoundFromPath.Play(soundQuestionData.audioClipPath);
                 });
-                currentTypeQuiz = CurrentTypeQuiz.sound;
+                answerSoundHanguel = soundQuestionData.expectedVoiceResponse;
 
 
             }
             else
             {
+                buttonModal.interactable = false;
+                ColorBlock buttonColors = buttonModal.colors;
+                buttonColors.selectedColor = new Color(0.83137f, 0.4666f, 0.10588f);
+                buttonModal.colors = buttonColors;
+                tmpTextButton.text = "...";
+                finishSelectAnswer = false;
+                textQuestion.gameObject.SetActive(false);
+                textAndSoundAnswer.SetActive(false);
+                imageQuestion.SetActive(true);
+                soundQuestion.SetActive(false);
                 currentTypeQuiz = CurrentTypeQuiz.image;
-
+                ImageDrawingQuiz imageDrawingQuizData = quizItems[currentIndexQuiz] as ImageDrawingQuiz;
+                hangulWordImageQuestion.text = imageDrawingQuizData.expectedCharacter;
+                hangulWordImageQuestion.fontSize = 27;
             }
 
 
@@ -300,11 +321,10 @@ public class Quiz1ModalScript : MonoBehaviour
 
     }
 
-    private void CheckAnswer()
+    private async void CheckAnswer()
     {
         if (currentTypeQuiz == CurrentTypeQuiz.multipleChoice)
         {
-            Debug.Log("Check Answer Multiple Choice");
             if (selectedIndexButtonOption != null && selectedIndexButtonOption.ToString() == currentQuizAnswer)
             {
                 ColorBlock colors = buttonGenerator.buttons[selectedIndexButtonOption ?? 0].colors;
@@ -348,18 +368,45 @@ public class Quiz1ModalScript : MonoBehaviour
         }
         else if (currentTypeQuiz == CurrentTypeQuiz.sound)
         {
-            Debug.Log("Check Answer Sound");
             if (isRecordingVoice)
             {
                 backgroundModalButton.DOFade(0, .1f);
                 tmpTextButton.fontSize = 20;
-                ColorBlock buttonColors = buttonModal.colors;
-                buttonColors.selectedColor = Color.red;
-                buttonModal.colors = buttonColors;
-                tmpTextButton.text = "Coba Lagi";
+                ColorBlock buttonColorsLoading = buttonModal.colors;
+                buttonColorsLoading.selectedColor = new Color(0.83137f, 0.4666f, 0.10588f);
+                buttonModal.colors = buttonColorsLoading;
+                tmpTextButton.text = "Loading...";
                 tmpTextButton.color = Color.white;
+                isRecordingVoice = false;
 
-                playSoundFromPath.Play("Hanguel/Sounds/wrongSound");
+
+
+                bool isCorrectResult = await voiceQuestionRecognition.OnStopRecord(keyAnswer: answerSoundHanguel, similarityThreshold: 0.8f);
+
+                if (isCorrectResult)
+                {
+                    tmpTextButton.fontSize = 20;
+                    ColorBlock buttonColorsCorrect = buttonModal.colors;
+                    buttonColorsCorrect.selectedColor = Color.green;
+                    buttonModal.colors = buttonColorsCorrect;
+                    tmpTextButton.text = "Next";
+                    tmpTextButton.color = Color.white;
+
+                    playSoundFromPath.Play("Hanguel/Sounds/correctSound");
+                    finishSelectAnswer = true;
+                }
+                else
+                {
+                    tmpTextButton.fontSize = 20;
+                    ColorBlock buttonColorsFalse = buttonModal.colors;
+                    buttonColorsFalse.selectedColor = Color.red;
+                    buttonModal.colors = buttonColorsFalse;
+                    tmpTextButton.text = "Coba Lagi";
+                    tmpTextButton.color = Color.white;
+
+                    playSoundFromPath.Play("Hanguel/Sounds/wrongSound");
+                }
+
             }
             else
             {
@@ -372,6 +419,7 @@ public class Quiz1ModalScript : MonoBehaviour
                 buttonModal.colors = buttonColors;
                 playSoundFromPath.Play("Hanguel/Sounds/recordSound");
                 isRecordingVoice = true;
+                voiceQuestionRecognition.OnStartRecord();
             }
 
         }
@@ -382,7 +430,6 @@ public class Quiz1ModalScript : MonoBehaviour
         }
         else
         {
-            Debug.Log("Check Answer None");
 
         }
     }

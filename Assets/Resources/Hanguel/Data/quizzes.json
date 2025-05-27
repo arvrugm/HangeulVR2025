@@ -8,14 +8,38 @@
       "answerOptions": ["a", "eo", "o", "u"],
       "answerSounds": ["Hanguel/Sounds/a", "Hanguel/Sounds/eo", "Hanguel/Sounds/o", "Hanguel/Sounds/u"],
       "correctAnswerIndex": 1
+    },
+    {
+      "id": "q2",
+      "scoreValue": 10,
+      "instruction": "Choose the correct answer",
+      "questionText": "ㅏ",
+      "answerOptions": ["a", "eo", "o", "u"],
+      "answerSounds": ["Hanguel/Sounds/a", "Hanguel/Sounds/eo", "Hanguel/Sounds/o", "Hanguel/Sounds/u"],
+      "correctAnswerIndex": 1
     }
   ],
   "soundQuizzes": [
     {
-      "id": "q2",
+      "id": "q3",
       "scoreValue": 15,
       "audioClipPath": "Hanguel/Sounds/kamsahamida",
       "expectedVoiceResponse": "감사합니다"
+    },
+    {
+      "id": "q4",
+      "scoreValue": 15,
+      "audioClipPath": "Hanguel/Sounds/anyongaseyo",
+      "expectedVoiceResponse": "안녕하세요"
+    }
+  ],
+  "imageQuizzes": [
+    {
+      "id": "q3",
+      "scoreValue": 20,
+      "instruction": "Draw the character you see",
+      "imagePath": "Images/character1.png",
+      "expectedCharacter": "ㅏ"
     }
   ]
   
