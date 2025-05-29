@@ -38,8 +38,11 @@
       "id": "q3",
       "scoreValue": 20,
       "instruction": "Draw the character you see",
-      "imagePath": "Images/character1.png",
+      "imageRelativeWidth": 0.5,
+      "imageRelativeHeight": 0.8,
+      "imagePath": "Hanguel/Images/a",
       "expectedCharacter": "ㅏ"
+      
     }
   ]
   

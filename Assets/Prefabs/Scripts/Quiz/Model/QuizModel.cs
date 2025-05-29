@@ -43,6 +43,10 @@ public class ImageDrawingQuiz : QuizItem
     public string imagePath;
     public string expectedCharacter;
 
+    public float imageRelativeWidth;
+
+    public float imageRelativeHeight;
+
 
     // Other overridden methods...
 }

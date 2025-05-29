@@ -7,22 +7,7 @@ using EasyTextEffects.Editor.MyBoxCopy.Extensions;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
-public enum ButtonMode
-{
-    Initial,  // Value = 0 (default)
-    StartQuiz,   // Value = 1
-    DoingQuiz,  // Value = 2
-    Finish    // Value = 3
-}
 
-public enum CurrentTypeQuiz
-{
-    multipleChoice,
-    sound,
-    image,
-
-    none
-}
 
 public class Quiz1ModalScript : MonoBehaviour
 {
@@ -52,6 +37,9 @@ public class Quiz1ModalScript : MonoBehaviour
     [SerializeField] private GameObject soundQuestion;
     [SerializeField] private GameObject imageQuestion;
 
+    [SerializeField] private GameObject imageQuestionWhiteboardAttachmentGameObject;
+
+
 
     private Button buttonPlaySoundQuestion;
     private TextMeshProUGUI hangulWordSoundQuestion;
@@ -78,6 +66,8 @@ public class Quiz1ModalScript : MonoBehaviour
     private string answerSoundHanguel = "";
 
     private VoiceQuestionRecognition voiceQuestionRecognition;
+
+    private Image imageQuestionWhiteboardAttachment;
 
     private ButtonMode buttonMode = ButtonMode.Initial;
 
@@ -151,6 +141,7 @@ public class Quiz1ModalScript : MonoBehaviour
     private void SetUpImageQuestion()
     {
         hangulWordImageQuestion = imageQuestion.transform.Find("KoreanWord")?.GetComponent<TextMeshProUGUI>();
+        imageQuestionWhiteboardAttachment = imageQuestionWhiteboardAttachmentGameObject.transform.Find("Image")?.GetComponent<Image>();
     }
 
     private void SetUpSoundPlayerManager()
@@ -308,6 +299,13 @@ public class Quiz1ModalScript : MonoBehaviour
                 ImageDrawingQuiz imageDrawingQuizData = quizItems[currentIndexQuiz] as ImageDrawingQuiz;
                 hangulWordImageQuestion.text = imageDrawingQuizData.expectedCharacter;
                 hangulWordImageQuestion.fontSize = 27;
+                Color currentColor = imageQuestionWhiteboardAttachment.color; // Get the current color
+                currentColor.a = 0f;                       // Set the alpha component to 0
+                imageQuestionWhiteboardAttachment.color = currentColor;
+                imageQuestionWhiteboardAttachment.sprite = Resources.Load<Sprite>(imageDrawingQuizData.imagePath);
+                imageQuestionWhiteboardAttachment.rectTransform.sizeDelta = new Vector2(imageDrawingQuizData.imageRelativeWidth, imageDrawingQuizData.imageRelativeHeight);
+                currentColor.a = 1f;                       // Set the alpha component to 0
+                imageQuestionWhiteboardAttachment.color = currentColor;
             }
 
 

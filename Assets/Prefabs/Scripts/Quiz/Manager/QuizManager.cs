@@ -2,7 +2,22 @@ using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
+public enum ButtonMode
+{
+    Initial,  // Value = 0 (default)
+    StartQuiz,   // Value = 1
+    DoingQuiz,  // Value = 2
+    Finish    // Value = 3
+}
 
+public enum CurrentTypeQuiz
+{
+    multipleChoice,
+    sound,
+    image,
+
+    none
+}
 public class QuizManager : MonoBehaviour
 {
 
