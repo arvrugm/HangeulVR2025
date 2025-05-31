@@ -18,6 +18,10 @@ public class Quiz1ModalScript : MonoBehaviour
     private RectTransform modalButtonRect;
     private QuizManager quizManager;
 
+    private OCRController ocrController;
+
+    [SerializeField] private Camera screenshotCamera;
+
     // Quiz Main Controller Variables
     private CurrentTypeQuiz currentTypeQuiz = CurrentTypeQuiz.none;
     private int currentIndexQuiz = 0;
@@ -64,6 +68,7 @@ public class Quiz1ModalScript : MonoBehaviour
     private ButtonOptionsGenerator buttonGenerator;
 
     private string answerSoundHanguel = "";
+    private string answerImageHanguel = "";
 
     private VoiceQuestionRecognition voiceQuestionRecognition;
 
@@ -140,6 +145,8 @@ public class Quiz1ModalScript : MonoBehaviour
 
     private void SetUpImageQuestion()
     {
+        ocrController = gameObject.AddComponent<OCRController>();
+        ocrController.screenshotCamera = screenshotCamera;
         hangulWordImageQuestion = imageQuestion.transform.Find("KoreanWord")?.GetComponent<TextMeshProUGUI>();
         imageQuestionWhiteboardAttachment = imageQuestionWhiteboardAttachmentGameObject.transform.Find("Image")?.GetComponent<Image>();
     }
@@ -286,9 +293,6 @@ public class Quiz1ModalScript : MonoBehaviour
             else
             {
                 buttonModal.interactable = false;
-                ColorBlock buttonColors = buttonModal.colors;
-                buttonColors.selectedColor = new Color(0.83137f, 0.4666f, 0.10588f);
-                buttonModal.colors = buttonColors;
                 tmpTextButton.text = "...";
                 finishSelectAnswer = false;
                 textQuestion.gameObject.SetActive(false);
@@ -306,6 +310,7 @@ public class Quiz1ModalScript : MonoBehaviour
                 imageQuestionWhiteboardAttachment.rectTransform.sizeDelta = new Vector2(imageDrawingQuizData.imageRelativeWidth, imageDrawingQuizData.imageRelativeHeight);
                 currentColor.a = 1f;                       // Set the alpha component to 0
                 imageQuestionWhiteboardAttachment.color = currentColor;
+                answerImageHanguel = imageDrawingQuizData.expectedCharacter;
             }
 
 
@@ -423,7 +428,40 @@ public class Quiz1ModalScript : MonoBehaviour
         }
         else if (currentTypeQuiz == CurrentTypeQuiz.image)
         {
+            tmpTextButton.fontSize = 20;
+            buttonModal.interactable = true;
 
+            ColorBlock buttonColorsLoading = buttonModal.colors;
+            buttonColorsLoading.selectedColor = new Color(0.83137f, 0.4666f, 0.10588f);
+            buttonModal.colors = buttonColorsLoading;
+            tmpTextButton.text = "Loading...";
+            tmpTextButton.color = Color.white;
+            Color currentColor = imageQuestionWhiteboardAttachment.color; // Get the current color
+            currentColor.a = 0f;                       // Set the alpha component to 0
+            imageQuestionWhiteboardAttachment.color = currentColor;
+            bool result = await ocrController.SendDataToServer(answer: answerImageHanguel, threshold: 0.8f);
+
+            if (result == true)
+            {
+                buttonModal.interactable = true;
+                ColorBlock buttonColorsCorrect = buttonModal.colors;
+                buttonColorsCorrect.normalColor = Color.green;
+                buttonColorsCorrect.selectedColor = Color.green;
+                buttonModal.colors = buttonColorsCorrect;
+                tmpTextButton.text = "Next";
+                tmpTextButton.color = Color.white;
+                playSoundFromPath.Play("Hanguel/Sounds/correctSound");
+
+                finishSelectAnswer = true;
+            }
+            else
+            {
+                buttonModal.interactable = false;
+                tmpTextButton.text = "Try Again";
+                currentColor.a = 1f;                       // Set the alpha component to 0
+                imageQuestionWhiteboardAttachment.color = currentColor;
+                playSoundFromPath.Play("Hanguel/Sounds/wrongSound");
+            }
 
         }
         else

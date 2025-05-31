@@ -7,6 +7,7 @@ public class GameManager : MonoBehaviour
 {
     // Singleton pattern to access GameManager from anywhere
     public static GameManager Instance { get; private set; }
+    private const int MAX_SAVE_SLOTS = 3;
 
     // Current game state
     public enum GameState { Menu, Playing, Paused, GameOver }
@@ -25,6 +26,9 @@ public class GameManager : MonoBehaviour
     public List<HangulData> listOfHangulVowelData = new List<HangulData>();
     public List<HangulData> listOfHangulKonsonanData = new List<HangulData>();
 
+    public List<UserGameData> listUserGameData = new List<UserGameData>();
+    public int currentSelectedSlotGame = 0;
+
 
     // Awake is called when the script instance is being loaded
     private void Awake()
@@ -39,6 +43,7 @@ public class GameManager : MonoBehaviour
         {
             Destroy(gameObject);
         }
+        InitializeUserGameData();
         InitializeHangulData();
     }
 
@@ -167,7 +172,62 @@ public class GameManager : MonoBehaviour
                 break;
         }
     }
+    public bool HasSaveData(int slot)
+    {
+        if (slot < 0 || slot >= MAX_SAVE_SLOTS) return false;
+        return PlayerPrefs.GetInt($"Slot{slot}_HasData", 0) == 1;
+    }
 
+    public UserGameData LoadUserGameData(int slot)
+    {
+        if (slot < 0 || slot >= MAX_SAVE_SLOTS)
+        {
+            Debug.LogError("Invalid save slot: " + slot);
+            return new UserGameData();
+        }
+
+        string prefix = $"Slot{slot}_";
+
+        if (!HasSaveData(slot))
+        {
+            Debug.Log($"No save data in slot {slot}");
+            return new UserGameData();
+        }
+
+        UserGameData data = new UserGameData();
+        data.playerName = PlayerPrefs.GetString(prefix + "PlayerName", "");
+        data.completionDate = PlayerPrefs.GetString(prefix + "CompletionDate", "");
+        data.level = PlayerPrefs.GetInt(prefix + "Level", 0);
+        data.score = PlayerPrefs.GetInt(prefix + "Score", 0);
+        data.hasData = true;
+
+        return data;
+    }
+
+    public void SaveUserGameData(string playerName, int level, int score)
+    {
+
+        UserGameData data = new UserGameData(playerName, level, score, true);
+
+        string prefix = $"Slot{currentSelectedSlotGame}_";
+        PlayerPrefs.SetString(prefix + "PlayerName", data.playerName);
+        PlayerPrefs.SetString(prefix + "CompletionDate", data.completionDate);
+        PlayerPrefs.SetInt(prefix + "Level", data.level);
+        PlayerPrefs.SetInt(prefix + "Score", data.score);
+        PlayerPrefs.SetInt(prefix + "HasData", 1); // Mark slot as used
+
+        PlayerPrefs.Save();
+        Debug.Log($"Saved to slot {currentSelectedSlotGame}: {playerName} completed level {level} with score {score}");
+    }
+
+    void InitializeUserGameData()
+    {
+        for (int i = 0; i < MAX_SAVE_SLOTS; i++)
+        {
+            UserGameData userGameData = LoadUserGameData(i);
+            listUserGameData.Add(userGameData);
+        }
+    }
 
     void InitializeHangulData()
     {
@@ -579,4 +639,33 @@ public class HangulData
         return 0; // No bonus if already learned
     }
 
+}
+
+
+public class UserGameData
+{
+    public string playerName;
+    public string completionDate;
+    public int level;
+    public int score;
+
+    public bool hasData;
+
+    public UserGameData()
+    {
+        playerName = "";
+        completionDate = "";
+        level = 0;
+        score = 0;
+        hasData = false;
+    }
+
+    public UserGameData(string name, int levelNumber, int playerScore, bool hasDataParam)
+    {
+        playerName = name;
+        level = levelNumber;
+        score = playerScore;
+        hasData = hasDataParam;
+        completionDate = System.DateTime.Now.ToString("yyyy-MM-dd HH:mm");
+    }
 }

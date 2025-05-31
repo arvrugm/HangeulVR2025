@@ -5,7 +5,7 @@ EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Scenes:
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/RealWhiteboard.unity
     guid: 99c9720ab356a0642a771bea13969a05
   - enabled: 0
@@ -14,7 +14,7 @@ EditorBuildSettings:
   - enabled: 0
     path: Assets/Scenes/InitialScene.unity
     guid: 54ac3d5b556f74d478ac3e750e05465b
-  - enabled: 0
+  - enabled: 1
     path: Assets/Scenes/MenuScene.unity
     guid: a3e145737f0264fb6b8a0f2bc49e24a1
   - enabled: 0

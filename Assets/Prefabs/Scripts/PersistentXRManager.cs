@@ -74,7 +74,7 @@ public class PersistentXRManager : MonoBehaviour
 
 
         // Load the menu scene
-        gameManager.SwitchSceneToPosition("LineAnimationHangul", "SpawnPoint");
+        gameManager.SwitchSceneToPosition("MenuScene", "SpawnPointMenuScene");
         yield return new WaitForSeconds(0.1f);
     }
 
