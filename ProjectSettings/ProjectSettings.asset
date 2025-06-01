@@ -141,7 +141,9 @@ PlayerSettings:
   visionOSBundleVersion: 1.0
   tvOSBundleVersion: 1.0
   bundleVersion: 0.1.0
-  preloadedAssets: []
+  preloadedAssets:
+  - {fileID: -1665684656153595954, guid: d6cf2d12e86d44e4abac4ee858ec48dc, type: 2}
+  - {fileID: -1137477707419157787, guid: 9fb9d6f5b91394ad7b3a053f41c24946, type: 2}
   metroInputSource: 0
   wsaTransparentSwapchain: 0
   m_HolographicPauseOnTrackingLoss: 1
