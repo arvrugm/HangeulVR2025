@@ -14,7 +14,8 @@ public class MenuModalScript : MonoBehaviour
     private CanvasGroup newGameButtonCanvasGroup;
     private RectTransform newGameButtonRectTransform;
 
-
+    [SerializeField] private GameObject loadGameGameobject;
+    private LoadGameScript loadGameScript;
     private GameObject loadButton;
     private CanvasGroup loadButtonCanvasGroup;
     private RectTransform loadButtonRectTransform;
@@ -52,6 +53,10 @@ public class MenuModalScript : MonoBehaviour
         newGameScript = newGameGameobject.GetComponent<NewGameScript>();
         newGameScript.OnCloseModal += HandleOnCloseSubModal;
         newGameScript.Setup();
+
+        loadGameScript = loadGameGameobject.GetComponent<LoadGameScript>();
+        loadGameScript.OnCloseModal += HandleOnCloseSubModal;
+        loadGameScript.Setup();
 
 
     }
@@ -91,6 +96,7 @@ public class MenuModalScript : MonoBehaviour
                 break;
             case 1:
                 FadeOutAllButtons();
+                loadGameScript.OnShowLoadGameModal();
                 break;
             case 2:
                 FadeOutAllButtons();
