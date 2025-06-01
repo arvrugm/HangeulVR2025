@@ -74,7 +74,7 @@ public class PersistentXRManager : MonoBehaviour
 
 
         // Load the menu scene
-        gameManager.SwitchSceneToPosition("MenuScene", "SpawnPointMenuScene");
+        gameManager.SwitchSceneToPosition("MenuScene", "SpawnPoint");
         yield return new WaitForSeconds(0.1f);
     }
 
@@ -87,11 +87,14 @@ public class PersistentXRManager : MonoBehaviour
             Transform cameraOffset = xrOrigin.transform.Find("Camera Offset");
             if (cameraOffset != null)
             {
+                Debug.Log("Reposition One");
                 Vector3 heightAdjustment = new Vector3(0, cameraOffset.localPosition.y, 0);
                 xrOrigin.transform.SetPositionAndRotation(spawnPoint.position - heightAdjustment, spawnPoint.rotation);
             }
             else
             {
+                Debug.Log("Reposition Two");
+
                 xrOrigin.transform.SetPositionAndRotation(spawnPoint.position, spawnPoint.rotation);
             }
         }

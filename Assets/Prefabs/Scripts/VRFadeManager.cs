@@ -34,6 +34,8 @@ public class VRFadeManager : MonoBehaviour
         // Create a quad in front of the camera
         fadeQuad = GameObject.CreatePrimitive(PrimitiveType.Quad);
         fadeQuad.name = "FadeQuad";
+        // DESTROY COLLIDER IMMEDIATELY after creation
+        DestroyImmediate(fadeQuad.GetComponent<Collider>());
 
         // Find the main camera (use Camera.main if it's tagged properly)
         Camera vrCamera = Camera.main;
@@ -41,6 +43,7 @@ public class VRFadeManager : MonoBehaviour
         {
             vrCamera = FindObjectOfType<Camera>();
         }
+
 
         if (vrCamera != null)
         {
@@ -64,8 +67,7 @@ public class VRFadeManager : MonoBehaviour
         }
         fadeRenderer.material = fadeMaterial;
 
-        // Disable collider
-        Destroy(fadeQuad.GetComponent<Collider>());
+
 
         // Make sure the quad is in front of everything
         fadeRenderer.sortingOrder = 32767; // Highest possible sorting order
@@ -132,44 +134,5 @@ public class VRFadeManager : MonoBehaviour
         isFading = false;
     }
 
-    // public IEnumerator TryAnimation(float fadeDuration, String targetSceneName, String targetSpawnPointName)
-    // {
-    //     // Trigger fade out - example using a static FadeManager class
-    //     FadeOut(fadeDuration);
 
-    //     // Wait for fade to complete
-    //     yield return new WaitForSeconds(fadeDuration);
-
-    //     // Switch scene
-    //     GameManager.Instance.SwitchSceneToPosition(targetSceneName, targetSpawnPointName);
-    //     Debug.Log("Eksekusi Nggak");
-
-    //     // Wait a moment for scene to start loading
-    //     yield return new WaitForSeconds(fadeDuration);
-    //     Debug.Log("Apakah Masih");
-
-    //     // Fade back in
-    //     FadeIn(fadeDuration);
-    // }
-
-    // Public method to immediately set full black (for initial scene load)
-    // public static void SetBlack()
-    // {
-    //     if (Instance != null)
-    //     {
-    //         Instance.fadeQuad.SetActive(true);
-    //         Instance.fadeMaterial.color = new Color(0, 0, 0, 1);
-    //     }
-    // }
-
-    // // Public method to immediately clear (for debugging)
-    // public static void ClearFade()
-    // {
-    //     if (Instance != null)
-    //     {
-    //         Instance.fadeMaterial.color = new Color(0, 0, 0, 0);
-    //         Instance.fadeQuad.SetActive(false);
-    //         Instance.isFading = false;
-    //     }
-    // }
 }

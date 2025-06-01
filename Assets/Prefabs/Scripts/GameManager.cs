@@ -134,7 +134,7 @@ public class GameManager : MonoBehaviour
         if (spawnPoint != null && PersistentXRManager.Instance != null)
         {
             // Access the XR System through its static Instance property
-            // PersistentXRManager.Instance.RepositionXROrigin(spawnPoint.transform);
+            PersistentXRManager.Instance.RepositionXROrigin(spawnPoint.transform);
         }
 
         // Unload the loading scene if it was used
