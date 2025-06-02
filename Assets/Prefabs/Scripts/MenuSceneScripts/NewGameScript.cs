@@ -181,5 +181,7 @@ public class NewGameScript : MonoBehaviour
     private void CreateNewDataGame(string name)
     {
         GameManager.Instance.SaveUserGameData(name, 1, 0);
+        GameManager.Instance.SwitchSceneToPosition("HistoryHangulExplanationScene", "SpawnPoint");
     }
+
 }

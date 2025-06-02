@@ -13,6 +13,9 @@ public class GameManager : MonoBehaviour
     public enum GameState { Menu, Playing, Paused, GameOver }
     public GameState currentState = GameState.Menu;
 
+    public HanguelManager hanguelManager;
+
+
     // private PersistentXRManager xrManager;
 
     // Scene loading settings
@@ -28,6 +31,7 @@ public class GameManager : MonoBehaviour
 
     public List<UserGameData> listUserGameData = new List<UserGameData>();
     public int currentSelectedSlotGame = 0;
+    public UserGameData currentUserGameData = new UserGameData();
 
 
     // Awake is called when the script instance is being loaded
@@ -108,6 +112,7 @@ public class GameManager : MonoBehaviour
     private IEnumerator SwitchSceneToPositionAsync(string sceneName, string spawnPointName)
     {
         // Similar to SwitchSceneAsync but with positioning
+        VRFadeManager.FadeIn(7f);
         // Show loading screen if enabled
         if (useLoadingScreen)
         {
@@ -145,6 +150,7 @@ public class GameManager : MonoBehaviour
 
         // Update game state
         currentState = GameState.Playing;
+
     }
 
     // Change the game state
@@ -200,7 +206,7 @@ public class GameManager : MonoBehaviour
         data.level = PlayerPrefs.GetInt(prefix + "Level", 0);
         data.score = PlayerPrefs.GetInt(prefix + "Score", 0);
         data.hasData = true;
-
+        currentUserGameData = data;
         return data;
     }
 
@@ -215,9 +221,44 @@ public class GameManager : MonoBehaviour
         PlayerPrefs.SetInt(prefix + "Level", data.level);
         PlayerPrefs.SetInt(prefix + "Score", data.score);
         PlayerPrefs.SetInt(prefix + "HasData", 1); // Mark slot as used
-
+        currentUserGameData = data;
         PlayerPrefs.Save();
         Debug.Log($"Saved to slot {currentSelectedSlotGame}: {playerName} completed level {level} with score {score}");
+    }
+    public void UpdateLevel(int newLevel)
+    {
+        if (currentUserGameData != null)
+        {
+            currentUserGameData.level = newLevel;
+            SaveUserGameData(); // Call the parameterless version
+        }
+    }
+
+    public void UpdateScore(int newScore)
+    {
+        if (currentUserGameData != null)
+        {
+            currentUserGameData.score = newScore;
+            SaveUserGameData();
+        }
+    }
+    private void SaveUserGameData()
+    {
+        if (currentUserGameData == null)
+        {
+            Debug.LogError("No current game data to save!");
+            return;
+        }
+
+        string prefix = $"Slot{currentSelectedSlotGame}_";
+        PlayerPrefs.SetString(prefix + "PlayerName", currentUserGameData.playerName);
+        PlayerPrefs.SetString(prefix + "CompletionDate", currentUserGameData.completionDate);
+        PlayerPrefs.SetInt(prefix + "Level", currentUserGameData.level);
+        PlayerPrefs.SetInt(prefix + "Score", currentUserGameData.score);
+        PlayerPrefs.SetInt(prefix + "HasData", 1);
+        PlayerPrefs.Save();
+
+        Debug.Log($"Updated slot {currentSelectedSlotGame}: {currentUserGameData.playerName}");
     }
 
     void InitializeUserGameData()
@@ -232,9 +273,13 @@ public class GameManager : MonoBehaviour
     void InitializeHangulData()
     {
         // Create basic vowels (모음)
-        CreateBasicVowelData();
+        hanguelManager = gameObject.AddComponent<HanguelManager>();
+        hanguelManager.LoadHangulData("HangulJsonDatabaseSesi1");
+        // CreateBasicVowelData();
         CreateBasilKonsonanData();
     }
+
+
 
     void CreateBasilKonsonanData()
     {
@@ -246,171 +291,10 @@ public class GameManager : MonoBehaviour
         listOfListHangulData.Add(listOfHangulKonsonanData);
     }
 
-    void CreateBasicVowelData()
-    {
-        CreateVowel_A();
-        CreateVowel_EO();
-        CreateVowel_O();
-        CreateVowel_U();
-        CreateVowel_EU();
-        CreateVowel_I();
-        listOfListHangulData.Add(listOfHangulVowelData);
-    }
 
 
-    void CreateVowel_A()
-    {
-        HangulData a = new HangulData(
-            "ㅏ",
-            "Resources/Hanguel/Sounds/a.wav",
-            "Resources/Hanguel/Images/a.png",
-            5);
-        List<Stroke> listStroke = new List<Stroke>(){
-             new Stroke()
-        {
-            points = new Vector3[] { new Vector3(0, 1.3f, 3.2f), new Vector3(0, 0.5f, 3.2f) },
-            drawDuration = 1f,
-            drawDelay = .3f,
-            isCircle = false
-        },
-        new Stroke()
-        {
-            points = new Vector3[] { new Vector3(0, 0.9f, 3.2f), new Vector3(0.12f, 0.9f, 3.2f) },
-            drawDuration = 1f,
-            drawDelay = 0f,
-            isCircle = false,
-        }
-        };
-        a.strokes = listStroke;
-
-        listOfHangulVowelData.Add(a);
-    }
-    void CreateVowel_EO()
-    {
-        HangulData a = new HangulData(
-            "ㅓ",
-            "Resources/Hanguel/Sounds/eo.wav",
-            "Resources/Hanguel/Images/eo.png",
-            5);
-        List<Stroke> listStroke = new List<Stroke>(){
-        new Stroke()
-        {
-            points = new Vector3[] { new Vector3(0, 1.3f, 3.2f), new Vector3(0, 0.5f, 3.2f) },
-            drawDuration = 1f,
-            drawDelay = .3f,
-            isCircle = false
-        },
-        new Stroke()
-        {
-            points = new Vector3[] { new Vector3(-0.12f, 0.9f, 3.2f), new Vector3(0, 0.9f, 3.2f) },
-            drawDuration = 1f,
-            drawDelay = 0f,
-            isCircle = false,
-        }
-        };
-        a.strokes = listStroke;
-
-        listOfHangulVowelData.Add(a);
-    }
-
-    void CreateVowel_O()
-    {
-        HangulData a = new HangulData(
-            "ㅗ",
-            "Resources/Hanguel/Sounds/o.wav",
-            "Resources/Hanguel/Images/o.png",
-            5);
-        List<Stroke> listStroke = new List<Stroke>(){
-         new Stroke()
-        {
-            points = new Vector3[] { new Vector3(0, 1.3f, 3.2f), new Vector3(0, 0.9f, 3.2f) },
-            drawDuration = 1f,
-            drawDelay = .3f,
-            isCircle = false
-        },
-        new Stroke()
-        {
-            points = new Vector3[] { new Vector3(-0.4f, 0.9f, 3.2f), new Vector3(0.4f, 0.9f, 3.2f) },
-            drawDuration = 1f,
-            drawDelay = 0f,
-            isCircle = false,
-        }
-        };
-        a.strokes = listStroke;
-
-        listOfHangulVowelData.Add(a);
-    }
-
-    void CreateVowel_U()
-    {
-        HangulData a = new HangulData(
-            "ㅜ",
-            "Resources/Hanguel/Sounds/u.wav",
-            "Resources/Hanguel/Images/u.png",
-            5);
-        List<Stroke> listStroke = new List<Stroke>(){
-         new Stroke()
-        {
-            points = new Vector3[] { new Vector3(-0.4f, 0.9f, 3.2f), new Vector3(0.4f, 0.9f, 3.2f) },
-            drawDuration = 1f,
-            drawDelay = .3f,
-            isCircle = false,
-        },
-        new Stroke()
-        {
-            points = new Vector3[] { new Vector3(0, 0.9f, 3.2f), new Vector3(0, 0.5f, 3.2f) },
-            drawDuration = 1f,
-            drawDelay = 0f,
-            isCircle = false,
-        }
-        };
-        a.strokes = listStroke;
-
-        listOfHangulVowelData.Add(a);
-    }
 
 
-    void CreateVowel_EU()
-    {
-        HangulData a = new HangulData(
-            "ㅡ",
-            "Resources/Hanguel/Sounds/eu.wav",
-            "Resources/Hanguel/Images/eu.png",
-            5);
-        List<Stroke> listStroke = new List<Stroke>(){
-         new Stroke()
-        {
-            points = new Vector3[] { new Vector3(-0.4f, 0.9f, 3.2f), new Vector3(0.4f, 0.9f, 3.2f) },
-            drawDuration = 1f,
-            drawDelay = .3f,
-            isCircle = false,
-        },
-        };
-        a.strokes = listStroke;
-
-        listOfHangulVowelData.Add(a);
-    }
-
-    void CreateVowel_I()
-    {
-        HangulData a = new HangulData(
-            "ㅣ",
-            "Resources/Hanguel/Sounds/i.wav",
-            "Resources/Hanguel/Images/i.png",
-            5);
-        List<Stroke> listStroke = new List<Stroke>(){
-        new Stroke()
-        {
-            points = new Vector3[] { new Vector3(0, 1.3f, 3.2f), new Vector3(0, 0.5f, 3.2f) },
-            drawDuration = 1f,
-            drawDelay = .3f,
-            isCircle = false
-        },
-        };
-        a.strokes = listStroke;
-
-        listOfHangulVowelData.Add(a);
-    }
 
 
     void CreateKonsonan_Silent()

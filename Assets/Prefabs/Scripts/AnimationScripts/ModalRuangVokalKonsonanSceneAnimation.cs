@@ -47,7 +47,7 @@ public class ModalRuangVokalKonsonanSceneAnimation : MonoBehaviour
 
     void Start()
     {
-        listHangulData = GameManager.Instance.listOfListHangulData[currentListofListHangulDataIndex];
+        listHangulData = GameManager.Instance.hanguelManager.listHangulData.GetRange(0, 5);
         rightModalRect = rightModalCanvasGroup.GetComponent<RectTransform>();
     }
 

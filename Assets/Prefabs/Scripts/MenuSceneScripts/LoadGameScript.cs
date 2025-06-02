@@ -12,17 +12,26 @@ public class LoadGameScript : MonoBehaviour
     private CanvasGroup canvasGroupLoadGameModal;
     private RectTransform rectTransformLoadGameModal;
 
+    [SerializeField] private GameObject levelSelectionLoadGameModal;
+    private CanvasGroup canvasGroupLevelSelection;
+    private RectTransform rectTransformLevelSelection;
+
     public event Action OnCloseModal;
 
     private List<UserGameData> listUserGameData;
+
+    private readonly List<Button> listStage = new List<Button>();
 
     public void Setup()
     {
 
         canvasGroupLoadGameModal = gameObject.GetComponent<CanvasGroup>();
         rectTransformLoadGameModal = gameObject.GetComponent<RectTransform>();
+        canvasGroupLevelSelection = levelSelectionLoadGameModal.GetComponent<CanvasGroup>();
+        rectTransformLevelSelection = levelSelectionLoadGameModal.GetComponent<RectTransform>();
         listUserGameData = GameManager.Instance.listUserGameData;
         CheckUserGameData();
+        GetLevelSelectionButtonComponent();
 
 
     }
@@ -46,6 +55,18 @@ public class LoadGameScript : MonoBehaviour
         });
         if (isInvokeMenuButtons) OnCloseModal.Invoke();
     }
+
+    private void GetLevelSelectionButtonComponent()
+    {
+        listStage.Clear();
+        for (int i = 1; i < 4; i++)
+        {
+
+            listStage.Add(levelSelectionLoadGameModal.transform.GetChild(0).GetChild(i).GetComponent<Button>());
+        }
+    }
+
+
 
     private void CheckUserGameData()
     {
@@ -83,7 +104,7 @@ public class LoadGameScript : MonoBehaviour
                     if (userGameData.hasData)
                     {
                         GameManager.Instance.currentSelectedSlotGame = optionIndex;
-                        LoadGameNow();
+                        StartCoroutine(LoadDataWithDelay(optionIndex));
                     }
                     else
                     {
@@ -97,8 +118,79 @@ public class LoadGameScript : MonoBehaviour
     }
 
 
-    private void LoadGameNow()
+
+    IEnumerator LoadDataWithDelay(int optionIndex)
     {
-        Debug.Log("Load Game Now");
+        LoadGameData(optionIndex);
+
+        yield return new WaitForSeconds(0.00000000001f);
+
+        OnShowSelectionLoadGameModal();
+    }
+
+
+    private void LoadGameData(int index)
+    {
+        GameManager.Instance.LoadUserGameData(index);
+        int userLevel = GameManager.Instance.currentUserGameData.level;
+        for (int i = 0; i < listStage.Count; i++)
+        {
+            int currentIndex = i;
+            if (i < userLevel)
+            {
+
+                listStage[i].interactable = true;
+                listStage[i].onClick.AddListener(() => { SetLevelSelectionDataBasedOnUserData(currentIndex); });
+            }
+            else
+            {
+                listStage[i].interactable = false;
+            }
+
+
+        }
+    }
+
+    private void OnShowSelectionLoadGameModal()
+    {
+        canvasGroupLevelSelection.alpha = 0;
+        rectTransformLevelSelection.localScale = Vector3.zero;
+        levelSelectionLoadGameModal.SetActive(true);
+        gameObject.SetActive(false);
+        canvasGroupLevelSelection.DOFade(1, 1f).SetEase(Ease.OutQuint);
+        rectTransformLevelSelection.DOScale(new Vector3(0.0147F, 0.0147F, 0.0147F), 1f).SetEase(Ease.OutQuint);
+    }
+
+
+    public void OnCloseSelectionLoadGameModal()
+    {
+
+        canvasGroupLevelSelection.DOFade(0, 1f).SetEase(Ease.OutQuint);
+        rectTransformLevelSelection.DOScale(Vector3.zero, 1f).SetEase(Ease.OutQuint).OnComplete(() =>
+        {
+            levelSelectionLoadGameModal.SetActive(false);
+        });
+        OnShowLoadGameModal();
+
+
+    }
+
+    private void SetLevelSelectionDataBasedOnUserData(int index)
+    {
+
+        switch (index)
+        {
+            case 0:
+                Debug.Log("index 0");
+                GameManager.Instance.SwitchSceneToPosition("HistoryHangulExplanationScene", "SpawnPoint");
+                break;
+            case 1:
+                Debug.Log("index 1");
+
+                GameManager.Instance.SwitchSceneToPosition("RuangVokalTunggal", "SpawnPoint");
+                break;
+            default:
+                return;
+        }
     }
 }

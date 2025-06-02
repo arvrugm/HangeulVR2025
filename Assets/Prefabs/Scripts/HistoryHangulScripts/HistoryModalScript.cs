@@ -86,6 +86,11 @@ public class HistoryModalScript : MonoBehaviour
             LastSectionText();
         }
 
+        if (indexText == 8)
+        {
+            FinishScene();
+        }
+
         indexText += 1;
 
 
@@ -197,5 +202,12 @@ public class HistoryModalScript : MonoBehaviour
             buttonText.text = "Masuk";
         });
 
+    }
+
+    private void FinishScene()
+    {
+
+        GameManager.Instance.UpdateLevel(2);
+        GameManager.Instance.SwitchSceneToPosition("RuangVokalTunggal", "SpawnPoint");
     }
 }
