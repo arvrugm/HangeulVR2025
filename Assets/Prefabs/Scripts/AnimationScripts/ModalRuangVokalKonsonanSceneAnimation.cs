@@ -44,10 +44,22 @@ public class ModalRuangVokalKonsonanSceneAnimation : MonoBehaviour
 
 
     private AnimateText textAnimationScript;
+    private HanguelManager hanguelManager;
+
+
+
+
+
+
+    void Awake()
+    {
+        hanguelManager = gameObject.AddComponent<HanguelManager>();
+        hanguelManager.LoadHangulData("HangulJsonDatabaseSesi2");
+    }
 
     void Start()
     {
-        listHangulData = GameManager.Instance.hanguelManager.listHangulData.GetRange(0, 5);
+        listHangulData = hanguelManager.listHangulData.GetRange(0, 5);
         rightModalRect = rightModalCanvasGroup.GetComponent<RectTransform>();
     }
 
@@ -59,7 +71,7 @@ public class ModalRuangVokalKonsonanSceneAnimation : MonoBehaviour
 
     public void OnPlayCharacter(int index)
     {
-
+        Debug.Log("Sound Path: " + listHangulData[index].soundPath);
         PlaySoundFromPath(listHangulData[index].soundPath, () =>
         {
             hangulDrawerWithGuidenceClass.PlayHanguel(listHangulData[index].strokes);

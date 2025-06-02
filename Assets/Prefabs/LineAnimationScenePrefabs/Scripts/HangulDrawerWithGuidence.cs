@@ -67,12 +67,12 @@ public class HangulDrawerWithGuidence : MonoBehaviour
     }
 
 
-    public void PlayHanguel(List<Stroke> strokesParams)
+    public void PlayHanguel(List<Stroke> strokesParams, System.Action onComplete = null)
     {
         ClearAllStrokes();
         strokes = strokesParams;
         EnsureArrowPrefab();
-        StartCoroutine(DrawHangulCharacter());
+        StartCoroutine(DrawHangulCharacter(onComplete));
 
     }
 
@@ -212,7 +212,7 @@ public class HangulDrawerWithGuidence : MonoBehaviour
         }
     }
 
-    private IEnumerator DrawHangulCharacter()
+    private IEnumerator DrawHangulCharacter(System.Action onComplete = null)
     {
         foreach (Stroke stroke in strokes)
         {
@@ -228,6 +228,8 @@ public class HangulDrawerWithGuidence : MonoBehaviour
                 yield return StartCoroutine(DrawLineStroke(stroke));
             }
         }
+
+        onComplete.Invoke();
     }
 
     // Draw a circle stroke

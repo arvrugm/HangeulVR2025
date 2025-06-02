@@ -206,6 +206,12 @@ public class GameManager : MonoBehaviour
         data.level = PlayerPrefs.GetInt(prefix + "Level", 0);
         data.score = PlayerPrefs.GetInt(prefix + "Score", 0);
         data.hasData = true;
+        string learnedJson = PlayerPrefs.GetString(prefix + "LearnedCharacters", "");
+        if (!string.IsNullOrEmpty(learnedJson))
+        {
+            var wrapper = JsonUtility.FromJson<Serializable<List<string>>>(learnedJson);
+            data.learnedCharacters = wrapper.target;
+        }
         currentUserGameData = data;
         return data;
     }
@@ -221,6 +227,8 @@ public class GameManager : MonoBehaviour
         PlayerPrefs.SetInt(prefix + "Level", data.level);
         PlayerPrefs.SetInt(prefix + "Score", data.score);
         PlayerPrefs.SetInt(prefix + "HasData", 1); // Mark slot as used
+        string learnedJson = JsonUtility.ToJson(new Serializable<List<string>>(data.learnedCharacters));
+        PlayerPrefs.SetString(prefix + "LearnedCharacters", learnedJson);
         currentUserGameData = data;
         PlayerPrefs.Save();
         Debug.Log($"Saved to slot {currentSelectedSlotGame}: {playerName} completed level {level} with score {score}");
@@ -242,6 +250,13 @@ public class GameManager : MonoBehaviour
             SaveUserGameData();
         }
     }
+
+
+    public void CompleteLesson(string hangulCharacter)
+    {
+        currentUserGameData.MarkCharacterLearned(hangulCharacter);
+        SaveUserGameData(); // Your update function
+    }
     private void SaveUserGameData()
     {
         if (currentUserGameData == null)
@@ -256,10 +271,14 @@ public class GameManager : MonoBehaviour
         PlayerPrefs.SetInt(prefix + "Level", currentUserGameData.level);
         PlayerPrefs.SetInt(prefix + "Score", currentUserGameData.score);
         PlayerPrefs.SetInt(prefix + "HasData", 1);
+        string learnedJson = JsonUtility.ToJson(new Serializable<List<string>>(currentUserGameData.learnedCharacters));
+        PlayerPrefs.SetString(prefix + "LearnedCharacters", learnedJson);
         PlayerPrefs.Save();
 
         Debug.Log($"Updated slot {currentSelectedSlotGame}: {currentUserGameData.playerName}");
     }
+
+
 
     void InitializeUserGameData()
     {
@@ -274,7 +293,7 @@ public class GameManager : MonoBehaviour
     {
         // Create basic vowels (모음)
         hanguelManager = gameObject.AddComponent<HanguelManager>();
-        hanguelManager.LoadHangulData("HangulJsonDatabaseSesi1");
+        hanguelManager.LoadHangulData("HangulJsonDatabaseSesi2");
         // CreateBasicVowelData();
         CreateBasilKonsonanData();
     }
@@ -533,6 +552,8 @@ public class UserGameData
     public int level;
     public int score;
 
+    public List<string> learnedCharacters = new List<string>();
+
     public bool hasData;
 
     public UserGameData()
@@ -542,6 +563,7 @@ public class UserGameData
         level = 0;
         score = 0;
         hasData = false;
+        learnedCharacters = new List<string>();
     }
 
     public UserGameData(string name, int levelNumber, int playerScore, bool hasDataParam)
@@ -551,5 +573,27 @@ public class UserGameData
         score = playerScore;
         hasData = hasDataParam;
         completionDate = System.DateTime.Now.ToString("yyyy-MM-dd HH:mm");
+        learnedCharacters = new List<string>();
     }
+
+    public bool IsCharacterLearned(string hangulWord)
+    {
+        return learnedCharacters.Contains(hangulWord);
+    }
+
+    // Mark character as learned
+    public void MarkCharacterLearned(string hangulWord)
+    {
+        if (!learnedCharacters.Contains(hangulWord))
+        {
+            learnedCharacters.Add(hangulWord);
+        }
+    }
+}
+
+[System.Serializable]
+public class Serializable<T>
+{
+    public T target;
+    public Serializable(T target) { this.target = target; }
 }
