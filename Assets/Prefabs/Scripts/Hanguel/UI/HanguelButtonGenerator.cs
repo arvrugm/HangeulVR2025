@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using DG.Tweening;
 using TMPro;
 using UnityEngine;
@@ -17,7 +18,7 @@ public class HanguelButtonGenerator : MonoBehaviour
     public float spacing = 10f;
 
     [Header("Hangul Data")]
-    public List<HangulData> hangulCharacters = new List<HangulData>();
+    private List<HangulData> hangulCharacters = new List<HangulData>();
 
     private List<GameObject> generatedInstances = new List<GameObject>();
     private List<Button> generatedButtons = new List<Button>();
@@ -26,15 +27,26 @@ public class HanguelButtonGenerator : MonoBehaviour
     private AudioSource audioSource;
     private HangulDrawerWithGuidence hangulDrawerWithGuidenceClass;
 
+    public Action<bool> checkAllHanguelsLearned;
 
+    public Action specialHanguelKonsonanData;
 
+    private int learnedCount = 0;
 
     public void Setup(AudioSource audioSourceParam, HangulDrawerWithGuidence hangulDrawerWithGuidenceClassParam)
     {
         audioSource = audioSourceParam;
         hangulDrawerWithGuidenceClass = hangulDrawerWithGuidenceClassParam;
+    }
+
+    public void GenerateButtons(List<HangulData> listHanguelDataParams)
+    {
+
         // Clear existing buttons
         ClearExistingButtons();
+        hangulCharacters = listHanguelDataParams;
+        hangulDrawerWithGuidenceClass.ClearAllStrokes();
+
 
         for (int i = 0; i < hangulCharacters.Count; i++)
         {
@@ -57,6 +69,14 @@ public class HanguelButtonGenerator : MonoBehaviour
             Button buttonComponent = buttonInstance.GetComponentInChildren<Button>();
             if (GameManager.Instance.currentUserGameData.IsCharacterLearned(hangulCharacters[i].hangulWord))
             {
+
+                learnedCount++;
+
+                // Check if all complete
+                if (learnedCount >= hangulCharacters.Count)
+                {
+                    checkAllHanguelsLearned?.Invoke(true);
+                }
                 ColorBlock buttonCurrentColor = buttonComponent.colors;
                 buttonCurrentColor.normalColor = new Color(0.33725f, 0.89019f, 0.30588f);
                 buttonCurrentColor.selectedColor = new Color(0.33725f, 0.89019f, 0.30588f);
@@ -107,15 +127,52 @@ public class HanguelButtonGenerator : MonoBehaviour
         {
             HangulData selectedData = hangulCharacters[index];
 
+            if (selectedData.hangulWord == "ㅇ")
+            {
+
+                if (!GameManager.Instance.currentUserGameData.IsCharacterLearned(selectedData.hangulWord))
+                {
+                    learnedCount++;
+
+                    // Check if all complete
+                    if (learnedCount >= hangulCharacters.Count)
+                    {
+                        checkAllHanguelsLearned?.Invoke(true);
+                    }
+                    specialHanguelKonsonanData?.Invoke();
+                    PlaySoundHanguel.Instance.PlaySoundFromPath("Resources/Hanguel/Sounds/collectCoinSound.wav", audioSource);
+                    GameManager.Instance.CompleteLesson(selectedData.hangulWord);
+                    ColorBlock buttonCurrentColor = button.colors;
+                    buttonCurrentColor.normalColor = new Color(0.33725f, 0.89019f, 0.30588f);
+                    buttonCurrentColor.selectedColor = new Color(0.33725f, 0.89019f, 0.30588f);
+
+                    button.colors = buttonCurrentColor;
+                    Image iconImage = button.transform.GetChild(0).GetComponent<Image>();
+                    Color currentColor = iconImage.color;
+                    currentColor.a = 0f;
+                    iconImage.color = currentColor;
+                    iconImage.sprite = Resources.Load<Sprite>("Textures/checkwhite");
+                    iconImage.DOFade(1, 1).SetEase(Ease.OutQuint);
+                    return;
+                }
+                else
+                {
+                    specialHanguelKonsonanData?.Invoke();
+                    return;
+                }
+            }
+
             // Play sound, start drawing, etc.
             PlayHangulSound(selectedData.soundPath, onComplete: () =>
             {
                 if (GameManager.Instance.currentUserGameData.IsCharacterLearned(selectedData.hangulWord))
                 {
+
                     StartDrawing(selectedData, button, false);
                 }
                 else
                 {
+
                     StartDrawing(selectedData, button, true);
                 }
             });
@@ -156,12 +213,13 @@ public class HanguelButtonGenerator : MonoBehaviour
         gridLayout.childAlignment = TextAnchor.MiddleCenter;
     }
 
-    void ClearExistingButtons()
+    public void ClearExistingButtons()
     {
-        foreach (Transform child in parentContainer)
+        for (int i = parentContainer.childCount - 1; i >= 0; i--)
         {
-            DestroyImmediate(child.gameObject);
+            DestroyImmediate(parentContainer.GetChild(i).gameObject);
         }
+        learnedCount = 0;
         generatedText.Clear();
         generatedButtons.Clear();
         generatedInstances.Clear();
@@ -179,6 +237,13 @@ public class HanguelButtonGenerator : MonoBehaviour
           {
               if (isPlayedCollectPoint)
               {
+                  learnedCount++;
+
+                  // Check if all complete
+                  if (learnedCount >= hangulCharacters.Count)
+                  {
+                      checkAllHanguelsLearned?.Invoke(true);
+                  }
                   PlaySoundHanguel.Instance.PlaySoundFromPath("Resources/Hanguel/Sounds/collectCoinSound.wav", audioSource);
                   GameManager.Instance.CompleteLesson(data.hangulWord);
 
@@ -198,4 +263,7 @@ public class HanguelButtonGenerator : MonoBehaviour
 
 
     }
+
+
+
 }

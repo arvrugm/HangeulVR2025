@@ -44,7 +44,7 @@ public class HangulDrawerWithGuidence : MonoBehaviour
     //     StartCoroutine(DrawHangulCharacter());
     // }
 
-    void ClearAllStrokes()
+    public void ClearAllStrokes()
     {
         // Find all Line Stroke and Circle Stroke objects
         Transform[] allChildren = transform.GetComponentsInChildren<Transform>();

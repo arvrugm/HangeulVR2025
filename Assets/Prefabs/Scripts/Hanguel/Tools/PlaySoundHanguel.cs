@@ -39,6 +39,7 @@ public class PlaySoundHanguel : MonoBehaviour
 
     private IEnumerator LoadAndPlaySound(string soundPath, AudioSource audioSource, Action onComplete)
     {
+
         // Extract the filename without extension or path
         string filename = System.IO.Path.GetFileNameWithoutExtension(soundPath);
 

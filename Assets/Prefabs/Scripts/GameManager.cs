@@ -349,8 +349,8 @@ public class GameManager : MonoBehaviour
     {
 
         HangulData a = new HangulData(
-                   "ㅇ",
-                   "Resources/Hanguel/Sounds/o.wav",
+                   "ㄱ",
+                   "Resources/Hanguel/Sounds/ge.wav",
                    "Resources/Hanguel/Images/o.png",
                    5);
         List<Stroke> listStroke = new List<Stroke>(){
@@ -377,7 +377,7 @@ public class GameManager : MonoBehaviour
     {
 
         HangulData a = new HangulData(
-                   "ㅇ",
+                   "ㄴ",
                    "Resources/Hanguel/Sounds/o.wav",
                    "Resources/Hanguel/Images/o.png",
                    5);
@@ -405,7 +405,7 @@ public class GameManager : MonoBehaviour
     {
 
         HangulData a = new HangulData(
-                   "ㅇ",
+                   "ㄷ",
                    "Resources/Hanguel/Sounds/o.wav",
                    "Resources/Hanguel/Images/o.png",
                    5);
@@ -440,7 +440,7 @@ public class GameManager : MonoBehaviour
     {
 
         HangulData a = new HangulData(
-                   "ㅇ",
+                   "ㄹ",
                    "Resources/Hanguel/Sounds/o.wav",
                    "Resources/Hanguel/Images/o.png",
                    5);
