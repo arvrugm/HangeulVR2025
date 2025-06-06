@@ -81,7 +81,7 @@ public class ModalRuangVokalKonsonanSceneAnimation : MonoBehaviour
                 if (CheckAllVowelsLearned())
                 {
                     NextLesson();
-                    listHangulData = GameManager.Instance.listOfListHangulData[currentListofListHangulDataIndex];
+                    // listHangulData = GameManager.Instance.listOfListHangulData[currentListofListHangulDataIndex];
                 }
             }
         });

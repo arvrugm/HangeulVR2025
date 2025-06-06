@@ -11,10 +11,10 @@ EditorBuildSettings:
   - enabled: 0
     path: Assets/Scenes/SpeechRecognition.unity
     guid: 9eb8dfbfd47e342cd86bcf5e88e44929
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/InitialScene.unity
     guid: 54ac3d5b556f74d478ac3e750e05465b
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/MenuScene.unity
     guid: a3e145737f0264fb6b8a0f2bc49e24a1
   - enabled: 0
@@ -23,7 +23,7 @@ EditorBuildSettings:
   - enabled: 0
     path: Assets/Scenes/TrainingHangulScene.unity
     guid: cd859faf804ab4f2cba11d6c623e5b90
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/HistoryHangulExplanationScene.unity
     guid: 67349c6cb743546988377be839cd0604
   - enabled: 1

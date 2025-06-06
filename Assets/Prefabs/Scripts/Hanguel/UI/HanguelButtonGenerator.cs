@@ -13,6 +13,10 @@ public class HanguelButtonGenerator : MonoBehaviour
     [SerializeField] private Transform parentContainer; // Your PlayButtonsVowel container
     [SerializeField] private GameObject buttonPrefab; // Your PlayButton prefab
 
+    [SerializeField] private GameObject continuousPrefab;
+
+    [SerializeField] private GameObject imageCombinationParameterPrefab;
+
     [Header("Layout Settings")]
     public int buttonsPerRow = 1;
     public float spacing = 10f;
@@ -20,9 +24,15 @@ public class HanguelButtonGenerator : MonoBehaviour
     [Header("Hangul Data")]
     private List<HangulData> hangulCharacters = new List<HangulData>();
 
+    private List<GameObject> parameterGeneratedInstances = new List<GameObject>();
+    private List<CanvasGroup> parameterGeneratedCanvasGroup = new List<CanvasGroup>();
     private List<GameObject> generatedInstances = new List<GameObject>();
     private List<Button> generatedButtons = new List<Button>();
     private List<TextMeshProUGUI> generatedText = new List<TextMeshProUGUI>();
+
+    private List<Image> backgroundImageHanguels = new List<Image>();
+
+    private List<HangulData> continuousHanguelCharacters = new List<HangulData>();
 
     private AudioSource audioSource;
     private HangulDrawerWithGuidence hangulDrawerWithGuidenceClass;
@@ -33,10 +43,160 @@ public class HanguelButtonGenerator : MonoBehaviour
 
     private int learnedCount = 0;
 
+    private bool isFinishCreateXParameter = false;
+    private bool isCreatingYParameter = true;
+
+    private bool isShowingFirstHanguelContinuous = true;
+
+    private int currentLoopData = 1;
+
+    private int loopShowingContinouousHanguel = 0;
+    private int loopShowingParameterContinouousHanguel = 0;
+
+    private int numberOfXParameter;
+    private int numberOfYParameter;
+
     public void Setup(AudioSource audioSourceParam, HangulDrawerWithGuidence hangulDrawerWithGuidenceClassParam)
     {
         audioSource = audioSourceParam;
         hangulDrawerWithGuidenceClass = hangulDrawerWithGuidenceClassParam;
+    }
+
+
+    public void GenerateContinuousButtonsWithParameter(List<HangulData> listHanguelDataParams, List<string> xParameterPath, List<string> yParameterPath)
+    {
+        continuousHanguelCharacters.AddRange(listHanguelDataParams);
+        hangulCharacters = listHanguelDataParams;
+        numberOfXParameter = xParameterPath.Count;
+        numberOfYParameter = yParameterPath.Count;
+        loopShowingContinouousHanguel = 0;
+
+        if (!isFinishCreateXParameter)
+        {
+            for (int i = 0; i < xParameterPath.Count; i++)
+            {
+                GameObject parameterInstance = Instantiate(imageCombinationParameterPrefab, parentContainer);
+                parameterInstance.SetActive(false);
+                parameterGeneratedInstances.Add(parameterInstance);
+                CanvasGroup canvasComponent = parameterInstance.GetComponent<CanvasGroup>();
+                parameterGeneratedCanvasGroup.Add(canvasComponent);
+
+                if (i == 0)
+                {
+                    parameterInstance.GetComponent<Image>().color = new Color(0, 0, 0, 0);
+                    parameterInstance.transform.GetChild(0).GetComponent<Image>().color = new Color(0, 0, 0, 0);
+                }
+                else
+                {
+
+                    if (i < Mathf.CeilToInt(xParameterPath.Count / 2f))
+                    {
+                        parameterInstance.GetComponent<Image>().color = new Color(0.9686f, 0.79215f, 0.67450f); // Orange
+                    }
+                    else
+                    {
+                        parameterInstance.GetComponent<Image>().color = new Color(0.74117f, 0.83921f, 0.9333f); // Blue
+                    }
+
+
+                    parameterInstance.transform.GetChild(0).GetComponent<Image>().sprite = Resources.Load<Sprite>(xParameterPath[i]);
+                }
+
+
+
+            }
+            isFinishCreateXParameter = true;
+        }
+        for (int i = 1; i <= hangulCharacters.Count; i++)
+        {
+
+            if (isCreatingYParameter)
+            {
+                GameObject parameterInstance = Instantiate(imageCombinationParameterPrefab, parentContainer);
+                parameterInstance.SetActive(false);
+                parameterGeneratedInstances.Add(parameterInstance);
+                CanvasGroup canvasComponent = parameterInstance.GetComponent<CanvasGroup>();
+                parameterGeneratedCanvasGroup.Add(canvasComponent);
+                parameterInstance.GetComponent<Image>().color = new Color(0.7725f, 0.8784f, 0.7019f); // Green
+                parameterInstance.transform.GetChild(0).GetComponent<Image>().sprite = Resources.Load<Sprite>(yParameterPath[0]);
+                isCreatingYParameter = false;
+                i--;
+            }
+            else
+            {
+
+
+                // Create button instance
+                GameObject buttonInstance = Instantiate(continuousPrefab, parentContainer);
+                buttonInstance.SetActive(false);
+                Image imageComponent = buttonInstance.GetComponent<Image>();
+                backgroundImageHanguels.Add(imageComponent);
+
+                generatedInstances.Add(buttonInstance);
+                Debug.Log(i);
+                // Debug.Log(i / currentLoopData);
+                // Debug.Log(Mathf.CeilToInt(xParameterPath.Count / 2f));
+                // Debug.Log(i / currentLoopData < Mathf.CeilToInt(xParameterPath.Count / 2f));
+                int indexForColoring = i - 1;
+                if (indexForColoring % (xParameterPath.Count - 1) < Mathf.FloorToInt(xParameterPath.Count / 2f))
+                {
+                    imageComponent.color = new Color(0.9686f, 0.79215f, 0.67450f, 0); // Orange
+                }
+                else
+                {
+                    imageComponent.color = new Color(0.74117f, 0.83921f, 0.9333f, 0); // Blue
+                }
+
+                // Setup the hangul text
+                SetupHangulText(buttonInstance, hangulCharacters[i - 1], fontSize: 20);
+
+                // Setup button click event
+                SetupButtonClick(buttonInstance, i - 1, true);
+
+                //Store reference
+                TextMeshProUGUI textComponent = buttonInstance.GetComponentInChildren<TextMeshProUGUI>();
+                generatedText.Add(textComponent);
+
+                //Store reference
+
+                // Store reference
+                // Button buttonComponent = buttonInstance.GetComponentInChildren<Button>();
+                // if (GameManager.Instance.currentUserGameData.IsCharacterLearned(hangulCharacters[i].hangulWord))
+                // {
+
+                //     learnedCount++;
+
+                //     // Check if all complete
+                //     if (learnedCount >= hangulCharacters.Count)
+                //     {
+                //         checkAllHanguelsLearned?.Invoke(true);
+                //     }
+                //     ColorBlock buttonCurrentColor = buttonComponent.colors;
+                //     buttonCurrentColor.normalColor = new Color(0.33725f, 0.89019f, 0.30588f);
+                //     buttonCurrentColor.selectedColor = new Color(0.33725f, 0.89019f, 0.30588f);
+                //     buttonComponent.colors = buttonCurrentColor;
+                //     // Get the Image component (the play icon)
+                //     Image iconImage = buttonComponent.transform.GetChild(0).GetComponent<Image>();
+
+                //     // Option 1: Change to a checkmark sprite
+                //     iconImage.sprite = Resources.Load<Sprite>("Textures/checkwhite"); // Your checkmark sprite
+
+                // }
+                // generatedButtons.Add(buttonComponent);
+                if (i / currentLoopData == xParameterPath.Count - 1)
+                {
+                    isCreatingYParameter = true;
+                    currentLoopData += 1;
+                }
+
+            }
+        }
+        SetupLayout();
+    }
+
+    private void clearContinuousHanguelCharacters()
+    {
+        continuousHanguelCharacters.Clear();
     }
 
     public void GenerateButtons(List<HangulData> listHanguelDataParams)
@@ -59,7 +219,7 @@ public class HanguelButtonGenerator : MonoBehaviour
             SetupHangulText(buttonInstance, hangulCharacters[i]);
 
             // Setup button click event
-            SetupButtonClick(buttonInstance, i);
+            SetupButtonClick(buttonInstance, i, false);
 
             //Store reference
             TextMeshProUGUI textComponent = buttonInstance.GetComponentInChildren<TextMeshProUGUI>();
@@ -95,7 +255,7 @@ public class HanguelButtonGenerator : MonoBehaviour
         SetupLayout();
     }
 
-    void SetupHangulText(GameObject buttonInstance, HangulData data)
+    void SetupHangulText(GameObject buttonInstance, HangulData data, float fontSize = 36)
     {
         // Find the text component (you'll need to add this to your prefab)
         TextMeshProUGUI textComponent = buttonInstance.GetComponentInChildren<TextMeshProUGUI>();
@@ -103,6 +263,7 @@ public class HanguelButtonGenerator : MonoBehaviour
         if (textComponent != null)
         {
             textComponent.text = data.hangulWord;
+            textComponent.fontSize = fontSize;
         }
         else
         {
@@ -110,15 +271,32 @@ public class HanguelButtonGenerator : MonoBehaviour
         }
     }
 
-    void SetupButtonClick(GameObject buttonInstance, int index)
+    void SetupButtonClick(GameObject buttonInstance, int index, bool isContinuousHanguelGeneratorType)
     {
-        Button button = buttonInstance.GetComponentInChildren<Button>();
+        Button button;
+        if (isContinuousHanguelGeneratorType)
+        {
+            button = buttonInstance.GetComponent<Button>();
+        }
+        else
+        {
+
+            button = buttonInstance.GetComponentInChildren<Button>();
+        }
+
         if (button != null)
         {
             // Remove existing listeners and add new one
             button.onClick.RemoveAllListeners();
-            button.onClick.AddListener(() => OnHangulButtonClick(index, button));
+            button.onClick.AddListener(() => OnHangulClicked(index, button));
+            // button.onClick.AddListener(() => OnHangulButtonClick(index, button));
+
         }
+    }
+
+    void OnHangulClicked(int index, Button button)
+    {
+        Debug.Log("IndexButtonPressed: " + index);
     }
 
     void OnHangulButtonClick(int index, Button button)
@@ -198,15 +376,60 @@ public class HanguelButtonGenerator : MonoBehaviour
         }
     }
 
-    void SetupLayout()
+    public void OnShowGameObjectContinuous()
     {
+
+        if (isShowingFirstHanguelContinuous)
+        {
+            for (int i = 0; i <= numberOfXParameter; i++)
+            {
+
+                if (i < numberOfXParameter - 1)
+                {
+                    generatedText[loopShowingContinouousHanguel].alpha = 0f;
+                    generatedInstances[loopShowingContinouousHanguel].SetActive(true);
+                    generatedText[loopShowingContinouousHanguel].DOFade(.5f, 1f).SetEase(Ease.InQuint);
+                    backgroundImageHanguels[loopShowingContinouousHanguel].DOFade(.2f, 1).SetEase(Ease.InQuint);
+                    loopShowingContinouousHanguel += 1;
+                }
+
+                parameterGeneratedInstances[loopShowingParameterContinouousHanguel].SetActive(true);
+                parameterGeneratedCanvasGroup[loopShowingParameterContinouousHanguel].DOFade(1, 1).SetEase(Ease.InQuint);
+                loopShowingParameterContinouousHanguel += 1;
+            }
+            isShowingFirstHanguelContinuous = false;
+
+        }
+        else
+        {
+
+            for (int i = 1; i < numberOfXParameter; i++)
+            {
+
+                generatedText[loopShowingContinouousHanguel].alpha = 0f;
+                generatedInstances[loopShowingContinouousHanguel].SetActive(true);
+                generatedText[loopShowingContinouousHanguel].DOFade(.5f, 1f).SetEase(Ease.InQuint);
+                backgroundImageHanguels[loopShowingContinouousHanguel].DOFade(.2f, 1).SetEase(Ease.InQuint);
+                loopShowingContinouousHanguel += 1;
+            }
+            parameterGeneratedInstances[loopShowingParameterContinouousHanguel].SetActive(true);
+            parameterGeneratedCanvasGroup[loopShowingParameterContinouousHanguel].DOFade(1, 1).SetEase(Ease.InQuint);
+            loopShowingParameterContinouousHanguel += 1;
+        }
+
+
+    }
+
+    void SetupLayout(bool isFirstContinuousHanguelWithParameter = false)
+    {
+        if (isFirstContinuousHanguelWithParameter) buttonsPerRow = 2;
         // Add Grid Layout Group if not exists
         GridLayoutGroup gridLayout = parentContainer.GetComponent<GridLayoutGroup>();
         if (gridLayout == null)
         {
             gridLayout = parentContainer.gameObject.AddComponent<GridLayoutGroup>();
         }
-        gridLayout.cellSize = new Vector2(40, 80);
+        gridLayout.cellSize = new Vector2(40, 40);
         gridLayout.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
         gridLayout.constraintCount = buttonsPerRow;
         gridLayout.spacing = new Vector2(spacing, spacing);

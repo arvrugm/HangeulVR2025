@@ -13,6 +13,7 @@ public class HanguelManager : MonoBehaviour
     private const string DEFAULT_BASE_PATH = "Hanguel/Data/";
     public void LoadHangulData(string jsonFileName)
     {
+        listHangulData.Clear();
         try
         {
             string fullPath = Path.Combine(DEFAULT_BASE_PATH, jsonFileName);

@@ -70,11 +70,11 @@ public class PersistentXRManager : MonoBehaviour
     private IEnumerator LoadMenuAfterDelay()
     {
         // Small delay to ensure everything is initialized
-        VRFadeManager.FadeIn(2f);
+
 
 
         // Load the menu scene
-        gameManager.SwitchSceneToPosition("MenuScene", "SpawnPoint");
+        gameManager.SwitchSceneToPosition("MenuScene", "SpawnPoint", true);
         yield return new WaitForSeconds(0.1f);
     }
 

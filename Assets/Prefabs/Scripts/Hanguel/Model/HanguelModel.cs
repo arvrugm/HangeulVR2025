@@ -49,13 +49,41 @@ public class CircleDataJson
 }
 
 [System.Serializable]
+public class CurveDataJson
+{
+    public Vector3Data startPoint;
+    public Vector3Data controlPoint1;
+    public Vector3Data controlPoint2;
+    public Vector3Data endPoint;
+    public int segments = 20;
+    public bool isQuadratic = false;
+
+    public CurveData ToCurveData()
+    {
+        if (startPoint == null || endPoint == null) return null;
+
+        return new CurveData()
+        {
+            startPoint = startPoint.ToVector3(),
+            controlPoint1 = controlPoint1?.ToVector3() ?? Vector3.zero,
+            controlPoint2 = controlPoint2?.ToVector3() ?? Vector3.zero,
+            endPoint = endPoint.ToVector3(),
+            segments = segments,
+            isQuadratic = isQuadratic
+        };
+    }
+}
+
+[System.Serializable]
 public class StrokeJson
 {
     public Vector3Data[] points;
     public float drawDuration;
     public float drawDelay;
     public bool isCircle;
+    public bool isCurve; // Add this new field
     public CircleDataJson circleData;
+    public CurveDataJson curveData; // Add this new field
 
     public Stroke ToStroke()
     {
@@ -63,7 +91,8 @@ public class StrokeJson
         {
             drawDuration = drawDuration,
             drawDelay = drawDelay,
-            isCircle = isCircle
+            isCircle = isCircle,
+            isCurve = isCurve // Set the new field
         };
 
         if (points != null && points.Length > 0)
@@ -79,6 +108,11 @@ public class StrokeJson
         if (circleData != null)
         {
             stroke.circleData = circleData.ToCircleData();
+        }
+
+        if (curveData != null)
+        {
+            stroke.curveData = curveData.ToCurveData();
         }
 
         return stroke;

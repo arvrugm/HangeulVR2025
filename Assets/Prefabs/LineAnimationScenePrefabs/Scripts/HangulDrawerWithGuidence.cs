@@ -216,12 +216,15 @@ public class HangulDrawerWithGuidence : MonoBehaviour
     {
         foreach (Stroke stroke in strokes)
         {
-            // Wait for any specified delay before this stroke
             yield return new WaitForSeconds(stroke.drawDelay);
 
             if (stroke.isCircle)
             {
                 yield return StartCoroutine(DrawCircleStroke(stroke));
+            }
+            else if (stroke.isCurve)
+            {
+                yield return StartCoroutine(DrawCurveStroke(stroke));
             }
             else
             {
@@ -229,8 +232,99 @@ public class HangulDrawerWithGuidence : MonoBehaviour
             }
         }
 
-        onComplete.Invoke();
+        onComplete?.Invoke();
     }
+
+    private IEnumerator DrawCurveStroke(Stroke stroke)
+    {
+        // Create arrow if it doesn't exist
+        CreateDrawingArrow();
+
+        // Create a new GameObject for this stroke
+        GameObject strokeObj = new GameObject("Curve Stroke");
+        strokeObj.transform.SetParent(transform);
+
+        // Add a LineRenderer component
+        LineRenderer lineRenderer = strokeObj.AddComponent<LineRenderer>();
+        lineRenderer.startWidth = lineWidth;
+        lineRenderer.endWidth = lineWidth;
+        lineRenderer.numCornerVertices = cornerVertices;
+        lineRenderer.numCapVertices = endCapVertices;
+        lineRenderer.material = lineMaterial;
+        lineRenderer.startColor = lineColor;
+        lineRenderer.endColor = lineColor;
+
+        CurveData curveData = stroke.curveData;
+        int segments = curveData.segments;
+
+        // Generate curve points using Bezier formula
+        Vector3[] curvePoints = new Vector3[segments + 1];
+        for (int i = 0; i <= segments; i++)
+        {
+            float t = (float)i / segments;
+
+            if (curveData.isQuadratic)
+            {
+                // Quadratic Bezier (2 control points: start, control, end)
+                curvePoints[i] = CalculateQuadraticBezier(t, curveData.startPoint, curveData.controlPoint1, curveData.endPoint);
+            }
+            else
+            {
+                // Cubic Bezier (4 control points: start, control1, control2, end)
+                curvePoints[i] = CalculateCubicBezier(t, curveData.startPoint, curveData.controlPoint1, curveData.controlPoint2, curveData.endPoint);
+            }
+        }
+
+        lineRenderer.positionCount = 2;
+        lineRenderer.SetPosition(0, curvePoints[0]);
+        lineRenderer.SetPosition(1, curvePoints[0]);
+
+        // Place arrow at starting point
+        UpdateArrowPosition(curvePoints[0], curvePoints[1] - curvePoints[0]);
+
+        float pointDuration = stroke.drawDuration / segments;
+
+        // Animate each segment
+        for (int targetPoint = 1; targetPoint <= segments; targetPoint++)
+        {
+            lineRenderer.positionCount = targetPoint + 1;
+            lineRenderer.SetPosition(targetPoint, curvePoints[targetPoint - 1]);
+
+            float segmentStartTime = Time.time;
+
+            while (Time.time < segmentStartTime + pointDuration)
+            {
+                float segmentProgress = (Time.time - segmentStartTime) / pointDuration;
+                Vector3 startPos = curvePoints[targetPoint - 1];
+                Vector3 endPos = curvePoints[targetPoint];
+                Vector3 currentPos = Vector3.Lerp(startPos, endPos, segmentProgress);
+                lineRenderer.SetPosition(targetPoint, currentPos);
+
+                // Update arrow position and rotation
+                Vector3 direction = endPos - startPos;
+                UpdateArrowPosition(currentPos, direction);
+
+                yield return null;
+            }
+
+            lineRenderer.SetPosition(targetPoint, curvePoints[targetPoint]);
+        }
+
+        // Remove arrow at end of drawing
+        DestroyArrow();
+    }
+    private Vector3 CalculateQuadraticBezier(float t, Vector3 p0, Vector3 p1, Vector3 p2)
+    {
+        float u = 1 - t;
+        return u * u * p0 + 2 * u * t * p1 + t * t * p2;
+    }
+
+    private Vector3 CalculateCubicBezier(float t, Vector3 p0, Vector3 p1, Vector3 p2, Vector3 p3)
+    {
+        float u = 1 - t;
+        return u * u * u * p0 + 3 * u * u * t * p1 + 3 * u * t * t * p2 + t * t * t * p3;
+    }
+
 
     // Draw a circle stroke
     private IEnumerator DrawCircleStroke(Stroke stroke)
