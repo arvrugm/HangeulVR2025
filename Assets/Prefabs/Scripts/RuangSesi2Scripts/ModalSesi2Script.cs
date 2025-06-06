@@ -67,6 +67,7 @@ public class ModalSesi2Script : MonoBehaviour
     [SerializeField] private HangulDrawerWithGuidence hangulDrawerWithGuidenceClass;
     [SerializeField] private AudioSource audioSource;
     [SerializeField] private HanguelButtonGenerator hanguelButtonGenerator;
+    private RectTransform hanguelButtonGeneratorRectTransform;
     [SerializeField] private CanvasGroup canvasGroupKV;
     private RectTransform rectTransformKV;
 
@@ -137,8 +138,8 @@ public class ModalSesi2Script : MonoBehaviour
         SetMockGameManagerAndUserData();
         SetupHanguelData();
         SetupRightModal();
-        SetupHanguelVowelComponentView();
-        // SetupHanguelContinuousCombinationComponentView();
+        // SetupHanguelVowelComponentView();
+        SetupHanguelContinuousCombinationComponentView();
         SetupInfoModal();
         SetupDataMainModal();
 
@@ -148,6 +149,7 @@ public class ModalSesi2Script : MonoBehaviour
     {
         hanguelManager = GameManager.Instance.hanguelManager;
         hanguelManager.LoadHangulData("HangulJsonDatabaseSesi2");
+        hanguelButtonGeneratorRectTransform = hanguelButtonGenerator.GetComponent<RectTransform>();
 
     }
 
@@ -235,7 +237,7 @@ public class ModalSesi2Script : MonoBehaviour
         hanguelButtonGenerator.spacing = 5f;
         listHangulData = hanguelManager.listHangulData.GetRange(0, 30);
         hanguelButtonGenerator.GenerateContinuousButtonsWithParameter(listHangulData, xParameterPathImages, yParameterPathImages);
-        // hanguelButtonGenerator.OnShowGameObjectContinuous();
+        hanguelButtonGenerator.OnShowGameObjectContinuous();
 
 
     }
@@ -289,6 +291,10 @@ public class ModalSesi2Script : MonoBehaviour
                 {
                     modalButton.gameObject.SetActive(false);
                 });
+
+
+
+
         }
         else if (currentListofListHangulDataIndex == 1)
         {
@@ -323,6 +329,7 @@ public class ModalSesi2Script : MonoBehaviour
         }
         else if (currentListofListHangulDataIndex == 2)
         {
+
             Vector2 endSizeCanvas = new(300, 150); // 150, 100
             // Vector2 endPositionCanvas = new(0, 56); // 0, 2
             endPositionTitle = new(-10, 25); // 0,0
@@ -363,8 +370,15 @@ public class ModalSesi2Script : MonoBehaviour
         }
         else if (currentListofListHangulDataIndex == 3)
         {
-            Vector2 endSizeCanvas = new(380, 150); // 150, 100
+            Vector2 endSizeCanvas = new(380, 200); // 150, 100
             Vector2 endSizeSubtitle = new(380, 50); // 170, 50
+            endPositionTitle = new(-10, 45.3f); // 0,0
+            endPositionSubtitle = new(0, 49); // 0,5
+            Vector2 endPositionHanguelButtonGenerator = new(0, -24); // 0, -17.6
+            canvasRect.anchorMin = new Vector2(0.5f, 0f);
+            canvasRect.anchorMax = new Vector2(0.5f, 0f);
+            canvasRect.pivot = new Vector2(0.5f, 0f);
+            canvasRect.anchoredPosition = new Vector2(0, -19);
 
             canvasGroupKV.DOFade(0, 2f).SetEase(Ease.OutQuint);
             rectTransformKV.DOScale(Vector3.zero, 2f).SetEase(Ease.OutQuint).OnComplete(() =>
@@ -374,11 +388,13 @@ public class ModalSesi2Script : MonoBehaviour
             canvasRect.DOSizeDelta(endSizeCanvas, 1f).SetEase(Ease.OutBack).OnComplete(() =>
             {
                 subtitleTMP.rectTransform.sizeDelta = endSizeSubtitle;
-
+                titleTMP.rectTransform.DOAnchorPos(endPositionTitle, 1f).SetEase(Ease.OutQuint);
+                subtitleTMP.rectTransform.DOAnchorPos(endPositionSubtitle, 1f).SetEase(Ease.OutQuint);
+                hanguelButtonGeneratorRectTransform.DOAnchorPos(endPositionHanguelButtonGenerator, 1f).SetEase(Ease.OutQuint);
                 textAnimationScript = textAnimationObject.GetComponent<AnimateText>();
                 textAnimationScript.OnNextAnimation();
+                hanguelButtonGenerator.OnShowGameObjectContinuous();
             });
-            hanguelButtonGenerator.OnShowGameObjectContinuous();
 
             Color targetColor = tmpTextButton.color;
             backgroundModalButton.DOFade(0, 1f).SetEase(Ease.OutQuint);
@@ -436,6 +452,7 @@ public class ModalSesi2Script : MonoBehaviour
 
     private void NextLessonIntoCombination()
     {
+
         Vector2 endSizeCanvas = new(200, 125); // 300, 150
         endPositionTitle = new(-10, 5); // 0,25
         endPositionSubtitle = new(0, 20); // 0, 26
@@ -447,6 +464,7 @@ public class ModalSesi2Script : MonoBehaviour
         titleTMP.gameObject.SetActive(false);
         subtitleTMP.gameObject.SetActive(false);
         HideRightModal();
+
 
         titleTMP.text = "Kombinasi Suku Kata";
         titleTMP.rectTransform.anchoredPosition = endPositionTitle;

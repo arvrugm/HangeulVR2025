@@ -277,26 +277,28 @@ public class HanguelButtonGenerator : MonoBehaviour
         if (isContinuousHanguelGeneratorType)
         {
             button = buttonInstance.GetComponent<Button>();
+            button.onClick.RemoveAllListeners();
+            button.onClick.AddListener(() => OnHangulClicked(index, button));
+
         }
         else
         {
 
             button = buttonInstance.GetComponentInChildren<Button>();
-        }
-
-        if (button != null)
-        {
-            // Remove existing listeners and add new one
             button.onClick.RemoveAllListeners();
-            button.onClick.AddListener(() => OnHangulClicked(index, button));
-            // button.onClick.AddListener(() => OnHangulButtonClick(index, button));
+            button.onClick.AddListener(() => OnHangulButtonClick(index, button));
 
         }
+
+
     }
 
     void OnHangulClicked(int index, Button button)
     {
-        Debug.Log("IndexButtonPressed: " + index);
+        // generatedText[index].DOFade(1f, .25f).SetEase(Ease.InQuint);
+        // backgroundImageHanguels[index].DOFade(1f, .25f).SetEase(Ease.InQuint);
+
+
     }
 
     void OnHangulButtonClick(int index, Button button)

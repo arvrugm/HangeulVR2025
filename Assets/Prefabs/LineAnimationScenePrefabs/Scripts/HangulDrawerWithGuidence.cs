@@ -53,7 +53,7 @@ public class HangulDrawerWithGuidence : MonoBehaviour
         {
             // Check if this is a stroke object (by name or tag)
             if (child != transform && // Don't destroy the parent
-                (child.name.Contains("Line Stroke") || child.name.Contains("Circle Stroke")))
+                (child.name.Contains("Line Stroke") || child.name.Contains("Circle Stroke") || child.name.Contains("Curve Stroke")))
             {
                 Destroy(child.gameObject);
             }
