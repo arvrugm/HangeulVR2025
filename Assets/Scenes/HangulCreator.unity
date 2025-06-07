@@ -2129,7 +2129,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 955148009}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -2161,7 +2161,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\uAC70\uB9AC"
+  m_text: "\uC288"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 70f75247e7ba84908a37c2fb050dff2d, type: 2}
   m_sharedMaterial: {fileID: 8356373416661947238, guid: 70f75247e7ba84908a37c2fb050dff2d,
@@ -2838,7 +2838,7 @@ Transform:
   m_GameObject: {fileID: 1604545039}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.248, y: 2.633, z: 3.6499078}
+  m_LocalPosition: {x: -0.088, y: 2.885, z: 3.6499078}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
