@@ -1,0 +1,1558 @@
+{
+     "characters": [
+    {
+      "hangulWord": "아이",
+      "soundPath": "Resources/Hanguel/Sounds/a.wav",
+      "imagePath": "anak.png",
+      "isLearned": false,
+      "coinBonus": 5,
+      "imageSize": {
+        "x": 256,
+        "y": 256
+      },
+      "strokes": [
+   {
+        "points": null,
+        "drawDuration": 2,
+        "drawDelay": 0.3,
+        "isCircle": true,
+        "circleData": {
+          "center": {
+            "x": -0.65,
+            "y": 0.88,
+            "z": 3.2
+          },
+          "radiusX": 0.19,
+          "radiusY": 0.27,
+          "startAngle": 360,
+          "endAngle": 0,
+          "segments": 36
+        }
+      },
+   {
+          "points": [
+            {
+              "x": -0.29,
+              "y": 1.3,
+              "z": 3.2
+            },
+            {
+              "x": -0.29,
+              "y": 0.5,
+              "z": 3.2
+            }
+          ],
+          "drawDuration": 1,
+          "drawDelay": 0.3,
+          "isCircle": false,
+          "circleData": null
+        },
+        {
+          "points": [
+            {
+              "x": -0.29,
+              "y": 0.9,
+              "z": 3.2
+            },
+            {
+              "x": -0.17,
+              "y": 0.9,
+              "z": 3.2
+            }
+          ],
+          "drawDuration": 1,
+          "drawDelay": 0,
+          "isCircle": false,
+          "circleData": null
+        },
+         {
+        "points": null,
+        "drawDuration": 2,
+        "drawDelay": 0.3,
+        "isCircle": true,
+        "circleData": {
+          "center": {
+            "x": 0.2,
+            "y": 0.88,
+            "z": 3.2
+          },
+          "radiusX": 0.19,
+          "radiusY": 0.27,
+           "startAngle": 360,
+          "endAngle": 0,
+          "segments": 36
+        }
+      },
+        {
+          "points": [
+            {
+              "x": 0.57,
+              "y": 1.3,
+              "z": 3.2
+            },
+            {
+              "x": 0.57,
+              "y": 0.5,
+              "z": 3.2
+            }
+          ],
+          "drawDuration": 1,
+          "drawDelay": 0.3,
+          "isCircle": false,
+          "circleData": null
+        }
+  ]
+    },  
+    {
+      "hangulWord": "오이",
+      "soundPath": "Resources/Hanguel/Sounds/a.wav",
+      "imagePath": "Mentimun",
+      "isLearned": false,
+      "coinBonus": 5,
+      "imageSize": {
+        "x": 256,
+        "y": 256
+      },
+      "strokes": [
+ {
+        "points": null,
+        "drawDuration": 2,
+        "drawDelay": 0.3,
+        "isCircle": true,
+        "circleData": {
+          "center": {
+            "x": -0.55,
+            "y": 1.04,
+            "z": 3.2
+          },
+          "radiusX": 0.29,
+          "radiusY": 0.21,
+           "startAngle": 360,
+          "endAngle": 0,
+          "segments": 36
+        }
+      },
+    {
+          "points": [
+            {
+              "x": -0.55,
+              "y": 0.82,
+              "z": 3.2
+            },
+            {
+              "x": -0.55,
+              "y": 0.6,
+              "z": 3.2
+            }
+          ],
+          "drawDuration": 1,
+          "drawDelay": 0.3,
+          "isCircle": false,
+          "circleData": null
+        },
+        {
+          "points": [
+            {
+              "x": -0.9,
+              "y": 0.6,
+              "z": 3.2
+            },
+            {
+              "x": -0.2,
+              "y": 0.6,
+              "z": 3.2
+            }
+          ],
+          "drawDuration": 1,
+          "drawDelay": 0,
+          "isCircle": false,
+          "circleData": null
+        },
+         {
+        "points": null,
+        "drawDuration": 2,
+        "drawDelay": 0.3,
+        "isCircle": true,
+        "circleData": {
+          "center": {
+            "x": 0.2,
+            "y": 0.88,
+            "z": 3.2
+          },
+          "radiusX": 0.19,
+          "radiusY": 0.27,
+           "startAngle": 360,
+          "endAngle": 0,
+          "segments": 36
+        }
+      },
+        {
+          "points": [
+            {
+              "x": 0.57,
+              "y": 1.3,
+              "z": 3.2
+            },
+            {
+              "x": 0.57,
+              "y": 0.5,
+              "z": 3.2
+            }
+          ],
+          "drawDuration": 1,
+          "drawDelay": 0.3,
+          "isCircle": false,
+          "circleData": null
+        }
+        
+  ]
+    },
+    {
+      "hangulWord": "아가",
+      "soundPath": "Resources/Hanguel/Sounds/a.wav",
+      "imagePath": "Bayi",
+      "isLearned": false,
+      "coinBonus": 5,
+      "imageSize": {
+        "x": 256,
+        "y": 256
+      },
+      "strokes": [
+        {
+        "points": null,
+        "drawDuration": 2,
+        "drawDelay": 0.3,
+        "isCircle": true,
+        "circleData": {
+          "center": {
+            "x": -0.65,
+            "y": 0.88,
+            "z": 3.2
+          },
+          "radiusX": 0.19,
+          "radiusY": 0.27,
+          "startAngle": 360,
+          "endAngle": 0,
+          "segments": 36
+        }
+      },
+   {
+          "points": [
+            {
+              "x": -0.29,
+              "y": 1.3,
+              "z": 3.2
+            },
+            {
+              "x": -0.29,
+              "y": 0.5,
+              "z": 3.2
+            }
+          ],
+          "drawDuration": 1,
+          "drawDelay": 0.3,
+          "isCircle": false,
+          "circleData": null
+        },
+        {
+          "points": [
+            {
+              "x": -0.29,
+              "y": 0.9,
+              "z": 3.2
+            },
+            {
+              "x": -0.17,
+              "y": 0.9,
+              "z": 3.2
+            }
+          ],
+          "drawDuration": 1,
+          "drawDelay": 0,
+          "isCircle": false,
+          "circleData": null
+        },
+        {
+      "points": [
+        {"x": 0, "y": 1.17, "z": 3.2},
+        {"x": 0.3, "y": 1.17, "z": 3.2}
+      ],
+      "drawDuration": 0.8,
+      "drawDelay": 0.3,
+      "isCircle": false,
+      "isCurve": false
+    },
+    {
+      "isCurve": true,
+      "isCircle": false,
+      "drawDuration": 1.2,
+      "drawDelay": 0,
+      "curveData": {
+        "startPoint": {"x": 0.3, "y": 1.17, "z": 3.2},
+        "controlPoint1": {"x": 0.3, "y": 0.9, "z": 3.2},
+        "controlPoint2": {"x": 0.2, "y": 0.8, "z": 3.2},
+        "endPoint": {"x": 0, "y": 0.65, "z": 3.2},
+        "segments": 25,
+        "isQuadratic": true
+      }
+    },
+     {
+      "points": [
+        {"x": 0.47, "y": 1.3, "z": 3.2},
+        {"x": 0.47, "y": 0.5, "z": 3.2}
+      ],
+      "drawDuration": 1,
+      "drawDelay": 0,
+      "isCircle": false,
+      "isCurve": false
+    },
+    {
+      "points": [
+        {"x": 0.47, "y": 0.9, "z": 3.2},
+        {"x": 0.59, "y": 0.9, "z": 3.2}
+      ],
+      "drawDuration": 1,
+      "drawDelay": 0,
+      "isCircle": false,
+      "isCurve": false
+    }
+      ]
+    },
+    {
+  "hangulWord": "가구",
+  "soundPath": "Resources/Hanguel/Sounds/eo.wav",
+  "imagePath": "Mebel",
+  "isLearned": false,
+  "coinBonus": 5,
+  "imageSize": {
+    "x": 256,
+    "y": 256
+  },
+  "strokes": [
+   {
+      "points": [
+        {"x": -0.63, "y": 1.17, "z": 3.2},
+        {"x": -0.33, "y": 1.17, "z": 3.2}
+      ],
+      "drawDuration": 0.8,
+      "drawDelay": 0.3,
+      "isCircle": false,
+      "isCurve": false
+    },
+    {
+      "isCurve": true,
+      "isCircle": false,
+      "drawDuration": 1.2,
+      "drawDelay": 0,
+      "curveData": {
+        "startPoint": {"x": -0.33, "y": 1.17, "z": 3.2},
+        "controlPoint1": {"x": -0.33, "y": 0.9, "z": 3.2},
+        "controlPoint2": {"x": -0.23, "y": 0.8, "z": 3.2},
+        "endPoint": {"x": -0.63, "y": 0.65, "z": 3.2},
+        "segments": 25,
+        "isQuadratic": true
+      }
+    },
+     {
+      "points": [
+        {"x": -0.16, "y": 1.3, "z": 3.2},
+        {"x": -0.16, "y": 0.5, "z": 3.2}
+      ],
+      "drawDuration": 1,
+      "drawDelay": 0,
+      "isCircle": false,
+      "isCurve": false
+    },
+    {
+      "points": [
+        {"x": -0.16, "y": 0.9, "z": 3.2},
+        {"x": -0.04, "y": 0.9, "z": 3.2}
+      ],
+      "drawDuration": 1,
+      "drawDelay": 0,
+      "isCircle": false,
+      "isCurve": false
+    },
+    {
+      "points": [
+        {"x": 0.19, "y": 1.23, "z": 3.2},
+        {"x": 0.79, "y": 1.23, "z": 3.2}
+      ],
+      "drawDuration": 0.8,
+      "drawDelay": 0.3,
+      "isCircle": false,
+      "isCurve": false
+    },
+    {
+      "isCurve": true,
+      "isCircle": false,
+      "drawDuration": 1.2,
+      "drawDelay": 0,
+      "curveData": {
+        "startPoint": {"x": 0.79, "y": 1.23, "z": 3.2},
+        "controlPoint1": {"x": 0.79, "y": 0.96, "z": 3.2},
+        "controlPoint2": {"x": 0.775, "y": 0.86, "z": 3.2},
+        "endPoint": {"x": 0.76, "y": 0.83, "z": 3.2},
+        "segments": 25,
+        "isQuadratic": true
+      }
+    },
+    {
+          "points": [
+            {
+              "x": 0.09,
+              "y": 0.83,
+              "z": 3.2
+            },
+            {
+              "x": 0.89,
+              "y": 0.83,
+              "z": 3.2
+            }
+          ],
+          "drawDuration": 1,
+          "drawDelay": 0.3,
+          "isCircle": false,
+          "circleData": null
+        },
+        {
+          "points": [
+            {
+              "x": 0.49,
+              "y": 0.83,
+              "z": 3.2
+            },
+            {
+              "x": 0.49,
+              "y": 0.5,
+              "z": 3.2
+            }
+          ],
+          "drawDuration": 1,
+          "drawDelay": 0,
+          "isCircle": false,
+          "circleData": null
+        }
+  ]
+},
+{
+  "hangulWord": "구두",
+  "soundPath": "Resources/Hanguel/Sounds/i.wav",
+  "imagePath": "SepatuKerja",
+  "isLearned": false,
+  "coinBonus": 5,
+  "imageSize": {
+    "x": 256,
+    "y": 256
+  },
+  "strokes": [
+  {
+      "points": [
+        {"x": -0.63, "y": 1.23, "z": 3.2},
+        {"x": -0.03, "y": 1.23, "z": 3.2}
+      ],
+      "drawDuration": 0.8,
+      "drawDelay": 0.3,
+      "isCircle": false,
+      "isCurve": false
+    },
+    {
+      "isCurve": true,
+      "isCircle": false,
+      "drawDuration": 1.2,
+      "drawDelay": 0,
+      "curveData": {
+        "startPoint": {"x": -0.03, "y": 1.23, "z": 3.2},
+        "controlPoint1": {"x": -0.03, "y": 0.96, "z": 3.2},
+        "controlPoint2": {"x": -0.045, "y": 0.86, "z": 3.2},
+        "endPoint": {"x": -0.06, "y": 0.83, "z": 3.2},
+        "segments": 25,
+        "isQuadratic": true
+      }
+    },
+    {
+          "points": [
+            {
+              "x": -0.73,
+              "y": 0.83,
+              "z": 3.2
+            },
+            {
+              "x": 0.07,
+              "y": 0.83,
+              "z": 3.2
+            }
+          ],
+          "drawDuration": 1,
+          "drawDelay": 0.3,
+          "isCircle": false,
+          "circleData": null
+        },
+        {
+          "points": [
+            {
+              "x": -0.33,
+              "y": 0.83,
+              "z": 3.2
+            },
+            {
+              "x": -0.33,
+              "y": 0.43,
+              "z": 3.2
+            }
+          ],
+          "drawDuration": 1,
+          "drawDelay": 0,
+          "isCircle": false,
+          "circleData": null
+        },
+
+        {
+        "points": [
+          {
+            "x": 0.335,
+            "y": 1.21,
+            "z": 3.2
+          },
+          {
+            "x": 0.895,
+            "y": 1.21,
+            "z": 3.2
+          }
+        ],
+        "drawDuration": 1,
+        "drawDelay": 0.3,
+        "isCircle": false,
+        "circleData": null
+      },
+     {
+        "points": [
+          {
+            "x": 0.335,
+            "y": 1.21,
+            "z": 3.2
+          },
+          {
+            "x": 0.335,
+            "y": 0.91,
+            "z": 3.2
+          }
+        ],
+        "drawDuration": 1,
+        "drawDelay": 0.3,
+        "isCircle": false,
+        "circleData": null
+      },
+      {
+        "points": [
+          {
+            "x": 0.335,
+            "y": 0.91,
+            "z": 3.2
+          },
+          {
+            "x": 0.905,
+            "y": 0.91,
+            "z": 3.2
+          }
+        ],
+        "drawDuration": 1,
+        "drawDelay": 0,
+        "isCircle": false,
+        "circleData": null
+      },
+   
+        {
+          "points": [
+            {
+              "x": 0.22,
+              "y": 0.75,
+              "z": 3.2
+            },
+            {
+              "x": 1.02,
+              "y": 0.75,
+              "z": 3.2
+            }
+          ],
+          "drawDuration": 1,
+          "drawDelay": 0,
+          "isCircle": false,
+          "circleData": null
+        },
+         {
+          "points": [
+            {
+              "x": 0.62,
+              "y": 0.75,
+              "z": 3.2
+            },
+            {
+              "x": 0.62,
+              "y": 0.43,
+              "z": 3.2
+            }
+          ],
+          "drawDuration": 1,
+          "drawDelay": 0,
+          "isCircle": false,
+          "circleData": null
+        }
+        
+  ]
+},
+{
+  "hangulWord": "고기",
+  "soundPath": "Resources/Hanguel/Sounds/o.wav",
+  "imagePath": "daging",
+  "isLearned": false,
+  "coinBonus": 5,
+  "imageSize": {
+    "x": 256,
+    "y": 256
+  },
+  "strokes": [
+     {
+      "points": [
+        {"x": -0.9, "y": 1.17, "z": 3.2},
+        {"x": -0.3, "y": 1.17, "z": 3.2}
+      ],
+      "drawDuration": 0.8,
+      "drawDelay": 0.3,
+      "isCircle": false,
+      "isCurve": false
+    },
+    {
+      "isCurve": true,
+      "isCircle": false,
+      "drawDuration": 1.2,
+      "drawDelay": 0,
+      "curveData": {
+        "startPoint": {"x": -0.3, "y": 1.17, "z": 3.2},
+        "controlPoint1": {"x": -0.3, "y": 0.9, "z": 3.2},
+        "controlPoint2": {"x": -0.315, "y": 0.8, "z": 3.2},
+        "endPoint": {"x": -0.33, "y": 0.77, "z": 3.2},
+        "segments": 25,
+        "isQuadratic": true
+      }
+    },
+     {
+          "points": [
+            {
+              "x": -0.6,
+              "y": 0.9,
+              "z": 3.2
+            },
+            {
+              "x": -0.6,
+              "y": 0.6,
+              "z": 3.2
+            }
+          ],
+          "drawDuration": 1,
+          "drawDelay": 0.3,
+          "isCircle": false,
+          "circleData": null
+        },
+        {
+          "points": [
+            {
+              "x": -1,
+              "y": 0.6,
+              "z": 3.2
+            },
+            {
+              "x": -0.15,
+              "y": 0.6,
+              "z": 3.2
+            }
+          ],
+          "drawDuration": 1,
+          "drawDelay": 0,
+          "isCircle": false,
+          "circleData": null
+        },
+        {
+      "points": [
+        {"x": 0, "y": 1.17, "z": 3.2},
+        {"x": 0.3, "y": 1.17, "z": 3.2}
+      ],
+      "drawDuration": 0.8,
+      "drawDelay": 0.3,
+      "isCircle": false,
+      "isCurve": false
+    },
+    {
+      "isCurve": true,
+      "isCircle": false,
+      "drawDuration": 1.2,
+      "drawDelay": 0,
+      "curveData": {
+        "startPoint": {"x": 0.3, "y": 1.17, "z": 3.2},
+        "controlPoint1": {"x": 0.3, "y": 0.9, "z": 3.2},
+        "controlPoint2": {"x": 0.2, "y": 0.8, "z": 3.2},
+        "endPoint": {"x": 0, "y": 0.65, "z": 3.2},
+        "segments": 25,
+        "isQuadratic": true
+      }
+    },
+     {
+      "points": [
+        {"x": 0.47, "y": 1.3, "z": 3.2},
+        {"x": 0.47, "y": 0.5, "z": 3.2}
+      ],
+      "drawDuration": 1,
+      "drawDelay": 0,
+      "isCircle": false,
+      "isCurve": false
+    }
+  ]
+},    
+{
+      "hangulWord": "나",
+      "soundPath": "Resources/Hanguel/Sounds/a.wav",
+      "imagePath": "aku",
+      "isLearned": false,
+      "coinBonus": 5,
+      "imageSize": {
+        "x": 256,
+        "y": 256
+      },
+      "strokes": [
+{
+      "points": [
+        {"x": -0.3, "y": 1.2, "z": 3.2},
+        {"x": -0.3, "y": 0.7, "z": 3.2}
+      ],
+      "drawDuration": 0.8,
+      "drawDelay": 0.3,
+      "isCircle": false,
+      "isCurve": false
+    },
+    {
+      "isCurve": true,
+      "isCircle": false,
+      "drawDuration": 1.2,
+      "drawDelay": 0,
+      "curveData": {
+        "startPoint": {"x": -0.3, "y": 0.7, "z": 3.2},
+        "controlPoint1": {"x": -0.03, "y": 0.7, "z": 3.2},
+        "controlPoint2": {"x": 0.03, "y": 0.715, "z": 3.2},
+        "endPoint": {"x": 0.06, "y": 0.73, "z": 3.2},
+        "segments": 25,
+        "isQuadratic": true
+      }
+    },
+    {
+          "points": [
+            {
+              "x": 0.18,
+              "y": 1.3,
+              "z": 3.2
+            },
+            {
+              "x": 0.18,
+              "y": 0.5,
+              "z": 3.2
+            }
+          ],
+          "drawDuration": 1,
+          "drawDelay": 0.3,
+          "isCircle": false,
+          "circleData": null
+        },
+        {
+          "points": [
+            {
+              "x": 0.18,
+              "y": 0.9,
+              "z": 3.2
+            },
+            {
+              "x": 0.3,
+              "y": 0.9,
+              "z": 3.2
+            }
+          ],
+          "drawDuration": 1,
+          "drawDelay": 0,
+          "isCircle": false,
+          "circleData": null
+        }
+  ]
+    },  
+    {
+      "hangulWord": "나이",
+      "soundPath": "Resources/Hanguel/Sounds/a.wav",
+      "imagePath": "umur",
+      "isLearned": false,
+      "coinBonus": 5,
+      "imageSize": {
+        "x": 256,
+        "y": 256
+      },
+      "strokes": [
+        {
+      "points": [
+        {"x": -0.75, "y": 1.2, "z": 3.2},
+        {"x": -0.75, "y": 0.7, "z": 3.2}
+      ],
+      "drawDuration": 0.8,
+      "drawDelay": 0.3,
+      "isCircle": false,
+      "isCurve": false
+    },
+    {
+      "isCurve": true,
+      "isCircle": false,
+      "drawDuration": 1.2,
+      "drawDelay": 0,
+      "curveData": {
+        "startPoint": {"x": -0.75, "y": 0.7, "z": 3.2},
+        "controlPoint1": {"x": -0.48, "y": 0.7, "z": 3.2},
+        "controlPoint2": {"x": -0.42, "y": 0.715, "z": 3.2},
+        "endPoint": {"x": -0.39, "y": 0.73, "z": 3.2},
+        "segments": 25,
+        "isQuadratic": true
+      }
+    },
+    {
+          "points": [
+            {
+              "x": -0.27,
+              "y": 1.3,
+              "z": 3.2
+            },
+            {
+              "x": -0.27,
+              "y": 0.5,
+              "z": 3.2
+            }
+          ],
+          "drawDuration": 1,
+          "drawDelay": 0.3,
+          "isCircle": false,
+          "circleData": null
+        },
+        {
+          "points": [
+            {
+              "x": -0.27,
+              "y": 0.9,
+              "z": 3.2
+            },
+            {
+              "x": -0.15,
+              "y": 0.9,
+              "z": 3.2
+            }
+          ],
+          "drawDuration": 1,
+          "drawDelay": 0,
+          "isCircle": false,
+          "circleData": null
+        },
+   {
+        "points": null,
+        "drawDuration": 2,
+        "drawDelay": 0.3,
+        "isCircle": true,
+        "circleData": {
+          "center": {
+            "x": 0.2,
+            "y": 0.88,
+            "z": 3.2
+          },
+          "radiusX": 0.19,
+          "radiusY": 0.27,
+           "startAngle": 360,
+          "endAngle": 0,
+          "segments": 36
+        }
+      },
+        {
+          "points": [
+            {
+              "x": 0.57,
+              "y": 1.3,
+              "z": 3.2
+            },
+            {
+              "x": 0.57,
+              "y": 0.5,
+              "z": 3.2
+            }
+          ],
+          "drawDuration": 1,
+          "drawDelay": 0.3,
+          "isCircle": false,
+          "circleData": null
+        }
+        
+  ]
+    },
+    {
+      "hangulWord": "나라",
+      "soundPath": "Resources/Hanguel/Sounds/a.wav",
+      "imagePath": "Negara",
+      "isLearned": false,
+      "coinBonus": 5,
+      "imageSize": {
+        "x": 256,
+        "y": 256
+      },
+      "strokes": [
+        {
+      "points": [
+        {"x": -0.75, "y": 1.2, "z": 3.2},
+        {"x": -0.75, "y": 0.7, "z": 3.2}
+      ],
+      "drawDuration": 0.8,
+      "drawDelay": 0.3,
+      "isCircle": false,
+      "isCurve": false
+    },
+    {
+      "isCurve": true,
+      "isCircle": false,
+      "drawDuration": 1.2,
+      "drawDelay": 0,
+      "curveData": {
+        "startPoint": {"x": -0.75, "y": 0.7, "z": 3.2},
+        "controlPoint1": {"x": -0.48, "y": 0.7, "z": 3.2},
+        "controlPoint2": {"x": -0.42, "y": 0.715, "z": 3.2},
+        "endPoint": {"x": -0.39, "y": 0.73, "z": 3.2},
+        "segments": 25,
+        "isQuadratic": true
+      }
+    },
+    {
+          "points": [
+            {
+              "x": -0.27,
+              "y": 1.3,
+              "z": 3.2
+            },
+            {
+              "x": -0.27,
+              "y": 0.5,
+              "z": 3.2
+            }
+          ],
+          "drawDuration": 1,
+          "drawDelay": 0.3,
+          "isCircle": false,
+          "circleData": null
+        },
+        {
+          "points": [
+            {
+              "x": -0.27,
+              "y": 0.9,
+              "z": 3.2
+            },
+            {
+              "x": -0.15,
+              "y": 0.9,
+              "z": 3.2
+            }
+          ],
+          "drawDuration": 1,
+          "drawDelay": 0,
+          "isCircle": false,
+          "circleData": null
+        },
+        {
+      "points": [
+        {"x": 0.02, "y": 1.2, "z": 3.2},
+        {"x": 0.3, "y": 1.2, "z": 3.2}
+      ],
+      "drawDuration": 0.8,
+      "drawDelay": 0,
+      "isCircle": false,
+      "isCurve": false
+    },
+      {
+      "points": [
+        {"x": 0.3, "y": 1.2, "z": 3.2},
+        {"x": 0.3, "y": 0.95, "z": 3.2}
+      ],
+      "drawDuration": 0.8,
+      "drawDelay": 0,
+      "isCircle": false,
+      "isCurve": false
+    },
+    
+ {
+      "points": [
+        {"x": 0.02, "y": 0.95, "z": 3.2},
+        {"x": 0.3, "y": 0.95, "z": 3.2}
+      ],
+      "drawDuration": 0.8,
+      "drawDelay": 0.3,
+      "isCircle": false,
+      "isCurve": false
+    },
+  {
+      "points": [
+        {"x": 0.02, "y": 0.95, "z": 3.2},
+        {"x": 0.02, "y": 0.7, "z": 3.2}
+      ],
+      "drawDuration": 0.8,
+      "drawDelay": 0.3,
+      "isCircle": false,
+      "isCurve": false
+    },
+    {
+      "isCurve": true,
+      "isCircle": false,
+      "drawDuration": 1.2,
+      "drawDelay": 0,
+      "curveData": {
+        "startPoint": {"x": 0.02, "y": 0.7, "z": 3.2},
+        "controlPoint1": {"x": 0.29, "y": 0.7, "z": 3.2},
+        "controlPoint2": {"x": 0.35, "y": 0.715, "z": 3.2},
+        "endPoint": {"x": 0.38, "y": 0.73, "z": 3.2},
+        "segments": 25,
+        "isQuadratic": true
+      }
+    },
+      {
+          "points": [
+            {
+              "x": 0.53,
+              "y": 1.3,
+              "z": 3.2
+            },
+            {
+              "x": 0.53,
+              "y": 0.5,
+              "z": 3.2
+            }
+          ],
+          "drawDuration": 1,
+          "drawDelay": 0.3,
+          "isCircle": false,
+          "circleData": null
+        },
+        {
+          "points": [
+            {
+              "x": 0.53,
+              "y": 0.9,
+              "z": 3.2
+            },
+            {
+              "x": 0.65,
+              "y": 0.9,
+              "z": 3.2
+            }
+          ],
+          "drawDuration": 1,
+          "drawDelay": 0,
+          "isCircle": false,
+          "circleData": null
+        }
+      ]
+    },
+    {
+  "hangulWord": "다리",
+  "soundPath": "Resources/Hanguel/Sounds/eo.wav",
+  "imagePath": "Jembatan",
+  "isLearned": false,
+  "coinBonus": 5,
+  "imageSize": {
+    "x": 256,
+    "y": 256
+  },
+  "strokes": [
+    {
+      "points": [
+        {"x": -0.75, "y": 1.2, "z": 3.2},
+        {"x": -0.47, "y": 1.2, "z": 3.2}
+      ],
+      "drawDuration": 0.8,
+      "drawDelay": 0.3,
+      "isCircle": false,
+      "isCurve": false
+    },
+      {
+      "points": [
+        {"x": -0.75, "y": 1.2, "z": 3.2},
+        {"x": -0.75, "y": 0.7, "z": 3.2}
+      ],
+      "drawDuration": 0.8,
+      "drawDelay": 0.3,
+      "isCircle": false,
+      "isCurve": false
+    },
+    {
+      "isCurve": true,
+      "isCircle": false,
+      "drawDuration": 1.2,
+      "drawDelay": 0,
+      "curveData": {
+        "startPoint": {"x": -0.75, "y": 0.7, "z": 3.2},
+        "controlPoint1": {"x": -0.48, "y": 0.7, "z": 3.2},
+        "controlPoint2": {"x": -0.42, "y": 0.715, "z": 3.2},
+        "endPoint": {"x": -0.39, "y": 0.73, "z": 3.2},
+        "segments": 25,
+        "isQuadratic": true
+      }
+    },
+    {
+          "points": [
+            {
+              "x": -0.27,
+              "y": 1.3,
+              "z": 3.2
+            },
+            {
+              "x": -0.27,
+              "y": 0.5,
+              "z": 3.2
+            }
+          ],
+          "drawDuration": 1,
+          "drawDelay": 0.3,
+          "isCircle": false,
+          "circleData": null
+        },
+        {
+          "points": [
+            {
+              "x": -0.27,
+              "y": 0.9,
+              "z": 3.2
+            },
+            {
+              "x": -0.15,
+              "y": 0.9,
+              "z": 3.2
+            }
+          ],
+          "drawDuration": 1,
+          "drawDelay": 0,
+          "isCircle": false,
+          "circleData": null
+        },
+        {
+      "points": [
+        {"x": 0.02, "y": 1.2, "z": 3.2},
+        {"x": 0.3, "y": 1.2, "z": 3.2}
+      ],
+      "drawDuration": 0.8,
+      "drawDelay": 0,
+      "isCircle": false,
+      "isCurve": false
+    },
+      {
+      "points": [
+        {"x": 0.3, "y": 1.2, "z": 3.2},
+        {"x": 0.3, "y": 0.95, "z": 3.2}
+      ],
+      "drawDuration": 0.8,
+      "drawDelay": 0,
+      "isCircle": false,
+      "isCurve": false
+    },
+    
+ {
+      "points": [
+        {"x": 0.02, "y": 0.95, "z": 3.2},
+        {"x": 0.3, "y": 0.95, "z": 3.2}
+      ],
+      "drawDuration": 0.8,
+      "drawDelay": 0.3,
+      "isCircle": false,
+      "isCurve": false
+    },
+  {
+      "points": [
+        {"x": 0.02, "y": 0.95, "z": 3.2},
+        {"x": 0.02, "y": 0.7, "z": 3.2}
+      ],
+      "drawDuration": 0.8,
+      "drawDelay": 0.3,
+      "isCircle": false,
+      "isCurve": false
+    },
+    {
+      "isCurve": true,
+      "isCircle": false,
+      "drawDuration": 1.2,
+      "drawDelay": 0,
+      "curveData": {
+        "startPoint": {"x": 0.02, "y": 0.7, "z": 3.2},
+        "controlPoint1": {"x": 0.29, "y": 0.7, "z": 3.2},
+        "controlPoint2": {"x": 0.35, "y": 0.715, "z": 3.2},
+        "endPoint": {"x": 0.38, "y": 0.73, "z": 3.2},
+        "segments": 25,
+        "isQuadratic": true
+      }
+    },
+      {
+          "points": [
+            {
+              "x": 0.53,
+              "y": 1.3,
+              "z": 3.2
+            },
+            {
+              "x": 0.53,
+              "y": 0.5,
+              "z": 3.2
+            }
+          ],
+          "drawDuration": 1,
+          "drawDelay": 0.3,
+          "isCircle": false,
+          "circleData": null
+        }
+  ]
+},
+{
+  "hangulWord": "라디오",
+  "soundPath": "Resources/Hanguel/Sounds/i.wav",
+  "imagePath": "Radio",
+  "isLearned": false,
+  "coinBonus": 5,
+  "imageSize": {
+    "x": 256,
+    "y": 256
+  },
+  "strokes": [
+     
+        {
+      "points": [
+        {"x": -1.08, "y": 1.2, "z": 3.2},
+        {"x": -0.8, "y": 1.2, "z": 3.2}
+      ],
+      "drawDuration": 0.8,
+      "drawDelay": 0,
+      "isCircle": false,
+      "isCurve": false
+    },
+      {
+      "points": [
+        {"x": -0.8, "y": 1.2, "z": 3.2},
+        {"x": -0.8, "y": 0.95, "z": 3.2}
+      ],
+      "drawDuration": 0.8,
+      "drawDelay": 0,
+      "isCircle": false,
+      "isCurve": false
+    },
+    
+ {
+      "points": [
+        {"x": -1.08, "y": 0.95, "z": 3.2},
+        {"x": -0.8, "y": 0.95, "z": 3.2}
+      ],
+      "drawDuration": 0.8,
+      "drawDelay": 0.3,
+      "isCircle": false,
+      "isCurve": false
+    },
+  {
+      "points": [
+        {"x": -1.08, "y": 0.95, "z": 3.2},
+        {"x": -1.08, "y": 0.7, "z": 3.2}
+      ],
+      "drawDuration": 0.8,
+      "drawDelay": 0.3,
+      "isCircle": false,
+      "isCurve": false
+    },
+    {
+      "isCurve": true,
+      "isCircle": false,
+      "drawDuration": 1.2,
+      "drawDelay": 0,
+      "curveData": {
+        "startPoint": {"x": -1.08, "y": 0.7, "z": 3.2},
+        "controlPoint1": {"x": -0.81, "y": 0.7, "z": 3.2},
+        "controlPoint2": {"x": -0.75, "y": 0.715, "z": 3.2},
+        "endPoint": {"x": -0.72, "y": 0.73, "z": 3.2},
+        "segments": 25,
+        "isQuadratic": true
+      }
+    },
+      {
+          "points": [
+            {
+              "x": -0.57,
+              "y": 1.3,
+              "z": 3.2
+            },
+            {
+              "x": -0.57,
+              "y": 0.5,
+              "z": 3.2
+            }
+          ],
+          "drawDuration": 1,
+          "drawDelay": 0.3,
+          "isCircle": false,
+          "circleData": null
+        },
+        {
+          "points": [
+            {
+              "x": -0.57,
+              "y": 0.9,
+              "z": 3.2
+            },
+            {
+              "x": -0.45,
+              "y": 0.9,
+              "z": 3.2
+            }
+          ],
+          "drawDuration": 1,
+          "drawDelay": 0,
+          "isCircle": false,
+          "circleData": null
+        },
+        {
+      "points": [
+        {"x": -0.25, "y": 1.2, "z": 3.2},
+        {"x": 0.03, "y": 1.2, "z": 3.2}
+      ],
+      "drawDuration": 0.8,
+      "drawDelay": 0.3,
+      "isCircle": false,
+      "isCurve": false
+    },
+      {
+      "points": [
+        {"x": -0.25, "y": 1.2, "z": 3.2},
+        {"x": -0.25, "y": 0.7, "z": 3.2}
+      ],
+      "drawDuration": 0.8,
+      "drawDelay": 0.3,
+      "isCircle": false,
+      "isCurve": false
+    },
+    {
+      "isCurve": true,
+      "isCircle": false,
+      "drawDuration": 1.2,
+      "drawDelay": 0,
+      "curveData": {
+        "startPoint": {"x": -0.25, "y": 0.7, "z": 3.2},
+        "controlPoint1": {"x": 0.02, "y": 0.7, "z": 3.2},
+        "controlPoint2": {"x": 0.08, "y": 0.715, "z": 3.2},
+        "endPoint": {"x": 0.11, "y": 0.73, "z": 3.2},
+        "segments": 25,
+        "isQuadratic": true
+      }
+    },
+    {
+          "points": [
+            {
+              "x": 0.23,
+              "y": 1.3,
+              "z": 3.2
+            },
+            {
+              "x": 0.23,
+              "y": 0.5,
+              "z": 3.2
+            }
+          ],
+          "drawDuration": 1,
+          "drawDelay": 0.3,
+          "isCircle": false,
+          "circleData": null
+        },
+         {
+        "points": null,
+        "drawDuration": 2,
+        "drawDelay": 0.3,
+        "isCircle": true,
+        "circleData": {
+          "center": {
+            "x": 0.75,
+            "y": 1.04,
+            "z": 3.2
+          },
+          "radiusX": 0.29,
+          "radiusY": 0.21,
+           "startAngle": 360,
+          "endAngle": 0,
+          "segments": 36
+        }
+      },
+    {
+          "points": [
+            {
+              "x": 0.75,
+              "y": 0.82,
+              "z": 3.2
+            },
+            {
+              "x": 0.75,
+              "y": 0.6,
+              "z": 3.2
+            }
+          ],
+          "drawDuration": 1,
+          "drawDelay": 0.3,
+          "isCircle": false,
+          "circleData": null
+        },
+        {
+          "points": [
+            {
+              "x": 0.4,
+              "y": 0.6,
+              "z": 3.2
+            },
+            {
+              "x": 1.1,
+              "y": 0.6,
+              "z": 3.2
+            }
+          ],
+          "drawDuration": 1,
+          "drawDelay": 0,
+          "isCircle": false,
+          "circleData": null
+        }
+        
+  ]
+},
+{
+  "hangulWord": "거리",
+  "soundPath": "Resources/Hanguel/Sounds/o.wav",
+  "imagePath": "jalan",
+  "isLearned": false,
+  "coinBonus": 5,
+  "imageSize": {
+    "x": 256,
+    "y": 256
+  },
+  "strokes": [
+    {
+      "points": [
+        {"x": -0.73, "y": 1.17, "z": 3.2},
+        {"x": -0.43, "y": 1.17, "z": 3.2}
+      ],
+      "drawDuration": 0.8,
+      "drawDelay": 0.3,
+      "isCircle": false,
+      "isCurve": false
+    },
+    {
+      "isCurve": true,
+      "isCircle": false,
+      "drawDuration": 1.2,
+      "drawDelay": 0,
+      "curveData": {
+        "startPoint": {"x": -0.43, "y": 1.17, "z": 3.2},
+        "controlPoint1": {"x": -0.43, "y": 0.9, "z": 3.2},
+        "controlPoint2": {"x": -0.33, "y": 0.8, "z": 3.2},
+        "endPoint": {"x": -0.73, "y": 0.65, "z": 3.2},
+        "segments": 25,
+        "isQuadratic": true
+      }
+    },
+     {
+      "points": [
+        {"x": -0.38, "y": 0.9, "z": 3.2},
+        {"x": -0.19, "y": 0.9, "z": 3.2}
+      ],
+      "drawDuration": 1,
+      "drawDelay": 0,
+      "isCircle": false,
+      "isCurve": false
+    },
+     {
+      "points": [
+        {"x": -0.19, "y": 1.3, "z": 3.2},
+        {"x": -0.19, "y": 0.5, "z": 3.2}
+      ],
+      "drawDuration": 1,
+      "drawDelay": 0,
+      "isCircle": false,
+      "isCurve": false
+    },
+   
+   {
+      "points": [
+        {"x": 0.02, "y": 1.2, "z": 3.2},
+        {"x": 0.3, "y": 1.2, "z": 3.2}
+      ],
+      "drawDuration": 0.8,
+      "drawDelay": 0,
+      "isCircle": false,
+      "isCurve": false
+    },
+      {
+      "points": [
+        {"x": 0.3, "y": 1.2, "z": 3.2},
+        {"x": 0.3, "y": 0.95, "z": 3.2}
+      ],
+      "drawDuration": 0.8,
+      "drawDelay": 0,
+      "isCircle": false,
+      "isCurve": false
+    },
+    
+ {
+      "points": [
+        {"x": 0.02, "y": 0.95, "z": 3.2},
+        {"x": 0.3, "y": 0.95, "z": 3.2}
+      ],
+      "drawDuration": 0.8,
+      "drawDelay": 0.3,
+      "isCircle": false,
+      "isCurve": false
+    },
+  {
+      "points": [
+        {"x": 0.02, "y": 0.95, "z": 3.2},
+        {"x": 0.02, "y": 0.7, "z": 3.2}
+      ],
+      "drawDuration": 0.8,
+      "drawDelay": 0.3,
+      "isCircle": false,
+      "isCurve": false
+    },
+    {
+      "isCurve": true,
+      "isCircle": false,
+      "drawDuration": 1.2,
+      "drawDelay": 0,
+      "curveData": {
+        "startPoint": {"x": 0.02, "y": 0.7, "z": 3.2},
+        "controlPoint1": {"x": 0.29, "y": 0.7, "z": 3.2},
+        "controlPoint2": {"x": 0.35, "y": 0.715, "z": 3.2},
+        "endPoint": {"x": 0.38, "y": 0.73, "z": 3.2},
+        "segments": 25,
+        "isQuadratic": true
+      }
+    },
+      {
+          "points": [
+            {
+              "x": 0.53,
+              "y": 1.3,
+              "z": 3.2
+            },
+            {
+              "x": 0.53,
+              "y": 0.5,
+              "z": 3.2
+            }
+          ],
+          "drawDuration": 1,
+          "drawDelay": 0.3,
+          "isCircle": false,
+          "circleData": null
+        }
+  ]
+}
+    ]
+}
