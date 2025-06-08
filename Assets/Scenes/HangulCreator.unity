@@ -2161,7 +2161,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\uC8FC\uC2A4"
+  m_text: "\u315F"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 70f75247e7ba84908a37c2fb050dff2d, type: 2}
   m_sharedMaterial: {fileID: 8356373416661947238, guid: 70f75247e7ba84908a37c2fb050dff2d,
@@ -2518,7 +2518,7 @@ MonoBehaviour:
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 11
+          m_IntArgument: 10
           m_FloatArgument: 0
           m_StringArgument: 
           m_BoolArgument: 0
