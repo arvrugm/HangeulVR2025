@@ -315,6 +315,34 @@ public class GameManager : MonoBehaviour
         PlayerPrefs.Save();
         Debug.Log($"Saved to slot {currentSelectedSlotGame}: {playerName} completed level {level} with score {score}");
     }
+    public void SaveUserGameData(string playerName, int level, int score, List<string> learnedHanguels, bool isMocked = false)
+    {
+
+        UserGameData data = new UserGameData(playerName, level, score, true);
+
+        string prefix = $"Slot{currentSelectedSlotGame}_";
+        PlayerPrefs.SetString(prefix + "PlayerName", data.playerName);
+        PlayerPrefs.SetString(prefix + "CompletionDate", data.completionDate);
+        PlayerPrefs.SetInt(prefix + "Level", data.level);
+        PlayerPrefs.SetInt(prefix + "Score", data.score);
+        PlayerPrefs.SetInt(prefix + "HasData", 1); // Mark slot as used
+        string learnedJson;
+        if (isMocked)
+        {
+            learnedJson = JsonUtility.ToJson(new Serializable<List<string>>(learnedHanguels));
+
+        }
+        else
+        {
+            learnedJson = JsonUtility.ToJson(new Serializable<List<string>>(data.learnedCharacters));
+
+        }
+
+        PlayerPrefs.SetString(prefix + "LearnedCharacters", learnedJson);
+        currentUserGameData = data;
+        PlayerPrefs.Save();
+        Debug.Log($"Saved to slot {currentSelectedSlotGame}: {playerName} completed level {level} with score {score}");
+    }
     public void UpdateLevel(int newLevel)
     {
         if (currentUserGameData != null)

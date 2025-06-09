@@ -125,7 +125,7 @@ public class ModalSesi2Script : MonoBehaviour
         gameManager.fadeCanvasGameObject = fadeCanvas;
         gameManager.fadeCanvasCanvasGroup = fadeCanvasGroup;
         gameManager.currentSelectedSlotGame = 0;
-        // gameManager.SaveUserGameData("test", 1, 0);
+        gameManager.SaveUserGameData("test", 1, 0, new List<string> { "ㅏ", "ㅓ", "ㅗ", "ㅜ", "ㅡ", "ㅣ", "ㅇ", "ㄱ", "ㄴ", "ㄷ", "ㄹ" }, true);
         gameManager.LoadUserGameData(0);
     }
 
@@ -138,8 +138,8 @@ public class ModalSesi2Script : MonoBehaviour
         SetMockGameManagerAndUserData();
         SetupHanguelData();
         SetupRightModal();
-        // SetupHanguelVowelComponentView();
-        SetupHanguelContinuousCombinationComponentView();
+        SetupHanguelVowelComponentView();
+        // SetupHanguelContinuousCombinationComponentView();
         SetupInfoModal();
         SetupDataMainModal();
 
@@ -181,6 +181,44 @@ public class ModalSesi2Script : MonoBehaviour
                      HideRightModal();
                      hanguelButtonGenerator.ClearExistingButtons();
                      SetupHanguelContinuousCombinationComponentView();
+                     hanguelButtonGenerator.continuousHanguelLearnedInRow = (currentRowShow, isFinishedCalled) =>
+                     {
+                         switch (currentRowShow)
+                         {
+                             case 6:
+                                 UpdateCanvasRectTransformWithTitleandSubtitle(endSizeCanvas: new Vector2(380, 220), endPositionTitle: new Vector2(-10, 55.3f), endPositionSubtitle: new Vector2(0, 61), onComplete: (() =>
+                                 {
+                                     hanguelButtonGeneratorRectTransform.anchoredPosition = new Vector2(0, -46.5f); //-26.5
+                                     hanguelButtonGeneratorRectTransform.DOAnchorPos(new(0, -26.5f), 1).SetEase(Ease.OutQuint);
+                                     isFinishedCalled.Invoke();
+                                 }));
+                                 break;
+                             case 12:
+                                 UpdateCanvasRectTransformWithTitleandSubtitle(endSizeCanvas: new Vector2(380, 260), endPositionTitle: new Vector2(-10, 79.3f), endPositionSubtitle: new Vector2(0, 84), onComplete: (() =>
+                                 {
+                                     hanguelButtonGeneratorRectTransform.anchoredPosition = new Vector2(0, -49); //-29
+                                     hanguelButtonGeneratorRectTransform.DOAnchorPos(new(0, -29), 1).SetEase(Ease.OutQuint);
+                                     isFinishedCalled.Invoke();
+                                 }));
+                                 break;
+                             case 18:
+                                 UpdateCanvasRectTransformWithTitleandSubtitle(endSizeCanvas: new Vector2(380, 300), endPositionTitle: new Vector2(-10, 100.3f), endPositionSubtitle: new Vector2(0, 106), onComplete: (() =>
+                                 {
+                                     hanguelButtonGeneratorRectTransform.anchoredPosition = new Vector2(0, -51.5f); // -29
+                                     hanguelButtonGeneratorRectTransform.DOAnchorPos(new(0, -29), 1).SetEase(Ease.OutQuint);
+                                     isFinishedCalled.Invoke();
+                                 }));
+                                 break;
+                             case 24:
+                                 UpdateCanvasRectTransformWithTitleandSubtitle(endSizeCanvas: new Vector2(380, 340), endPositionTitle: new Vector2(-10, 122.3f), endPositionSubtitle: new Vector2(0, 129), onComplete: (() =>
+                                 {
+                                     hanguelButtonGeneratorRectTransform.anchoredPosition = new Vector2(0, -51.5f); // -29
+                                     hanguelButtonGeneratorRectTransform.DOAnchorPos(new(0, -29), 1).SetEase(Ease.OutQuint);
+                                     isFinishedCalled.Invoke();
+                                 }));
+                                 break;
+                         }
+                     };
                      //  });
                      //  NextLessonIntoCombination();
                      //  HideRightModal();
@@ -237,7 +275,7 @@ public class ModalSesi2Script : MonoBehaviour
         hanguelButtonGenerator.spacing = 5f;
         listHangulData = hanguelManager.listHangulData.GetRange(0, 30);
         hanguelButtonGenerator.GenerateContinuousButtonsWithParameter(listHangulData, xParameterPathImages, yParameterPathImages);
-        hanguelButtonGenerator.OnShowGameObjectContinuous();
+        // hanguelButtonGenerator.OnShowGameObjectContinuous();
 
 
     }
@@ -551,5 +589,27 @@ public class ModalSesi2Script : MonoBehaviour
 
     }
 
+    private void UpdateCanvasRectTransformWithTitleandSubtitle(Vector2 endSizeCanvas, Vector2 endPositionTitle, Vector2 endPositionSubtitle, Action onComplete)
+    {
+        canvasRect.DOSizeDelta(endSizeCanvas, 1f).SetEase(Ease.OutBack).OnComplete(() =>
+            {
+                titleTMP.rectTransform.DOAnchorPos(endPositionTitle, 1f).SetEase(Ease.OutQuint);
+                subtitleTMP.rectTransform.DOAnchorPos(endPositionSubtitle, 1f).SetEase(Ease.OutQuint);
+                onComplete.Invoke();
+            });
+    }
+
+
+
 
 }
+
+
+/* 
+Map Continuous Sesi 2
+1. title = 55.3, subtitle 61, playinghanguel = 0, -34  ==> 220
+2. title = 79.3, subtitle 84, playinghanguel = 0, -32  ==> 260
+3. title = 100.3, subtitle 106, playinghanguel = 0, -29  ==> 300
+4. title = 122.3, subtitle 129, playinghanguel = 0, -27  ==> 340
+
+*/
