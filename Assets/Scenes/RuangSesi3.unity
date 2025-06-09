@@ -2254,7 +2254,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Vokal Ganda
+  m_text: Vokal Tunggal
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 5302535af1044152a457ed104f1f4b91, type: 2}
   m_sharedMaterial: {fileID: 2164040, guid: 5302535af1044152a457ed104f1f4b91, type: 2}
@@ -8130,7 +8130,7 @@ MonoBehaviour:
   animatedTextReveal: {fileID: 1511854836}
   lines:
   - Selamat datang di ruang vokal kedua. Teman-teman di ruangan ini kita akan belajar
-    empat vokal ganda
+    empat vokal dasar lanjutan sebelumnya.
   - Jika Anda menekan tombol di depan akan terdengar cara pelafalan dan terlihat
     cara penulisannya. Silakan tekan tombol satu per satu. Kita bisa belajar Hangeul
     sambil mengumpulkan koin untuk masuk ke level berikutnya

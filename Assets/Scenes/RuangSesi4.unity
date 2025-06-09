@@ -205,8 +205,8 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1492093392}
-        m_TargetAssemblyTypeName: ModalSesi3Script, Assembly-CSharp
+      - m_Target: {fileID: 1492093390}
+        m_TargetAssemblyTypeName: ModalSesi4Script, Assembly-CSharp
         m_MethodName: OnStartCourse
         m_Mode: 1
         m_Arguments:
@@ -8129,17 +8129,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   animatedTextReveal: {fileID: 1511854836}
   lines:
-  - Selamat datang di ruang vokal kedua. Teman-teman di ruangan ini kita akan belajar
-    empat vokal ganda
-  - Jika Anda menekan tombol di depan akan terdengar cara pelafalan dan terlihat
-    cara penulisannya. Silakan tekan tombol satu per satu. Kita bisa belajar Hangeul
-    sambil mengumpulkan koin untuk masuk ke level berikutnya
-  - Anda telah menyelesaikan Pembelajaran bagian vowel ganda
-  - Selamat datang di ruang konsonan kedua. Teman-teman, di ruangan ini kita akan
-    belajar lima  konsonan. Jika Anda menekan tombol di depan, akan terdengar cara
-    pelafalan dan akan terlihat cara penulisannya. Silakan tekan tombol satu per
+  - 'Selamat datang di ruang vokal ketiga. Teman-teman di ruangan ini kita akan belajar
+    11 vokal ganda           . '
+  - Berikut 6 vokal ganda pertama, jika Anda menekan tombol di depan akan terdengar
+    cara pelafalan dan terlihat cara penulisannya. Silakan tekan tombol satu per
     satu. Kita bisa belajar Hangeul sambil mengumpulkan koin untuk masuk ke level
-    berikutnya
+    berikutnya.
+  - Anda telah menyelesaikan Pembelajaran bagian 6 vokal ganda pertama, selanjutnya
+    akan diberikan 5 vokal ganda.
+  - Selamat datang di ruang 5 vokal ganda berikutnya. Teman-teman, di ruangan ini
+    kita akan belajar 5 vokal ganda. Jika Anda menekan tombol di depan, akan terdengar
+    cara pelafalan dan akan terlihat cara penulisannya. Silakan tekan tombol satu
+    per satu. Kita bisa belajar Hangeul sambil mengumpulkan koin untuk masuk ke level
+    berikutnya.
   - Selamat datang di ruang kombinasi kedua. Teman-teman, di ruangan ini kita akan
     belajar bagaimana cara menggabungkan konsonan dan vokal bahasa Korea yang sudah
     kita pelajari.
@@ -9773,7 +9775,7 @@ GameObject:
   - component: {fileID: 1492093385}
   - component: {fileID: 1492093389}
   - component: {fileID: 1492093388}
-  - component: {fileID: 1492093392}
+  - component: {fileID: 1492093390}
   m_Layer: 5
   m_Name: Background
   m_TagString: Untagged
@@ -9845,7 +9847,7 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1492093384}
   m_CullTransparentMesh: 1
---- !u!114 &1492093392
+--- !u!114 &1492093390
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -9854,7 +9856,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 1492093384}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e1ac8abc83d8f4359bcde8f5a1e82f8d, type: 3}
+  m_Script: {fileID: 11500000, guid: c84fd167ee03f474984feea777c38e75, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   canvasRect: {fileID: 1492093385}
@@ -10795,7 +10797,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -12.5}
+  m_AnchoredPosition: {x: 0, y: -19.5}
   m_SizeDelta: {x: 65, y: 65}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1712044987
