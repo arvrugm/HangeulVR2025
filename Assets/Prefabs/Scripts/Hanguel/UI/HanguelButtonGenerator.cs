@@ -398,45 +398,92 @@ public class HanguelButtonGenerator : MonoBehaviour
         }
     }
 
-    public void OnShowGameObjectContinuous()
+
+    private int GetMappingValue(int learnedCount)
     {
-        Debug.Log("OnShowGameObjectContinuous");
-        if (isShowingFirstHanguelContinuous)
+        int baseIncrement = numberOfXParameter - 1;
+
+        for (int tier = 1; tier <= numberOfYParameter; tier++)
         {
-            for (int i = 0; i <= numberOfXParameter; i++)
+            int threshold = baseIncrement * tier;
+            if (learnedCount <= threshold)
+            {
+                // Return previous tier (or 0 for first tier)
+                return tier == 1 ? 0 : baseIncrement * (tier - 1);
+            }
+        }
+
+        // If exceeded all tiers, return the last tier
+        return baseIncrement * numberOfYParameter;
+    }
+
+    // Your main logic becomes:
+
+    public void OnShowGameObjectContinuous(bool isFirstCheckingHanguelLearned = false)
+    {
+        if (learnedCount != 0 && isFirstCheckingHanguelLearned)
+        {
+            int mapping = GetMappingValue(learnedCount);
+            continuousHanguelLearnedInRow?.Invoke(mapping, () => { });
+        }
+
+        while (loopShowingContinouousHanguel <= learnedCount)
+        {
+
+            if (isShowingFirstHanguelContinuous)
+            {
+                for (int i = 0; i <= numberOfXParameter; i++)
+                {
+
+                    if (i < numberOfXParameter - 1)
+                    {
+                        generatedText[loopShowingContinouousHanguel].alpha = 0f;
+                        generatedInstances[loopShowingContinouousHanguel].SetActive(true);
+                        if (loopShowingContinouousHanguel < learnedCount)
+                        {
+                            generatedText[loopShowingContinouousHanguel].DOFade(1f, 1f).SetEase(Ease.InQuint);
+                            backgroundImageHanguels[loopShowingContinouousHanguel].DOFade(1f, 1).SetEase(Ease.InQuint);
+                        }
+                        else
+                        {
+                            generatedText[loopShowingContinouousHanguel].DOFade(.8f, 1f).SetEase(Ease.InQuint);
+                            backgroundImageHanguels[loopShowingContinouousHanguel].DOFade(.2f, 1).SetEase(Ease.InQuint);
+                        }
+
+                        loopShowingContinouousHanguel += 1;
+                    }
+
+                    parameterGeneratedInstances[loopShowingParameterContinouousHanguel].SetActive(true);
+                    parameterGeneratedCanvasGroup[loopShowingParameterContinouousHanguel].DOFade(1, 1).SetEase(Ease.InQuint);
+                    loopShowingParameterContinouousHanguel += 1;
+                }
+                isShowingFirstHanguelContinuous = false;
+
+            }
+            else
             {
 
-                if (i < numberOfXParameter - 1)
+                for (int i = 1; i < numberOfXParameter; i++)
                 {
+
                     generatedText[loopShowingContinouousHanguel].alpha = 0f;
                     generatedInstances[loopShowingContinouousHanguel].SetActive(true);
-                    generatedText[loopShowingContinouousHanguel].DOFade(.8f, 1f).SetEase(Ease.InQuint);
-                    backgroundImageHanguels[loopShowingContinouousHanguel].DOFade(.2f, 1).SetEase(Ease.InQuint);
+                    if (loopShowingContinouousHanguel < learnedCount)
+                    {
+                        generatedText[loopShowingContinouousHanguel].DOFade(1f, 1f).SetEase(Ease.InQuint);
+                        backgroundImageHanguels[loopShowingContinouousHanguel].DOFade(1f, 1).SetEase(Ease.InQuint);
+                    }
+                    else
+                    {
+                        generatedText[loopShowingContinouousHanguel].DOFade(.8f, 1f).SetEase(Ease.InQuint);
+                        backgroundImageHanguels[loopShowingContinouousHanguel].DOFade(.2f, 1).SetEase(Ease.InQuint);
+                    }
                     loopShowingContinouousHanguel += 1;
                 }
-
                 parameterGeneratedInstances[loopShowingParameterContinouousHanguel].SetActive(true);
                 parameterGeneratedCanvasGroup[loopShowingParameterContinouousHanguel].DOFade(1, 1).SetEase(Ease.InQuint);
                 loopShowingParameterContinouousHanguel += 1;
             }
-            isShowingFirstHanguelContinuous = false;
-
-        }
-        else
-        {
-
-            for (int i = 1; i < numberOfXParameter; i++)
-            {
-
-                generatedText[loopShowingContinouousHanguel].alpha = 0f;
-                generatedInstances[loopShowingContinouousHanguel].SetActive(true);
-                generatedText[loopShowingContinouousHanguel].DOFade(.5f, 1).SetEase(Ease.InQuint);
-                backgroundImageHanguels[loopShowingContinouousHanguel].DOFade(.2f, 1).SetEase(Ease.InQuint);
-                loopShowingContinouousHanguel += 1;
-            }
-            parameterGeneratedInstances[loopShowingParameterContinouousHanguel].SetActive(true);
-            parameterGeneratedCanvasGroup[loopShowingParameterContinouousHanguel].DOFade(1, 1).SetEase(Ease.InQuint);
-            loopShowingParameterContinouousHanguel += 1;
         }
 
 

@@ -125,7 +125,7 @@ public class ModalSesi2Script : MonoBehaviour
         gameManager.fadeCanvasGameObject = fadeCanvas;
         gameManager.fadeCanvasCanvasGroup = fadeCanvasGroup;
         gameManager.currentSelectedSlotGame = 0;
-        gameManager.SaveUserGameData("test", 1, 0, new List<string> { "ㅏ", "ㅓ", "ㅗ", "ㅜ", "ㅡ", "ㅣ", "ㅇ", "ㄱ", "ㄴ", "ㄷ", "ㄹ" }, true);
+        gameManager.SaveUserGameData("test", 1, 0, new List<string> { "ㅏ", "ㅓ", "ㅗ", "ㅜ", "ㅡ", "ㅣ", "ㅇ", "ㄱ", "ㄴ", "ㄷ", "ㄹ", "아", "어", "이", "오", "우", "으", "가", "거", "기", "고", "구", "그", "나", "너" }, true);
         gameManager.LoadUserGameData(0);
     }
 
@@ -431,7 +431,7 @@ public class ModalSesi2Script : MonoBehaviour
                 hanguelButtonGeneratorRectTransform.DOAnchorPos(endPositionHanguelButtonGenerator, 1f).SetEase(Ease.OutQuint);
                 textAnimationScript = textAnimationObject.GetComponent<AnimateText>();
                 textAnimationScript.OnNextAnimation();
-                hanguelButtonGenerator.OnShowGameObjectContinuous();
+                hanguelButtonGenerator.OnShowGameObjectContinuous(isFirstCheckingHanguelLearned: true);
             });
 
             Color targetColor = tmpTextButton.color;
