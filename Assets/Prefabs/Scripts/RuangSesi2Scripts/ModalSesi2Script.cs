@@ -125,7 +125,7 @@ public class ModalSesi2Script : MonoBehaviour
         gameManager.fadeCanvasGameObject = fadeCanvas;
         gameManager.fadeCanvasCanvasGroup = fadeCanvasGroup;
         gameManager.currentSelectedSlotGame = 0;
-        gameManager.SaveUserGameData("test", 1, 0, new List<string> { "ㅏ", "ㅓ", "ㅗ", "ㅜ", "ㅡ", "ㅣ", "ㅇ", "ㄱ", "ㄴ", "ㄷ", "ㄹ", "아", "어", "이", "오", "우", "으", "가", "거", "기", "고", "구", "그", "나", "너" }, true);
+        gameManager.SaveUserGameData("test", 1, 0, new List<string> { "ㅏ", "ㅓ", "ㅗ", "ㅜ", "ㅡ", "ㅣ", "ㅇ", "ㄱ", "ㄴ", "ㄷ", "ㄹ", "아", "어", "이", "오", "우", "으", "가", "거", "기", "고", "구", "그", "나", "너", "니", "노", "누", "느", "다", "더", "디", "도", "두", "드", "라", "러", "리", "로", "루", "르" }, true);
         gameManager.LoadUserGameData(0);
     }
 
@@ -181,7 +181,7 @@ public class ModalSesi2Script : MonoBehaviour
                      HideRightModal();
                      hanguelButtonGenerator.ClearExistingButtons();
                      SetupHanguelContinuousCombinationComponentView();
-                     hanguelButtonGenerator.continuousHanguelLearnedInRow = (currentRowShow, isFinishedCalled) =>
+                     hanguelButtonGenerator.continuousHanguelLearnedInRow = (currentRowShow, isFromFirstShowAnimation, isFinishedCalled) =>
                      {
                          switch (currentRowShow)
                          {
@@ -216,6 +216,21 @@ public class ModalSesi2Script : MonoBehaviour
                                      hanguelButtonGeneratorRectTransform.DOAnchorPos(new(0, -29), 1).SetEase(Ease.OutQuint);
                                      isFinishedCalled.Invoke();
                                  }));
+                                 break;
+                             case 30:
+                                 if (isFromFirstShowAnimation)
+                                 {
+                                     UpdateCanvasRectTransformWithTitleandSubtitle(endSizeCanvas: new Vector2(380, 340), endPositionTitle: new Vector2(-10, 122.3f), endPositionSubtitle: new Vector2(0, 129), onComplete: (() =>
+                                   {
+                                       hanguelButtonGeneratorRectTransform.anchoredPosition = new Vector2(0, -51.5f); // -29
+                                       hanguelButtonGeneratorRectTransform.DOAnchorPos(new(0, -29), 1).SetEase(Ease.OutQuint);
+                                       isFinishedCalled.Invoke();
+                                   }));
+                                 }
+                                 Vector3 endPositionRightModal = new(4.44f, 2.94f, 2.78f);
+                                 rightModalRect.anchoredPosition3D = endPositionRightModal;
+                                 subtitleRightModal.text = "Teman-teman telah menyelesaikan tahap ini dengan baik. Sebagai hadiah, teman-teman telah mendapatkan poin. Tahap berikutnya akan lebih menarik, karena kita akan belajar kosakata yang dapat dikombinasikan dengan lima konsonan dan enam vokal yang sudah kita pelajari. Silakan pindah ke ruang kosakata satu ";
+                                 ShowRightModal();
                                  break;
                          }
                      };
@@ -580,7 +595,7 @@ public class ModalSesi2Script : MonoBehaviour
     {
         rightModalCanvasGroup.gameObject.SetActive(true);
         rightModalCanvasGroup.alpha = 0f;
-        rightModalCanvasGroup.DOFade(1f, 2).SetEase(Ease.InSine);
+        rightModalCanvasGroup.DOFade(1f, 1.3f).SetEase(Ease.InSine);
     }
 
     private void HideRightModal()

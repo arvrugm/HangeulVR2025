@@ -37,7 +37,7 @@ public class HanguelButtonGenerator : MonoBehaviour
     private HangulDrawerWithGuidence hangulDrawerWithGuidenceClass;
 
     public Action<bool> checkAllHanguelsLearned;
-    public Action<int, Action> continuousHanguelLearnedInRow;
+    public Action<int, bool, Action> continuousHanguelLearnedInRow;
 
 
     public Action specialHanguelKonsonanData;
@@ -406,7 +406,7 @@ public class HanguelButtonGenerator : MonoBehaviour
         for (int tier = 1; tier <= numberOfYParameter; tier++)
         {
             int threshold = baseIncrement * tier;
-            if (learnedCount <= threshold)
+            if (learnedCount < threshold)
             {
                 // Return previous tier (or 0 for first tier)
                 return tier == 1 ? 0 : baseIncrement * (tier - 1);
@@ -423,8 +423,10 @@ public class HanguelButtonGenerator : MonoBehaviour
     {
         if (learnedCount != 0 && isFirstCheckingHanguelLearned)
         {
+            Debug.Log("Number of learn Count: " + learnedCount);
             int mapping = GetMappingValue(learnedCount);
-            continuousHanguelLearnedInRow?.Invoke(mapping, () => { });
+            Debug.Log("Number of Mapping: " + mapping);
+            continuousHanguelLearnedInRow?.Invoke(mapping, true, () => { });
         }
 
         while (loopShowingContinouousHanguel <= learnedCount)
@@ -572,7 +574,7 @@ public class HanguelButtonGenerator : MonoBehaviour
                  // Check if all complete
                  if (learnedCount <= hangulCharacters.Count && learnedCount == loopShowingContinouousHanguel)
                  {
-                     continuousHanguelLearnedInRow?.Invoke(loopShowingContinouousHanguel, () =>
+                     continuousHanguelLearnedInRow?.Invoke(loopShowingContinouousHanguel, false, () =>
                      {
                          OnShowGameObjectContinuous();
 
@@ -595,7 +597,7 @@ public class HanguelButtonGenerator : MonoBehaviour
             // Check if all complete
             if (learnedCount <= hangulCharacters.Count && learnedCount == loopShowingContinouousHanguel)
             {
-                continuousHanguelLearnedInRow?.Invoke(learnedCount, () =>
+                continuousHanguelLearnedInRow?.Invoke(learnedCount, false, () =>
                 {
                     OnShowGameObjectContinuous();
 
