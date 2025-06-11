@@ -235,7 +235,7 @@ public class ModalSesi4Script : MonoBehaviour
     private void SetupRightModalVowelGanda()
     {
         titleRightModal.text = "Selamat!!";
-        subtitleRightModal.text = "Apakah teman-teman sudah bisa membaca dan tulis lima konsonan Korea yang baru saja kita pelajari? Kalau sudah, mari kita belajar mengombinasikan konsonan dan vokal yang sudah kita pelajari. Silakan pindah ke ruang kombinasi kedua.";
+        subtitleRightModal.text = "Apakah teman-teman sudah bisa membaca dan tulis 11 vokal ganda Korea yang baru saja kita pelajari? Kalau sudah, mari kita belajar mengombinasikan konsonan dan vokal yang sudah kita pelajari. Silakan pindah ke ruang kombinasi kedua.";
         imageRightModal.gameObject.SetActive(false);
     }
 

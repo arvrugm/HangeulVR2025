@@ -14,7 +14,9 @@ public class ModalSesi3Script : MonoBehaviour
     {
         vowel,
         konsonan,
-        combination
+        combination,
+        kosakata,
+        finishStage
     }
 
     [SerializeField] private RectTransform canvasRect;
@@ -31,6 +33,9 @@ public class ModalSesi3Script : MonoBehaviour
     private bool isReadyToShowRightModal = false;
     private bool isAllKonsonanLearned = false;
     [SerializeField] private Transform spawnPoint;
+
+    [SerializeField] private CanvasGroup leftModalCanvasGroup;
+    private RectTransform leftModalRectTransform;
 
     private RightModalStateButton rightModalStateButton = RightModalStateButton.vowel;
 
@@ -60,6 +65,10 @@ public class ModalSesi3Script : MonoBehaviour
     private RectTransform hanguelButtonGeneratorRectTransform;
     [SerializeField] private CanvasGroup canvasGroupKV;
     private RectTransform rectTransformKV;
+
+    [SerializeField] private KosakataGenerator kosakataGenerator;
+    private RectTransform kosakataGeneratorRectTransform;
+
 
 
     private List<HangulData> listHangulData = new List<HangulData>();
@@ -93,6 +102,23 @@ public class ModalSesi3Script : MonoBehaviour
              };
 
 
+    List<string> indonesianTranslationsforKosakata = new List<string>
+    {
+        "Anak",
+        "Mentimun",
+        "Bayi",
+        "Mebel",
+        "Sepatu Kerja",
+        "Daging",
+        "Aku",
+        "Umur",
+        "Negara",
+        "Jembatan",
+        "Radio",
+        "Jalan"
+    };
+
+
 
 
     private HanguelManager hanguelManager;
@@ -111,7 +137,7 @@ public class ModalSesi3Script : MonoBehaviour
         gameManager.fadeCanvasCanvasGroup = fadeCanvasGroup;
         gameManager.currentSelectedSlotGame = 0;
         // gameManager.SaveUserGameData("test", 1, 0, new List<string> { "ㅑ", "ㅕ", "ㅛ", "ㅠ", "ㅁ", "ㅂ", "ㅅ", "ㅈ", "ㅎ" }, true);
-        gameManager.SaveUserGameData("test", 1, 0, new List<string> { "ㅑ", "ㅕ", "ㅛ", "ㅠ", "ㅁ", "ㅂ", "ㅅ", "ㅈ", "ㅎ", "먀", "며", "묘", "뮤", "뱌", "벼", "뵤", "뷰", "샤", "셔" }, true);
+        gameManager.SaveUserGameData("test", 1, 0, new List<string> { "ㅑ", "ㅕ", "ㅛ", "ㅠ", "ㅁ", "ㅂ", "ㅅ", "ㅈ", "ㅎ", "먀", "며", "묘", "뮤", "뱌", "벼", "뵤", "뷰", "샤", "셔", "쇼", "슈", "쟈", "져", "죠", "쥬", "햐", "혀", "효", "휴", "나라", "가구" }, true);
 
         gameManager.LoadUserGameData(0);
     }
@@ -125,8 +151,10 @@ public class ModalSesi3Script : MonoBehaviour
         SetMockGameManagerAndUserData();
         SetupHanguelData();
         SetupRightModal();
+        SetupLeftModal();
         SetupHanguelDoubleVowelComponentView();
         // SetupHanguelContinuousCombinationComponentView();
+        // SetupHanguelKosakataComponentView();
 
         SetupDataMainModal();
 
@@ -137,6 +165,15 @@ public class ModalSesi3Script : MonoBehaviour
         hanguelManager = GameManager.Instance.hanguelManager;
         hanguelManager.LoadHangulData("HangulJsonDatabaseSesi3");
         hanguelButtonGeneratorRectTransform = hanguelButtonGenerator.GetComponent<RectTransform>();
+
+    }
+
+
+
+    private void SetupLeftModal()
+    {
+        leftModalRectTransform = leftModalCanvasGroup.GetComponent<RectTransform>();
+        leftModalRectTransform.anchoredPosition3D = new Vector3(-3.4f, 3f, 2.83f);
 
     }
 
@@ -218,6 +255,7 @@ public class ModalSesi3Script : MonoBehaviour
                                  rightModalRect.anchoredPosition3D = endPositionRightModal;
                                  subtitleRightModal.text = "Teman-teman telah menyelesaikan tahap ini dengan baik. Sebagai hadiah, teman-teman telah mendapatkan poin. Tahap berikutnya kan lebih menarik, karena kita akan belajar kosakata yang dapat dikombinasikan dengan konsonan dan vokal yang sudah kita pelajari pada sesi sebelumnya dan sesi ini. Silakan pindah ke ruang kosakata kedua.";
                                  ShowRightModal();
+                                 rightModalStateButton = RightModalStateButton.kosakata;
                                  break;
                          }
                      };
@@ -226,6 +264,21 @@ public class ModalSesi3Script : MonoBehaviour
                      //  HideRightModal();
                      //  hanguelButtonGenerator.ClearExistingButtons();
                      currentListofListHangulDataIndex += 1;
+                     break;
+
+                 case RightModalStateButton.kosakata:
+                     // IMPORTANT: 
+                     //  GameManager.Instance.SwitchPosition(spawnPoint, () =>
+                     //  {
+                     Vector3 endPositionRightModal = new(3.89f, 2.99f, 2.97f);
+                     HideRightModal();
+                     rightModalRect.anchoredPosition3D = endPositionRightModal;
+                     hanguelButtonGenerator.ClearExistingButtons();
+                     SetupHanguelKosakataComponentView();
+                     NextLessonIntoKosakata();
+                     //  });
+                     currentListofListHangulDataIndex += 1;
+
                      break;
              }
 
@@ -237,6 +290,14 @@ public class ModalSesi3Script : MonoBehaviour
         titleRightModal.text = "Selamat!!";
         subtitleRightModal.text = "Apakah teman-teman sudah bisa membaca dan tulis lima konsonan Korea yang baru saja kita pelajari? Kalau sudah, mari kita belajar mengombinasikan konsonan dan vokal yang sudah kita pelajari. Silakan pindah ke ruang kombinasi kedua.";
         imageRightModal.gameObject.SetActive(false);
+    }
+
+    private void SetupRightModalKosakata()
+    {
+        titleRightModal.text = "Perhatian!!";
+        subtitleRightModal.text = "Kamu dapat menggunakan Blackboard di meja untuk  sambil belajar menulis";
+        imageRightModal.gameObject.SetActive(true);
+        HideNextLessonButtonInRightModal();
     }
 
     private void SetupHanguelDoubleVowelComponentView()
@@ -280,6 +341,27 @@ public class ModalSesi3Script : MonoBehaviour
         // hanguelButtonGenerator.OnShowGameObjectContinuous();
 
 
+    }
+
+
+    private void SetupHanguelKosakataComponentView()
+    {
+        kosakataGenerator.Setup(audioSource, hangulDrawerWithGuidenceClass);
+        hanguelManager.LoadHangulData("HangulJsonDatabaseSesi22");
+        kosakataGeneratorRectTransform = kosakataGenerator.GetComponent<RectTransform>();
+        kosakataGeneratorRectTransform.anchoredPosition3D = new Vector3(0, -8.7f, 0);
+        kosakataGenerator.buttonsPerRow = 4;
+        kosakataGenerator.spacing = new Vector2(20, 10);
+        kosakataGenerator.cellSize = new Vector2(63, 73);
+        listHangulData = hanguelManager.listHangulData.GetRange(0, 12);
+        kosakataGenerator.GenerateHangulPrefabs(listHangulData, indonesianTranslationsforKosakata);
+        kosakataGenerator.checkAllHanguelsLearned = (isAllLearned) =>
+        {
+
+            rightModalStateButton = RightModalStateButton.finishStage;
+            ShowNextLessonButtonInRightModal();
+        };
+        // kosakataGenerator.OnShowGameObject();
     }
 
 
@@ -434,7 +516,44 @@ public class ModalSesi3Script : MonoBehaviour
                 {
                     modalButton.gameObject.SetActive(false);
                 });
+        }
+        else if (currentListofListHangulDataIndex == 4)
+        {
 
+
+
+
+            Vector2 endSizeCanvas = new(380, 300); // 150, 100
+            Vector2 endSizeSubtitle = new(295, 50); // 170, 50
+            Vector3 endPositionRightModal = new(4.44f, 2.94f, 2.78f);
+            Vector3 endPositionLeftModal = new(-4.23f, 2.88f, 2.38f);
+            endPositionTitle = new(-10, 103.2f); // 0,0
+            endPositionSubtitle = new(0, 122.9f); // 0,5
+            canvasRect.DOSizeDelta(endSizeCanvas, 1f).SetEase(Ease.OutBack).OnComplete(() =>
+            {
+                subtitleTMP.rectTransform.sizeDelta = endSizeSubtitle;
+                titleTMP.rectTransform.DOAnchorPos(endPositionTitle, 1f).SetEase(Ease.OutQuint);
+                subtitleTMP.rectTransform.DOAnchorPos(endPositionSubtitle, 1f).SetEase(Ease.OutQuint);
+                textAnimationScript = textAnimationObject.GetComponent<AnimateText>();
+                textAnimationScript.OnNextAnimation();
+                SetupRightModalKosakata();
+                rightModalRect.DOAnchorPos3D(endPositionRightModal, 2f).SetEase(Ease.OutQuint);
+                ShowRightModal();
+
+                leftModalRectTransform.DOAnchorPos3D(endPositionLeftModal, 2f).SetEase(Ease.OutQuint);
+                ShowLeftModal();
+
+                kosakataGenerator.OnShowGameObject();
+
+            });
+
+            Color targetColor = tmpTextButton.color;
+            backgroundModalButton.DOFade(0, 1f).SetEase(Ease.OutQuint);
+            tmpTextButton.DOColor(new Color(targetColor.r, targetColor.g, targetColor.b, 0f), 1f)
+                .OnComplete(() =>
+                {
+                    modalButton.gameObject.SetActive(false);
+                });
         }
 
     }
@@ -523,6 +642,49 @@ public class ModalSesi3Script : MonoBehaviour
        });
     }
 
+    private void NextLessonIntoKosakata()
+    {
+
+        Vector2 endSizeCanvas = new(200, 125); // 300, 150
+        endPositionTitle = new(-10, 12.3f); // 0,25
+        endPositionSubtitle = new(0, 20); // 0, 26
+        Vector2 endSizeSubtitle = new(200, 50); // 295, 50
+        Vector2 endPositionButton = new(72.4f, -40); // 51.4f, -35 
+        Vector3 initialPositionRightModal = new Vector3(2.5f, 3.11f, 3.46f);
+
+        checkIconImage.gameObject.SetActive(false);
+        titleTMP.gameObject.SetActive(false);
+        subtitleTMP.gameObject.SetActive(false);
+        HideRightModal();
+
+
+        titleTMP.text = "Kosakata";
+        titleTMP.alignment = TextAlignmentOptions.Center;
+        titleTMP.rectTransform.anchoredPosition = endPositionTitle;
+        subtitleTMP.rectTransform.anchoredPosition = endPositionSubtitle;
+        subtitleTMP.rectTransform.sizeDelta = endSizeSubtitle;
+        subtitleTMP.alignment = TextAlignmentOptions.Center;
+        modalButton.anchoredPosition = endPositionButton;
+        rightModalRect.anchoredPosition = initialPositionRightModal;
+
+        canvasRect.DOSizeDelta(endSizeCanvas, 1f).SetEase(Ease.OutBack).OnComplete(() =>
+       {
+
+           checkIconImage.rectTransform.sizeDelta = new(0, 0);
+           checkIconImage.rectTransform.DOSizeDelta(new Vector2(73, 73), 1f).SetEase(Ease.OutQuint);
+           backgroundModalButton.DOFade(1f, 1f).SetEase(Ease.OutQuint);
+           Color targetColor = tmpTextButton.color;
+           tmpTextButton.DOColor(new Color(targetColor.r, targetColor.g, targetColor.b, 1f), 1f);
+           modalButton.gameObject.SetActive(true);
+           titleTMP.gameObject.SetActive(true);
+           titleTMP.alpha = 0f;
+           titleTMP.DOFade(1f, .4f).SetEase(Ease.InQuint);
+           subtitleTMP.rectTransform.gameObject.SetActive(true);
+           textAnimationScript.OnNextAnimation();
+
+       });
+    }
+
 
 
     private void ShowNextLessonButtonInRightModal()
@@ -534,6 +696,11 @@ public class ModalSesi3Script : MonoBehaviour
         nextButtonRightModalRectTransform.DOScale(new Vector3(0.3936928f, 0.3936928f, 0.3936928f), 1f).SetEase(Ease.OutQuint);
 
     }
+    private void HideNextLessonButtonInRightModal()
+    {
+        nextButtonRightModalCanvasGroup.gameObject.SetActive(false);
+    }
+
 
     private void checkShowNextLessonKombinasiInRightModal()
     {
@@ -553,11 +720,26 @@ public class ModalSesi3Script : MonoBehaviour
 
 
 
+
+
+
     private void ShowRightModal()
     {
         rightModalCanvasGroup.gameObject.SetActive(true);
         rightModalCanvasGroup.alpha = 0f;
         rightModalCanvasGroup.DOFade(1f, 1.3f).SetEase(Ease.InSine);
+    }
+
+    private void ShowLeftModal()
+    {
+        leftModalCanvasGroup.gameObject.SetActive(true);
+        leftModalCanvasGroup.alpha = 0f;
+        leftModalCanvasGroup.DOFade(1, 1.3f).SetEase(Ease.InSine);
+    }
+
+    private void HideLeftModal()
+    {
+        leftModalCanvasGroup.gameObject.SetActive(false);
     }
 
     private void HideRightModal()
