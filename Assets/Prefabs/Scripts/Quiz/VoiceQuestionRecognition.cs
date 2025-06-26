@@ -1,7 +1,6 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using System.Diagnostics;
 using System.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.UI;
@@ -46,6 +45,7 @@ public class VoiceQuestionRecognition : MonoBehaviour
             if (res == null)
                 return false;
             var text = res.Result.ToString().TrimStart();
+            Debug.Log("Result: " + text);
             bool result = koreanWordSimilarityChecker.IsRecognitionCorrect(correctAnswer: answer, recognizedText: text, threshold: threshold);
             return result;
         }

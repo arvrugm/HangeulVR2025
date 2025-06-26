@@ -3,8 +3,39 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
+using System;
+using System.Text.RegularExpressions;
+using UnityEngine;
+
 public class KoreanWordSimilarityChecker : MonoBehaviour
 {
+    [Header("Similarity Settings")]
+    [SerializeField] private bool enableTextCleaning = true;
+    [SerializeField] private float defaultThreshold = 0.8f;
+
+    /// <summary>
+    /// Clean Korean text by removing noise characters from speech recognition
+    /// </summary>
+    private string CleanKoreanText(string text)
+    {
+        if (string.IsNullOrEmpty(text))
+            return string.Empty;
+
+        // Remove common speech recognition noise characters
+        var noisePattern = new Regex(@"[~`!@#$%^&*()_+=\[\]{}|\\:"";'<>?/]");
+        text = noisePattern.Replace(text, "");
+
+        // Keep only Hangul characters, spaces, and basic punctuation
+        var keepPattern = new Regex(@"[^가-힣\s.,!?\-]");
+        text = keepPattern.Replace(text, "");
+
+        // Clean up extra spaces
+        var spacePattern = new Regex(@"\s+");
+        text = spacePattern.Replace(text, " ").Trim();
+
+        return text;
+    }
+
     /// <summary>
     /// Calculate similarity between two Korean texts using multiple methods
     /// </summary>
@@ -12,6 +43,17 @@ public class KoreanWordSimilarityChecker : MonoBehaviour
     {
         if (string.IsNullOrEmpty(correct) || string.IsNullOrEmpty(recognized))
             return 0f;
+
+        // Clean both texts if cleaning is enabled
+        if (enableTextCleaning)
+        {
+            correct = CleanKoreanText(correct);
+            recognized = CleanKoreanText(recognized);
+        }
+
+        // Early return if texts are identical after cleaning
+        if (correct.Equals(recognized, StringComparison.OrdinalIgnoreCase))
+            return 1f;
 
         // Method 1: Character-level similarity (good for Korean)
         float charSimilarity = CalculateCharacterSimilarity(correct, recognized);
@@ -24,6 +66,66 @@ public class KoreanWordSimilarityChecker : MonoBehaviour
 
         // Weighted combination (adjust weights as needed)
         return (charSimilarity * 0.4f) + (jaroSimilarity * 0.4f) + (lcsSimilarity * 0.2f);
+    }
+
+    /// <summary>
+    /// Public method to check if recognition result is correct
+    /// </summary>
+    public bool IsRecognitionCorrect(string correctAnswer, string recognizedText, float threshold = -1f)
+    {
+        if (threshold < 0) threshold = defaultThreshold;
+
+        float similarity = CalculateKoreanSimilarity(correctAnswer, recognizedText);
+
+        // Debug logging (optional)
+        if (enableTextCleaning)
+        {
+            string cleanCorrect = CleanKoreanText(correctAnswer);
+            string cleanRecognized = CleanKoreanText(recognizedText);
+            Debug.Log($"Original: '{correctAnswer}' vs '{recognizedText}'");
+            Debug.Log($"Cleaned: '{cleanCorrect}' vs '{cleanRecognized}'");
+            Debug.Log($"Similarity: {similarity:F3}, Threshold: {threshold:F3}, Result: {similarity >= threshold}");
+        }
+
+        return similarity >= threshold;
+    }
+
+    /// <summary>
+    /// Get detailed similarity breakdown for debugging
+    /// </summary>
+    public SimilarityResult GetDetailedSimilarity(string correctAnswer, string recognizedText)
+    {
+        if (string.IsNullOrEmpty(correctAnswer) || string.IsNullOrEmpty(recognizedText))
+            return new SimilarityResult { OverallSimilarity = 0f };
+
+        string originalCorrect = correctAnswer;
+        string originalRecognized = recognizedText;
+
+        // Clean texts if enabled
+        if (enableTextCleaning)
+        {
+            correctAnswer = CleanKoreanText(correctAnswer);
+            recognizedText = CleanKoreanText(recognizedText);
+        }
+
+        // Calculate individual similarities
+        float charSim = CalculateCharacterSimilarity(correctAnswer, recognizedText);
+        float jaroSim = CalculateJaroWinklerSimilarity(correctAnswer, recognizedText);
+        float lcsSim = CalculateLCSSimilarity(correctAnswer, recognizedText);
+        float overall = (charSim * 0.4f) + (jaroSim * 0.4f) + (lcsSim * 0.2f);
+
+        return new SimilarityResult
+        {
+            OriginalCorrect = originalCorrect,
+            OriginalRecognized = originalRecognized,
+            CleanedCorrect = correctAnswer,
+            CleanedRecognized = recognizedText,
+            CharacterSimilarity = charSim,
+            JaroWinklerSimilarity = jaroSim,
+            LCSSimilarity = lcsSim,
+            OverallSimilarity = overall,
+            WasTextCleaned = enableTextCleaning
+        };
     }
 
     /// <summary>
@@ -134,14 +236,21 @@ public class KoreanWordSimilarityChecker : MonoBehaviour
 
         return dp[s1.Length, s2.Length];
     }
+}
 
-    /// <summary>
-    /// Check if recognition result is correct based on similarity threshold
-    /// </summary>
-    public bool IsRecognitionCorrect(string correctAnswer, string recognizedText, float threshold = 0.8f)
-    {
-        float similarity = CalculateKoreanSimilarity(correctAnswer, recognizedText);
-        return similarity >= threshold;
-    }
-
+/// <summary>
+/// Detailed similarity result for debugging and analysis
+/// </summary>
+[System.Serializable]
+public class SimilarityResult
+{
+    public string OriginalCorrect;
+    public string OriginalRecognized;
+    public string CleanedCorrect;
+    public string CleanedRecognized;
+    public float CharacterSimilarity;
+    public float JaroWinklerSimilarity;
+    public float LCSSimilarity;
+    public float OverallSimilarity;
+    public bool WasTextCleaned;
 }

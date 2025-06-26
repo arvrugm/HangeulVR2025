@@ -1757,7 +1757,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   currentState: 0
-  hanguelManager: {fileID: 0}
+  fadeCanvasGameObject: {fileID: 0}
+  fadeCanvasCanvasGroup: {fileID: 0}
   useLoadingScreen: 1
   currentSelectedSlotGame: 0
 --- !u!4 &270356216
@@ -13619,7 +13620,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &1819627924
 Transform:
   m_ObjectHideFlags: 0
@@ -15519,7 +15520,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &2103527198
 MonoBehaviour:
   m_ObjectHideFlags: 0

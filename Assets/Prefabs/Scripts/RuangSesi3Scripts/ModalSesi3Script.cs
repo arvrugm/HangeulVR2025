@@ -104,18 +104,18 @@ public class ModalSesi3Script : MonoBehaviour
 
     List<string> indonesianTranslationsforKosakata = new List<string>
     {
-        "Anak",
-        "Mentimun",
-        "Bayi",
-        "Mebel",
-        "Sepatu Kerja",
-        "Daging",
-        "Aku",
-        "Umur",
-        "Negara",
-        "Jembatan",
-        "Radio",
-        "Jalan"
+        "Pohon",
+        "Topi",
+        "Seterika",
+        "Pisang",
+        "Bus",
+        "Celana",
+        "Singa",
+        "Dokumen",
+        "Jungkat-jungkit",
+        "Wanita",
+        "Tisu",
+        "Jus"
     };
 
 
@@ -136,6 +136,8 @@ public class ModalSesi3Script : MonoBehaviour
         gameManager.fadeCanvasGameObject = fadeCanvas;
         gameManager.fadeCanvasCanvasGroup = fadeCanvasGroup;
         gameManager.currentSelectedSlotGame = 0;
+        // gameManager.SaveUserGameData("test", 1, 0, new List<string> { }, true);
+
         // gameManager.SaveUserGameData("test", 1, 0, new List<string> { "ㅑ", "ㅕ", "ㅛ", "ㅠ", "ㅁ", "ㅂ", "ㅅ", "ㅈ", "ㅎ" }, true);
         gameManager.SaveUserGameData("test", 1, 0, new List<string> { "ㅑ", "ㅕ", "ㅛ", "ㅠ", "ㅁ", "ㅂ", "ㅅ", "ㅈ", "ㅎ", "먀", "며", "묘", "뮤", "뱌", "벼", "뵤", "뷰", "샤", "셔", "쇼", "슈", "쟈", "져", "죠", "쥬", "햐", "혀", "효", "휴", "나라", "가구" }, true);
 
@@ -347,7 +349,7 @@ public class ModalSesi3Script : MonoBehaviour
     private void SetupHanguelKosakataComponentView()
     {
         kosakataGenerator.Setup(audioSource, hangulDrawerWithGuidenceClass);
-        hanguelManager.LoadHangulData("HangulJsonDatabaseSesi22");
+        hanguelManager.LoadHangulData("HangulJsonDatabaseSesi32");
         kosakataGeneratorRectTransform = kosakataGenerator.GetComponent<RectTransform>();
         kosakataGeneratorRectTransform.anchoredPosition3D = new Vector3(0, -8.7f, 0);
         kosakataGenerator.buttonsPerRow = 4;

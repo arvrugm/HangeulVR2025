@@ -199,7 +199,7 @@ public class KosakataGenerator : MonoBehaviour
         else
         {
             recordingText.gameObject.SetActive(false);
-            bool isCorrectResult = await voiceQuestionRecognition.OnStopRecord(keyAnswer: hangulData.hangulWord, similarityThreshold: 0.8f);
+            bool isCorrectResult = await voiceQuestionRecognition.OnStopRecord(keyAnswer: hangulData.hangulWord, similarityThreshold: 0.75f);
             // isCorrectResult = false;
             if (isCorrectResult)
             {
