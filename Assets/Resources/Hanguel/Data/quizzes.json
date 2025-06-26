@@ -1,17 +1,14 @@
 {
-  
-   "soundQuizzes": [
+  "imageQuizzes": [
     {
       "id": "q3",
-      "scoreValue": 15,
-      "audioClipPath": "Hanguel/Sounds/kamsahamida",
-      "expectedVoiceResponse": "감사합니다"
-    },
-    {
-      "id": "q4",
-      "scoreValue": 15,
-      "audioClipPath": "Hanguel/Sounds/anyongaseyo",
-      "expectedVoiceResponse": "안녕하세요"
+      "scoreValue": 20,
+      "instruction": "Draw the character you see",
+      "imageRelativeWidth": 0.8,
+      "imageRelativeHeight": 0.8,
+      "imagePath": "Hanguel/Images/bayihangul",
+      "expectedCharacter": "아가"
+      
     }
   ]
   

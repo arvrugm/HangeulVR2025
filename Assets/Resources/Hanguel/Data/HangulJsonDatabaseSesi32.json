@@ -3,8 +3,8 @@
     
    {
       "hangulWord": "나무",
-      "soundPath": "Resources/Hanguel/Sounds/a.wav",
-      "imagePath": "Pohon",
+      "soundPath": "Resources/Hanguel/kosakataSounds/pohon.wav",
+      "imagePath": "Hanguel/kosakataImages/Pohon",
       "isLearned": false,
       "coinBonus": 5,
       "imageSize": {
@@ -72,6 +72,24 @@
           "isCircle": false,
           "circleData": null
         },
+        {
+          "points": [
+            {
+              "x": 0.08,
+              "y": 1.25,
+              "z": 3.2
+            },
+            {
+              "x": 0.08,
+              "y": 0.96,
+              "z": 3.2
+            }
+          ],
+          "drawDuration": 1,
+          "drawDelay": 0.3,
+          "isCircle": false,
+          "circleData": null
+        },
     {
           "points": [
             {
@@ -108,24 +126,7 @@
           "isCircle": false,
           "circleData": null
         },
-        {
-          "points": [
-            {
-              "x": 0.08,
-              "y": 1.25,
-              "z": 3.2
-            },
-            {
-              "x": 0.08,
-              "y": 0.96,
-              "z": 3.2
-            }
-          ],
-          "drawDuration": 1,
-          "drawDelay": 0.3,
-          "isCircle": false,
-          "circleData": null
-        },
+        
         {
           "points": [
             {
@@ -184,8 +185,8 @@
     },
     {
       "hangulWord": "모자",
-      "soundPath": "Resources/Hanguel/Sounds/eo.wav",
-      "imagePath": "Topi",
+      "soundPath": "Resources/Hanguel/kosakataSounds/topi.wav",
+      "imagePath": "Hanguel/kosakataImages/Topi",
       "isLearned": false,
       "coinBonus": 5,
       "imageSize": {
@@ -193,42 +194,6 @@
         "y": 256
       },
       "strokes": [
-        {
-          "points": [
-            {
-              "x": -0.75,
-              "y": 1.17,
-              "z": 3.2
-            },
-            {
-              "x": -0.21,
-              "y": 1.17,
-              "z": 3.2
-            }
-          ],
-          "drawDuration": 1,
-          "drawDelay": 0,
-          "isCircle": false,
-          "circleData": null
-        },
-        {
-          "points": [
-            {
-              "x": -0.21,
-              "y": 1.17,
-              "z": 3.2
-            },
-            {
-              "x": -0.21,
-              "y": 0.85,
-              "z": 3.2
-            }
-          ],
-          "drawDuration": 1,
-          "drawDelay": 0,
-          "isCircle": false,
-          "circleData": null
-        },
         {
           "points": [
             {
@@ -247,6 +212,43 @@
           "isCircle": false,
           "circleData": null
         },
+        {
+          "points": [
+            {
+              "x": -0.75,
+              "y": 1.17,
+              "z": 3.2
+            },
+            {
+              "x": -0.21,
+              "y": 1.17,
+              "z": 3.2
+            }
+          ],
+          "drawDuration": 1,
+          "drawDelay": 0,
+          "isCircle": false,
+          "circleData": null
+        },
+        {
+          "points": [
+            {
+              "x": -0.21,
+              "y": 1.17,
+              "z": 3.2
+            },
+            {
+              "x": -0.21,
+              "y": 0.85,
+              "z": 3.2
+            }
+          ],
+          "drawDuration": 1,
+          "drawDelay": 0,
+          "isCircle": false,
+          "circleData": null
+        },
+        
         {
           "points": [
             {
@@ -371,8 +373,8 @@
     },
     {
       "hangulWord": "다리미",
-      "soundPath": "Resources/Hanguel/Sounds/o.wav",
-      "imagePath": "Jembatan",
+      "soundPath": "Resources/Hanguel/kosakataSounds/seterika.wav",
+      "imagePath": "Hanguel/kosakataImages/Setrika",
       "isLearned": false,
       "coinBonus": 5,
       "imageSize": {
@@ -523,43 +525,7 @@
           "isCircle": false,
           "circleData": null
         },
-        {
-          "points": [
-            {
-              "x": 0.5,
-              "y": 1.2,
-              "z": 3.2
-            },
-            {
-              "x": 0.83,
-              "y": 1.2,
-              "z": 3.2
-            }
-          ],
-          "drawDuration": 1,
-          "drawDelay": 0,
-          "isCircle": false,
-          "circleData": null
-        },
-        {
-          "points": [
-            {
-              "x": 0.83,
-              "y": 1.2,
-              "z": 3.2
-            },
-            {
-              "x": 0.83,
-              "y": 0.65,
-              "z": 3.2
-            }
-          ],
-          "drawDuration": 1,
-          "drawDelay": 0,
-          "isCircle": false,
-          "circleData": null
-        },
-        {
+          {
           "points": [
             {
               "x": 0.5,
@@ -577,6 +543,43 @@
           "isCircle": false,
           "circleData": null
         },
+        {
+          "points": [
+            {
+              "x": 0.5,
+              "y": 1.2,
+              "z": 3.2
+            },
+            {
+              "x": 0.83,
+              "y": 1.2,
+              "z": 3.2
+            }
+          ],
+          "drawDuration": 1,
+          "drawDelay": 0,
+          "isCircle": false,
+          "circleData": null
+        },
+        {
+          "points": [
+            {
+              "x": 0.83,
+              "y": 1.2,
+              "z": 3.2
+            },
+            {
+              "x": 0.83,
+              "y": 0.65,
+              "z": 3.2
+            }
+          ],
+          "drawDuration": 1,
+          "drawDelay": 0,
+          "isCircle": false,
+          "circleData": null
+        },
+      
         {
           "points": [
             {
@@ -618,7 +621,7 @@
     {
       "hangulWord": "바나나",
       "soundPath": "Resources/Hanguel/Sounds/u.wav",
-      "imagePath": "Pisang",
+      "imagePath": "Hanguel/kosakataImages/Pisang",
       "isLearned": false,
       "coinBonus": 5,
       "imageSize": {
@@ -859,7 +862,7 @@
     {
       "hangulWord": "버스",
       "soundPath": "Resources/Hanguel/Sounds/eu.wav",
-      "imagePath": "Bus",
+      "imagePath": "Hanguel/kosakataImages/Bus",
       "isLearned": false,
       "coinBonus": 5,
       "imageSize": {
@@ -1028,7 +1031,7 @@
     {
       "hangulWord": "바지",
       "soundPath": "Resources/Hanguel/Sounds/i.wav",
-      "imagePath": "Celana",
+      "imagePath": "Hanguel/kosakataImages/Celana",
       "isLearned": false,
       "coinBonus": 5,
       "imageSize": {
@@ -1208,7 +1211,7 @@
     {
     "hangulWord": "사자",
     "soundPath": "Resources/Hanguel/Sounds/o.wav",
-    "imagePath": "Singa",
+    "imagePath": "Hanguel/kosakataImages/Singa",
     "isLearned": false,
     "coinBonus": 5,
     "imageSize": {
@@ -1351,7 +1354,7 @@
     {
     "hangulWord": "서류",
     "soundPath": "Resources/Hanguel/Sounds/ge.wav",
-    "imagePath": "Dokumen",
+    "imagePath": "Hanguel/kosakataImages/Dokumen",
     "isLearned": false,
     "coinBonus": 5,
     "imageSize": {
@@ -1574,7 +1577,7 @@
   {
     "hangulWord": "시소",
     "soundPath": "Resources/Hanguel/Sounds/ne.wav",
-    "imagePath": "Jungkat Jungkit",
+    "imagePath": "Hanguel/kosakataImages/JungkatJungkit",
     "isLearned": false,
     "coinBonus": 5,
     "imageSize": {
@@ -1697,7 +1700,7 @@
   {
     "hangulWord": "여자",
     "soundPath": "Resources/Hanguel/Sounds/ne.wav",
-    "imagePath": "Wanita",
+    "imagePath": "Hanguel/kosakataImages/Wanita",
     "isLearned": false,
     "coinBonus": 5,
     "imageSize": {
@@ -1849,7 +1852,7 @@
   {
     "hangulWord": "휴지",
     "soundPath": "Resources/Hanguel/Sounds/ne.wav",
-    "imagePath": "Tisu",
+    "imagePath": "Hanguel/kosakataImages/Tissue",
     "isLearned": false,
     "coinBonus": 5,
     "imageSize": {
@@ -2028,7 +2031,7 @@
   {
     "hangulWord": "주스",
     "soundPath": "Resources/Hanguel/Sounds/ne.wav",
-    "imagePath": "Jus",
+    "imagePath": "Hanguel/kosakataImages/Jus",
     "isLearned": false,
     "coinBonus": 5,
     "imageSize": {
