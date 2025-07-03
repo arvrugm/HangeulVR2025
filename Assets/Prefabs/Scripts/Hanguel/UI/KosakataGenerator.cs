@@ -24,6 +24,7 @@ public class KosakataGenerator : MonoBehaviour
     private CanvasGroup parentContainerCanvasGroup;
     public Action<bool> checkAllHanguelsLearned;
 
+
     private RectTransform parentContainerRectTransform;
     private int learnedCount = 0;
 
@@ -33,6 +34,8 @@ public class KosakataGenerator : MonoBehaviour
     private AudioSource audioSource;
     private HangulDrawerWithGuidence hangulDrawerWithGuidenceClass;
     private VoiceQuestionRecognition voiceQuestionRecognition;
+
+    private bool isPartialDataKosakata = false;
 
 
 
@@ -57,6 +60,7 @@ public class KosakataGenerator : MonoBehaviour
     public void GenerateHangulPrefabs(List<HangulData> listHangulDataParams, List<string> indonesianTranslations)
     {
         listHangulData = listHangulDataParams;
+        Debug.Log("List Hangeul Data Number: " + listHangulData.Count);
 
         // Clear existing children
         ClearContainer();
@@ -112,9 +116,15 @@ public class KosakataGenerator : MonoBehaviour
         if (GameManager.Instance.currentUserGameData.IsCharacterLearned(hangulData.hangulWord))
         {
             learnedCount++;
+            Debug.Log("Learned Count " + learnedCount);
+            Debug.Log("List Data Count " + listHangulData.Count);
+
             if (learnedCount >= listHangulData.Count)
             {
+                Debug.Log("Invoke Kosakata");
                 checkAllHanguelsLearned?.Invoke(true);
+                Debug.Log("Invoke Kosakata 2");
+
             }
             kosakataImageCanvasGroup.alpha = 1f;
             indoText.text = indonesiaTranslation;
@@ -170,6 +180,16 @@ public class KosakataGenerator : MonoBehaviour
         parentContainerRectTransform.gameObject.SetActive(true);
         parentContainerCanvasGroup.DOFade(1, 1).SetEase(Ease.OutQuint);
         parentContainerRectTransform.DOScale(new Vector3(1, 1, 1), 1f).SetEase(Ease.OutQuint);
+    }
+
+    public void OnHideGameObject()
+    {
+        parentContainerCanvasGroup.DOFade(0, 0.7f).SetEase(Ease.OutQuint);
+        parentContainerRectTransform.DOScale(new Vector3(0, 0, 0), 0.7f).SetEase(Ease.OutQuint).OnComplete(() =>
+        {
+            parentContainerRectTransform.gameObject.SetActive(false);
+
+        });
     }
 
     void PlayHangulSound(string soundPath, Action onComplete = null)

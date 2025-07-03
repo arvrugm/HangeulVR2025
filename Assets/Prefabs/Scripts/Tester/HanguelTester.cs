@@ -12,7 +12,7 @@ public class HanguelTester : MonoBehaviour
     void Awake()
     {
         gameObject.AddComponent<GameManager>();
-        GameManager.Instance.hanguelManager.LoadHangulData("HangulJsonDatabaseSesi52");
+        GameManager.Instance.hanguelManager.LoadHangulData("HangulJsonDatabaseSesi6");
         hangulDatas = GameManager.Instance.hanguelManager.listHangulData;
     }
 
