@@ -4,7 +4,7 @@
    {
       "hangulWord": "무지개",
       "soundPath": "Resources/Hanguel/Sounds/a.wav",
-      "imagePath": "Pelangi",
+      "imagePath": "Hanguel/kosakataImages/Rainbow",
       "isLearned": false,
       "coinBonus": 5,
       "imageSize": {
@@ -260,7 +260,7 @@
     {
       "hangulWord": "베개",
       "soundPath": "Resources/Hanguel/Sounds/eo.wav",
-      "imagePath": "Bantal",
+      "imagePath": "Hanguel/kosakataImages/Bantal",
       "isLearned": false,
       "coinBonus": 5,
       "imageSize": {
@@ -477,7 +477,7 @@
     {
       "hangulWord": "얘기",
       "soundPath": "Resources/Hanguel/Sounds/o.wav",
-      "imagePath": "Cerita",
+      "imagePath": "Hanguel/kosakataImages/Cerita",
       "isLearned": false,
       "coinBonus": 5,
       "imageSize": {
@@ -614,7 +614,7 @@
     {
       "hangulWord": "시계",
       "soundPath": "Resources/Hanguel/Sounds/u.wav",
-      "imagePath": "Jam",
+      "imagePath": "Hanguel/kosakataImages/Jam",
       "isLearned": false,
       "coinBonus": 5,
       "imageSize": {
@@ -771,7 +771,7 @@
     {
       "hangulWord": "사과",
       "soundPath": "Resources/Hanguel/Sounds/eu.wav",
-      "imagePath": "Apel",
+      "imagePath": "Hanguel/kosakataImages/Apel",
       "isLearned": false,
       "coinBonus": 5,
       "imageSize": {
@@ -940,7 +940,7 @@
     {
       "hangulWord": "화가",
       "soundPath": "Resources/Hanguel/Sounds/i.wav",
-      "imagePath": "Pelukis",
+      "imagePath": "Hanguel/kosakataImages/Pelukis",
       "isLearned": false,
       "coinBonus": 5,
       "imageSize": {
@@ -1129,7 +1129,7 @@
     {
     "hangulWord": "돼지",
     "soundPath": "Resources/Hanguel/Sounds/o.wav",
-    "imagePath": "Babi",
+    "imagePath": "Hanguel/kosakataImages/Babi",
     "isLearned": false,
     "coinBonus": 5,
     "imageSize": {
@@ -1338,7 +1338,7 @@
     {
     "hangulWord": "교회",
     "soundPath": "Resources/Hanguel/Sounds/ge.wav",
-    "imagePath": "Gereja",
+    "imagePath": "Hanguel/kosakataImages/Gereja",
     "isLearned": false,
     "coinBonus": 5,
     "imageSize": {
@@ -1533,7 +1533,7 @@
   {
     "hangulWord": "더워요",
     "soundPath": "Resources/Hanguel/Sounds/ne.wav",
-    "imagePath": "Panas",
+    "imagePath": "Hanguel/kosakataImages/Panas",
     "isLearned": false,
     "coinBonus": 5,
     "imageSize": {
@@ -1775,7 +1775,7 @@
   {
     "hangulWord": "스웨터",
     "soundPath": "Resources/Hanguel/Sounds/de.wav",
-    "imagePath": "Sweter",
+    "imagePath": "Hanguel/kosakataImages/Sweater",
     "isLearned": false,
     "coinBonus": 5,
     "imageSize": {
@@ -2018,7 +2018,7 @@
   {
     "hangulWord": "가위",
     "soundPath": "Resources/Hanguel/Sounds/re.wav",
-    "imagePath": "Gunting",
+    "imagePath": "Hanguel/kosakataImages/Gunting",
     "isLearned": false,
     "coinBonus": 5,
     "imageSize": {
@@ -2145,7 +2145,7 @@
    {
     "hangulWord": "의자",
     "soundPath": "Resources/Hanguel/Sounds/ne.wav",
-    "imagePath": "Kursi",
+    "imagePath": "Hanguel/kosakataImages/Kursi",
     "isLearned": false,
     "coinBonus": 5,
     "imageSize": {

@@ -1,0 +1,342 @@
+{
+  "characters": [
+    
+
+ 
+  {
+    "hangulWord": "곰",
+    "soundPath": "Resources/Hanguel/Sounds/gom.mp3",
+    "imagePath": "Beruang",
+    "isLearned": false,
+    "coinBonus": 5,
+    "imageSize": {
+      "x": 256,
+      "y": 256
+    },
+    "strokes": [
+     {
+      "points": [
+        {"x": -0.3, "y": 1.47, "z": 3.2},
+        {"x": 0.3, "y": 1.47, "z": 3.2}
+      ],
+      "drawDuration": 0.8,
+      "drawDelay": 0.3,
+      "isCircle": false,
+      "isCurve": false
+    },
+    {
+      "points": [
+        {"x": 0.3, "y": 1.47, "z": 3.2},
+        {"x": 0.3, "y": 1.22, "z": 3.2}
+      ],
+      "drawDuration": 0.8,
+      "drawDelay": 0,
+      "isCircle": false,
+      "isCurve": false
+    }
+    ]
+  },
+  {
+    "hangulWord": "곰",
+    "soundPath": "Resources/Hanguel/Sounds/ne.wav",
+    "imagePath": "Beruang",
+    "isLearned": false,
+    "coinBonus": 5,
+    "imageSize": {
+      "x": 256,
+      "y": 256
+    },
+    "strokes": [
+  
+     {
+          "points": [
+            {
+              "x": 0,
+              "y": 1.28,
+              "z": 3.2
+            },
+            {
+              "x": 0,
+              "y": 1.11,
+              "z": 3.2
+            }
+          ],
+          "drawDuration": 1,
+          "drawDelay": 0.3,
+          "isCircle": false,
+          "circleData": null
+        },
+        {
+          "points": [
+            {
+              "x": -0.4,
+              "y": 1.08,
+              "z": 3.2
+            },
+            {
+              "x": 0.4,
+              "y": 1.08,
+              "z": 3.2
+            }
+          ],
+          "drawDuration": 1,
+          "drawDelay": 0,
+          "isCircle": false,
+          "circleData": null
+        }
+    ]
+  },
+  {
+    "hangulWord": "곰",
+    "soundPath": "Resources/Hanguel/Sounds/ne.wav",
+    "imagePath": "Beruang",
+    "isLearned": false,
+    "coinBonus": 5,
+    "imageSize": {
+      "x": 256,
+      "y": 256
+    },
+    "strokes": [
+        {
+          "points": [
+            {
+              "x":-0.28,
+              "y": 0.93,
+              "z": 3.2
+            },
+            {
+              "x": -0.28,
+              "y": 0.68,
+              "z": 3.2
+            }
+          ],
+          "drawDuration": 1,
+          "drawDelay": 0.3,
+          "isCircle": false,
+          "circleData": null
+        },
+         {
+          "points": [
+            {
+              "x":-0.28,
+              "y": 0.93,
+              "z": 3.2
+            },
+            {
+              "x": 0.28,
+              "y": 0.93,
+              "z": 3.2
+            }
+          ],
+          "drawDuration": 1,
+          "drawDelay": 0.3,
+          "isCircle": false,
+          "circleData": null
+        },
+        {
+          "points": [
+            {
+              "x":0.28,
+              "y": 0.93,
+              "z": 3.2
+            },
+            {
+              "x": 0.28,
+              "y": 0.68,
+              "z": 3.2
+            }
+          ],
+          "drawDuration": 1,
+          "drawDelay": 0,
+          "isCircle": false,
+          "circleData": null
+        },
+        {
+          "points": [
+            {
+              "x":-0.28,
+              "y": 0.68,
+              "z": 3.2
+            },
+            {
+              "x": 0.28,
+              "y": 0.68,
+              "z": 3.2
+            }
+          ],
+          "drawDuration": 1,
+          "drawDelay": 0,
+          "isCircle": false,
+          "circleData": null
+        }
+    ]
+  },
+
+
+   {
+    "hangulWord": "방",
+    "soundPath": "Resources/Hanguel/Sounds/bang.mp3",
+    "imagePath": "Kamar",
+    "isLearned": false,
+    "coinBonus": 5,
+    "imageSize": {
+      "x": 256,
+      "y": 256
+    },
+    "strokes": [
+         {
+          "points": [
+            {
+              "x": -0.3,
+              "y": 1.25,
+              "z": 3.2
+            },
+            {
+              "x": -0.3,
+              "y": 0.93,
+              "z": 3.2
+            }
+          ],
+          "drawDuration": 1,
+          "drawDelay": 0,
+          "isCircle": false,
+          "circleData": null
+        },
+        {
+          "points": [
+            {
+              "x": -0.02,
+              "y": 1.25,
+              "z": 3.2
+            },
+            {
+              "x": -0.02,
+              "y": 0.93,
+              "z": 3.2
+            }
+          ],
+          "drawDuration": 1,
+          "drawDelay": 0,
+          "isCircle": false,
+          "circleData": null
+        },
+        {
+          "points": [
+            {
+              "x": -0.3,
+              "y": 1.12,
+              "z": 3.2
+            },
+            {
+              "x": -0.02,
+              "y": 1.12,
+              "z": 3.2
+            }
+          ],
+          "drawDuration": 1,
+          "drawDelay": 0,
+          "isCircle": false,
+          "circleData": null
+        },
+        {
+          "points": [
+            {
+              "x": -0.3,
+              "y": 0.93,
+              "z": 3.2
+            },
+            {
+              "x": -0.02,
+              "y": 0.93,
+              "z": 3.2
+            }
+          ],
+          "drawDuration": 1,
+          "drawDelay": 0,
+          "isCircle": false,
+          "circleData": null
+        }
+    ]
+  },
+   {
+    "hangulWord": "방",
+    "soundPath": "Resources/Hanguel/Sounds/ne.wav",
+    "imagePath": "Kamar",
+    "isLearned": false,
+    "coinBonus": 5,
+    "imageSize": {
+      "x": 256,
+      "y": 256
+    },
+    "strokes": [
+        {
+          "points": [
+            {
+              "x": 0.18,
+              "y": 1.29,
+              "z": 3.2
+            },
+            {
+              "x": 0.18,
+              "y": 0.87,
+              "z": 3.2
+            }
+          ],
+          "drawDuration": 1,
+          "drawDelay": 0,
+          "isCircle": false,
+          "circleData": null
+        },
+        {
+          "points": [
+            {
+              "x": 0.18,
+              "y": 1.08,
+              "z": 3.2
+            },
+            {
+              "x": 0.27,
+              "y": 1.08,
+              "z": 3.2
+            }
+          ],
+          "drawDuration": 1,
+          "drawDelay": 0,
+          "isCircle": false,
+          "circleData": null
+        }
+    ]
+  },
+   {
+    "hangulWord": "방",
+    "soundPath": "Resources/Hanguel/Sounds/ne.wav",
+    "imagePath": "Kamar",
+    "isLearned": false,
+    "coinBonus": 5,
+    "imageSize": {
+      "x": 256,
+      "y": 256
+    },
+    "strokes": [
+     {
+        "points": null,
+        "drawDuration": 2,
+        "drawDelay": 0.3,
+        "isCircle": true,
+        "circleData": {
+          "center": {
+            "x": -0.06,
+            "y": 0.65,
+            "z": 3.2
+          },
+          "radiusX": 0.22,
+          "radiusY": 0.13,
+          "startAngle": 360,
+          "endAngle": 0,
+          "segments": 36
+        }
+      }
+    ]
+  }
+  ]
+}

@@ -88,7 +88,8 @@
           "drawDelay": 0.3,
           "isCircle": false,
           "circleData": null
-        }, {
+        },
+         {
           "points": [
             {
               "x": 0.3,
