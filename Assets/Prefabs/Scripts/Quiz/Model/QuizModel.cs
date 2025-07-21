@@ -16,6 +16,8 @@ public abstract class QuizItem
 public class TextMultipleChoiceQuiz : QuizItem
 {
     public string questionText;
+    public string questionSound;
+
     public string[] answerOptions;
     public int correctAnswerIndex;
 
@@ -31,6 +33,7 @@ public class SoundVoiceQuiz : QuizItem
 {
     public string audioClipPath;
     public string expectedVoiceResponse;
+    public string imagePath;
 
 
     // Other overridden methods...

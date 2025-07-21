@@ -30,7 +30,7 @@ public class OCRController : MonoBehaviour
         koreanWordSimilarityChecker = gameObject.AddComponent<KoreanWordSimilarityChecker>();
 
     }
-    private void Start()
+    public void SetupOCR()
     {
         // Validate camera reference
         if (screenshotCamera == null)
@@ -43,16 +43,20 @@ public class OCRController : MonoBehaviour
         screenshotCamera.targetTexture = renderTexture;
     }
 
-
-
-    public void ExamineWriting()
+    public (bool isCorrect, string message) StartCapture()
     {
         StartCoroutine(CaptureAndSendCoroutine());
+        return (true, "makan");
     }
 
-    public async Task<bool> SendDataToServer(string answer, float threshold)
+
+
+
+
+    public async Task<(bool isCorrect, string message)> SendDataToServer(string answer, float threshold)
     {
         RenderTexture currentRT = RenderTexture.active;
+
         RenderTexture.active = renderTexture;
 
         try
@@ -60,23 +64,32 @@ public class OCRController : MonoBehaviour
             // Render camera
             screenshotCamera.Render();
 
-            // Create texture and read pixels
-            Texture2D screenshot = new Texture2D(renderTexture.width, renderTexture.height, TextureFormat.RGB24, false);
+
+            Texture2D screenshot = new Texture2D(renderTexture.width, renderTexture.height, TextureFormat.RGB565, false);
             screenshot.ReadPixels(new Rect(0, 0, renderTexture.width, renderTexture.height), 0, 0);
             screenshot.Apply();
 
             // Restore state
             RenderTexture.active = currentRT;
 
-            // Encode to PNG (fix: you said JPEG but used EncodeToPNG)
-            byte[] imageBytes = screenshot.EncodeToPNG();
+            await Task.Yield(); // Wait one frame
+
+            // Frame 2: Encode
+            byte[] imageBytes = screenshot.EncodeToJPG(85);
+
+            await Task.Yield(); // Wait one frame  
 
             // Clean up immediately
             Destroy(screenshot);
+            // Get desktop path (works on Mac, Windows, Linux)
+
+            string base64Image = null;
 
             // Convert to base64
-            string base64Image = Convert.ToBase64String(imageBytes);
-            Debug.Log($"Base 64 Image: {base64Image}");
+            await Task.Run(() =>
+           {
+               base64Image = Convert.ToBase64String(imageBytes);
+           });
 
             // Create JSON payload (simplified)
             string jsonPayload = "{\"image\":\"" + base64Image + "\"}";
@@ -113,7 +126,7 @@ public class OCRController : MonoBehaviour
                             if (string.IsNullOrEmpty(response.results.text))
                             {
                                 Debug.Log("OCR successful but no text was detected in the image.");
-                                return false; // Return empty string for no text detected
+                                return (false, "OCR successful but no text was detected in the image."); // Return empty string for no text detected
                             }
                             else
                             {
@@ -121,26 +134,26 @@ public class OCRController : MonoBehaviour
                                 Debug.Log($"Confidence level: {response.results.confidence}");
 
                                 string recognizedText = response.results.text.ToString().TrimStart();
-                                bool result = koreanWordSimilarityChecker.IsRecognitionCorrect(correctAnswer: answer, recognizedText: recognizedText, threshold: threshold);
-                                return result;
+                                var (result, similarityScore) = koreanWordSimilarityChecker.IsRecognitionCorrect(correctAnswer: answer, recognizedText: recognizedText, threshold: threshold);
+                                return (result, $"OCR detected text: {response.results.text} " + $"Confidence level: {response.results.confidence}");
                             }
                         }
                         else
                         {
                             Debug.LogError($"OCR request failed: {response.error}");
-                            return false; // Return null for server error
+                            return (false, $"OCR request failed: {response.error}"); // Return null for server error
                         }
                     }
                     catch (System.Exception e)
                     {
                         Debug.LogError($"Failed to parse OCR response: {e.Message}\nResponse: {request.downloadHandler.text}");
-                        return false; // Return null for parsing error
+                        return (false, $"Failed to parse OCR response: {e.Message}\nResponse: {request.downloadHandler.text}"); // Return null for parsing error
                     }
                 }
                 else
                 {
                     Debug.LogError($"Request failed: {request.error}");
-                    return false; // Return null for network error
+                    return (false, $"Request failed: {request.error}"); // Return null for network error
                 }
             }
         }
@@ -149,10 +162,112 @@ public class OCRController : MonoBehaviour
             // Restore render texture in case of any exception
             RenderTexture.active = currentRT;
             Debug.LogError($"Screenshot or processing failed: {e.Message}");
-            return false;
+            return (false, $"Screenshot or processing failed: {e.Message}");
         }
     }
 
+    public async Task<(bool isCorrect, string message)> SendDataToServerUltraOptimized(string answer, float threshold)
+    {
+        RenderTexture currentRT = RenderTexture.active;
+
+        // Use smaller render texture for OCR (OCR doesn't need 4K images)
+        RenderTexture smallRT = new RenderTexture(900, 600, 24, RenderTextureFormat.RGB565); // Smaller + compressed format
+        RenderTexture.active = smallRT;
+
+        try
+        {
+            // Render to smaller texture
+            RenderTexture originalTarget = screenshotCamera.targetTexture;
+            screenshotCamera.targetTexture = smallRT;
+            screenshotCamera.Render();
+            screenshotCamera.targetTexture = originalTarget;
+
+            // Read pixels
+            Texture2D screenshot = new Texture2D(smallRT.width, smallRT.height, TextureFormat.RGB24, false);
+            screenshot.ReadPixels(new Rect(0, 0, smallRT.width, smallRT.height), 0, 0);
+            screenshot.Apply();
+
+            RenderTexture.active = currentRT;
+
+            // MAIN THREAD: PNG encoding must stay here
+            byte[] imageBytes = screenshot.EncodeToPNG();
+
+            // Background processing
+            string base64Image = null;
+            await Task.Run(() =>
+            {
+                base64Image = Convert.ToBase64String(imageBytes);
+            });
+            string desktopPath = Environment.GetFolderPath(Environment.SpecialFolder.Desktop);
+
+            // Create filename with timestamp
+            string timestamp = DateTime.Now.ToString("yyyy-MM-dd_HH-mm-ss");
+            string fileName = $"screenshot_{timestamp}.png";
+
+            // Combine paths
+            string fullPath = Path.Combine(desktopPath, fileName);
+
+            try
+            {
+                // Save the file
+                File.WriteAllBytes(fullPath, imageBytes);
+                Debug.Log($"Screenshot saved to: {fullPath}");
+            }
+            catch (Exception e)
+            {
+                Debug.LogError($"Failed to save screenshot: {e.Message}");
+            }
+
+            Destroy(screenshot);
+            Destroy(smallRT);
+
+            // Rest of your web request code...
+            string jsonPayload = "{\"image\":\"" + base64Image + "\"}";
+
+            // Continue with web request (same as above)...
+            using (UnityWebRequest request = new UnityWebRequest(serverUrl, "POST"))
+            {
+                request.certificateHandler = new BypassCertificateHandler();
+
+                byte[] bodyRaw = Encoding.UTF8.GetBytes(jsonPayload);
+                request.uploadHandler = new UploadHandlerRaw(bodyRaw);
+                request.downloadHandler = new DownloadHandlerBuffer();
+                request.SetRequestHeader("Content-Type", "application/json");
+
+                var tcs = new TaskCompletionSource<bool>();
+                var operation = request.SendWebRequest();
+                operation.completed += _ => tcs.SetResult(true);
+                await tcs.Task;
+
+                // Handle response (same as above)...
+                if (request.result == UnityWebRequest.Result.Success)
+                {
+                    OCRResponse response = JsonUtility.FromJson<OCRResponse>(request.downloadHandler.text);
+
+                    if (response.success && !string.IsNullOrEmpty(response.results.text))
+                    {
+                        string recognizedText = response.results.text.ToString().TrimStart();
+                        var (result, similarityScore) = koreanWordSimilarityChecker.IsRecognitionCorrect(correctAnswer: answer, recognizedText: recognizedText, threshold: threshold);
+                        return (result, $"OCR detected text: {response.results.text} Confidence: {response.results.confidence}");
+                    }
+                    else
+                    {
+                        return (false, "OCR successful but no text detected");
+                    }
+                }
+                else
+                {
+                    return (false, $"Request failed: {request.error}");
+                }
+            }
+        }
+        catch (System.Exception e)
+        {
+            RenderTexture.active = currentRT;
+            Debug.LogError($"Screenshot failed: {e.Message}");
+            return (false, $"Screenshot failed: {e.Message}");
+        }
+    }
 
     private IEnumerator CaptureAndSendCoroutine()
     {
@@ -177,6 +292,25 @@ public class OCRController : MonoBehaviour
 
         // Clean up immediately
         Destroy(screenshot);
+        string desktopPath = Environment.GetFolderPath(Environment.SpecialFolder.Desktop);
+
+        // Create filename with timestamp
+        string timestamp = DateTime.Now.ToString("yyyy-MM-dd_HH-mm-ss");
+        string fileName = $"screenshot_{timestamp}.png";
+
+        // Combine paths
+        string fullPath = Path.Combine(desktopPath, fileName);
+
+        try
+        {
+            // Save the file
+            File.WriteAllBytes(fullPath, jpegBytes);
+            Debug.Log($"Screenshot saved to: {fullPath}");
+        }
+        catch (Exception e)
+        {
+            Debug.LogError($"Failed to save screenshot: {e.Message}");
+        }
 
         // Convert to base64
         string base64Image = Convert.ToBase64String(jpegBytes);
@@ -212,22 +346,6 @@ public class OCRController : MonoBehaviour
             }
         }
     }
-
-    [System.Serializable]
-    public class OCRResponse
-    {
-        public bool success;
-        public Results results;
-        public string error;
-
-        [System.Serializable]
-        public class Results
-        {
-            public string text;
-            public float confidence;
-        }
-    }
-
     private void ProcessOCRResponse(string responseText)
     {
         try
@@ -292,6 +410,27 @@ public class OCRController : MonoBehaviour
             // ShowLowConfidenceMessage();
         }
     }
+
+
+
+    [System.Serializable]
+    public class OCRResponse
+    {
+        public bool success;
+        public Results results;
+        public string error;
+
+        [System.Serializable]
+        public class Results
+        {
+            public string text;
+            public float confidence;
+        }
+    }
+
+
+
+
 }
 
 

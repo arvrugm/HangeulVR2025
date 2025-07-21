@@ -1,12 +1,14 @@
 using System.Collections;
 using System.Collections.Generic;
 using DG.Tweening;
+using TMPro;
 using UnityEngine;
 
 public class WelcomeModal : MonoBehaviour
 {
     // Start is called before the first frame update
     [SerializeField] private MenuModalScript menuModalScript;
+
     private CanvasGroup welcomeModalCanvasGroup;
     private RectTransform welcomeModalRectTransform;
 
@@ -16,7 +18,14 @@ public class WelcomeModal : MonoBehaviour
     {
         welcomeModalCanvasGroup = gameObject.GetComponent<CanvasGroup>();
         welcomeModalRectTransform = gameObject.GetComponent<RectTransform>();
+
     }
+
+    void Start()
+    {
+
+    }
+
 
 
     public void OkButtonModal()

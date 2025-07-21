@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Threading.Tasks;
 using BitWave_Labs.AnimatedTextReveal;
 using DG.Tweening;
 using TMPro;
@@ -85,8 +86,6 @@ public class ModalSesi6Script : MonoBehaviour
     [SerializeField] private CanvasGroup leftModalCanvasGroup;
     private RectTransform leftModalRectTransform;
 
-    public GameObject fadeCanvas;
-    public CanvasGroup fadeCanvasGroup;
 
     Vector2 endPositionTitle = new(0, 0);
     Vector2 endPositionSubtitle = new(0, 0);
@@ -155,11 +154,20 @@ public class ModalSesi6Script : MonoBehaviour
     private void SetMockGameManagerAndUserData()
     {
 
-        gameManager = gameObject.AddComponent<GameManager>();
-        gameManager.fadeCanvasGameObject = fadeCanvas;
-        gameManager.fadeCanvasCanvasGroup = fadeCanvasGroup;
+        // gameManager = gameObject.AddComponent<GameManager>();
+        gameManager = GameManager.Instance;
         gameManager.currentSelectedSlotGame = 0;
-        gameManager.SaveUserGameData("test", 1, 0, new List<string> { "ㅊ", "ㅋ", "ㅌ", "ㅍ", "ㄲ", "ㄸ", "ㅃ", "ㅆ", "ㅉ", "bang", "gom", "수박", "부엌", "밖", "눈", "산", "숟가락", "옷", "있다", "낮", "꽃", "밭", "하얗다", "달", "말", "삼", "곰", "밥", "잎", "방", "공" }, true);
+        List<string> secondGameData = new() { "ㅏ", "ㅓ", "ㅗ", "ㅜ", "ㅡ", "ㅣ", "ㅇ", "ㄱ", "ㄴ", "ㄷ", "ㄹ", "아", "어", "이", "오", "우", "으", "가", "거", "기", "고", "구", "그", "나", "너", "니", "노", "누", "느", "다", "더", "디", "도", "두", "드", "라", "러", "리", "로", "루", "르", "아이", "오이", "아가", "가구", "구두", "고기", "나", "나이", "나라", "다리", "라디오", "거리" };
+        List<string> thirdGameData = new() { "ㅑ", "ㅕ", "ㅛ", "ㅠ", "ㅁ", "ㅂ", "ㅅ", "ㅈ", "ㅎ", "먀", "며", "묘", "뮤", "뱌", "벼", "뵤", "뷰", "샤", "셔", "쇼", "슈", "쟈", "져", "죠", "쥬", "햐", "혀", "효", "휴", "나라", "가구", "나무", "모자", "다리미", "바나나", "버스", "바지", "사자", "서류", "시소", "여자", "휴지", "주스" };
+        List<string> fourthGameData = new() { "ㅐ", "ㅒ", "ㅔ", "ㅖ", "ㅘ", "ㅙ", "ㅚ", "ㅝ", "ㅞ", "ㅟ", "ㅢ", "무지개", "베개", "얘기", "시계", "사과", "화가", "돼지", "교회", "더워요", "스웨터", "가위", "의자" };
+        List<string> fiveGameData = new() { "ㅊ", "ㅋ", "ㅌ", "ㅍ", "ㄲ", "ㄸ", "ㅃ", "ㅆ", "ㅉ", "티셔츠", "카메라", "토마토", "아파트", "포도", "토끼", "코끼리", "메뚜기", "뿌리", "아빠", "쓰레기", "찌개 " };
+        List<string> sixGameData = new() { "ㅊ", "ㅋ", "ㅌ", "ㅍ", "ㄲ", "ㄸ", "ㅃ", "ㅆ", "ㅉ", "bang", "gom", "수박", "부엌", "밖", "눈", "산", "숟가락", "옷", "있다", "낮", "꽃", "밭", "하얗다", "달", "말", "삼", "곰", "밥", "잎", "방", "공" };
+        List<string> totalAll = new(secondGameData);
+        totalAll.AddRange(thirdGameData);
+        totalAll.AddRange(fourthGameData);
+        totalAll.AddRange(fiveGameData);
+        totalAll.AddRange(sixGameData);
+        gameManager.SaveUserGameData("test", 13, 2232301, totalAll, true);
         // gameManager.SaveUserGameData("test", 1, 0, new List<string> { "ㅑ", "ㅕ", "ㅛ", "ㅠ", "ㅁ", "ㅂ", "ㅅ", "ㅈ", "ㅎ" }, true);
         gameManager.LoadUserGameData(0);
     }
@@ -182,6 +190,19 @@ public class ModalSesi6Script : MonoBehaviour
         SetupDataMainModal();
         setupBangAndGomStatus();
 
+    }
+    async void Start()
+    {
+        await playFirstSound();
+    }
+
+    public async Task playFirstSound()
+    {
+        await Task.Delay(1000);
+        PlaySoundHanguel.Instance.PlaySoundFromPath("Hanguel/ModulSounds/Modul6/konsonanAkhir.mp3", audioSource, () =>
+           {
+               PlaySoundHanguel.Instance.PlaySoundFromPath("Hanguel/ModulSounds/Modul6/scene6_1.mp3", audioSource);
+           });
     }
 
     private void setupBangAndGomStatus()
@@ -275,6 +296,7 @@ public class ModalSesi6Script : MonoBehaviour
 
 
 
+
                          canvasGroupBatchim.DOFade(0, 1f).SetEase(Ease.OutQuint);
                          rectTransformBatchim.DOScale(Vector3.zero, 1f).SetEase(Ease.OutQuint).OnComplete(() =>
                          {
@@ -290,7 +312,7 @@ public class ModalSesi6Script : MonoBehaviour
 
 
 
-                         SetupBatchimView(indonesianTranslation: indonesianTranslationsforBatchimPart1, isHideKosakata: true);
+                         SetupBatchimView(indonesianTranslation: indonesianTranslationsforBatchimPart1, isHideKosakata: true, dialogSoundNumber: "3");
 
                          rightModalStateButton = RightModalStateButton.batchimPart2;
                      }
@@ -299,9 +321,10 @@ public class ModalSesi6Script : MonoBehaviour
 
                      rightModalStateButton = RightModalStateButton.batchimPart3;
 
+
                      listHangulData = hanguelManager.listHangulData.GetRange(3, 2);
                      HideNextLessonButtonInRightModal();
-                     SetupBatchimView(indonesianTranslation: indonesianTranslationsforBatchimPart2);
+                     SetupBatchimView(indonesianTranslation: indonesianTranslationsforBatchimPart2, dialogSoundNumber: "4");
 
                      break;
                  case RightModalStateButton.batchimPart3:
@@ -309,40 +332,46 @@ public class ModalSesi6Script : MonoBehaviour
 
                      listHangulData = hanguelManager.listHangulData.GetRange(5, 7);
                      HideNextLessonButtonInRightModal();
-                     SetupBatchimView(indonesianTranslation: indonesianTranslationsforBatchimPart3, isBigViewNeeded: true);
+                     SetupBatchimView(indonesianTranslation: indonesianTranslationsforBatchimPart3, isBigViewNeeded: true, dialogSoundNumber: "5");
 
                      break;
                  case RightModalStateButton.batchimPart4:
                      rightModalStateButton = RightModalStateButton.batchimPart5;
 
+
                      listHangulData = hanguelManager.listHangulData.GetRange(12, 2);
                      HideNextLessonButtonInRightModal();
-                     SetupBatchimView(indonesianTranslation: indonesianTranslationsforBatchimPart4);
+                     SetupBatchimView(indonesianTranslation: indonesianTranslationsforBatchimPart4, dialogSoundNumber: "6");
 
                      break;
                  case RightModalStateButton.batchimPart5:
                      rightModalStateButton = RightModalStateButton.batchimPart6;
 
+
                      listHangulData = hanguelManager.listHangulData.GetRange(14, 2);
                      HideNextLessonButtonInRightModal();
-                     SetupBatchimView(indonesianTranslation: indonesianTranslationsforBatchimPart5);
+                     SetupBatchimView(indonesianTranslation: indonesianTranslationsforBatchimPart5, dialogSoundNumber: "7");
 
                      break;
                  case RightModalStateButton.batchimPart6:
                      rightModalStateButton = RightModalStateButton.batchimPart7;
 
+
                      listHangulData = hanguelManager.listHangulData.GetRange(16, 2);
                      HideNextLessonButtonInRightModal();
-                     SetupBatchimView(indonesianTranslation: indonesianTranslationsforBatchimPart6);
+                     SetupBatchimView(indonesianTranslation: indonesianTranslationsforBatchimPart6, dialogSoundNumber: "8");
 
                      break;
                  case RightModalStateButton.batchimPart7:
+
                      rightModalStateButton = RightModalStateButton.finishStage;
                      listHangulData = hanguelManager.listHangulData.GetRange(18, 2);
                      HideNextLessonButtonInRightModal();
-                     SetupBatchimView(indonesianTranslation: indonesianTranslationsforBatchimPart7);
+                     SetupBatchimView(indonesianTranslation: indonesianTranslationsforBatchimPart7, dialogSoundNumber: "9");
                      break;
                  case RightModalStateButton.finishStage:
+
+
                      HideNextLessonButtonInRightModal();
                      HideRightModal();
                      BackToInitialView();
@@ -440,6 +469,11 @@ public class ModalSesi6Script : MonoBehaviour
         canvasRect.DOSizeDelta(endSizeCanvas, 2f).SetEase(Ease.OutBack);
         canvasRect.DOAnchorPos(endPositionCanvas, 1f).SetEase(Ease.OutQuint).OnComplete(() =>
        {
+           PlaySoundHanguel.Instance.PlaySoundFromPath("Hanguel/ModulSounds/Modul6/scene6_10.mp3", audioSource, (() =>
+                        {
+                            PlaySoundHanguel.Instance.PlaySoundFromPath("Hanguel/ModulSounds/Modul6/kamsahamida.mp3", audioSource);
+
+                        }));
            titleTMP.gameObject.SetActive(true);
            subtitleTMP.alpha = 1;
 
@@ -472,6 +506,7 @@ public class ModalSesi6Script : MonoBehaviour
                 {
                     canNextToBatchimPart1 = true;
                 });
+                PlaySoundHanguel.Instance.PlaySoundFromPath("Hanguel/ModulSounds/Modul6/scene6_2.mp3", audioSource);
                 titleTMP.rectTransform.DOAnchorPos(endPositionTitle, 1f).SetEase(Ease.OutQuint);
                 subtitleTMP.rectTransform.DOAnchorPos(endPositionSubtitle, 1f).SetEase(Ease.OutQuint);
                 subtitleTMP.rectTransform.sizeDelta = endSizeSubtitle;
@@ -501,14 +536,14 @@ public class ModalSesi6Script : MonoBehaviour
         }
         else if (currentListofListHangulDataIndex == 1)
         {
-
+            FinishScene();
         }
 
 
 
     }
 
-    private void SetupBatchimView(List<String> indonesianTranslation, bool isBigViewNeeded = false, bool isHideKosakata = false)
+    private void SetupBatchimView(List<String> indonesianTranslation, string dialogSoundNumber, bool isBigViewNeeded = false, bool isHideKosakata = false)
     {
         Vector2 endSizeCanvas;
         Vector3 endPositionKosakataGenerator;
@@ -542,6 +577,8 @@ public class ModalSesi6Script : MonoBehaviour
 
         canvasRect.DOSizeDelta(endSizeCanvas, 1f).SetEase(Ease.OutBack).OnComplete(() =>
         {
+            PlaySoundHanguel.Instance.PlaySoundFromPath($"Hanguel/ModulSounds/Modul6/scene6_{dialogSoundNumber}.mp3", audioSource);
+
             textAnimationScript.OnNextAnimation();
             SetupHanguelKosakataComponentView(indonesianTranslation, endPositionKosakataGenerator);
         });
@@ -717,5 +754,12 @@ public class ModalSesi6Script : MonoBehaviour
             ShowNextLessonButtonInRightModal();
 
         }
+    }
+
+    private void FinishScene()
+    {
+
+        GameManager.Instance.UpdateLevel(12);
+        GameManager.Instance.SwitchSceneToPosition("QuizScene", "SpawnPointQuiz5");
     }
 }

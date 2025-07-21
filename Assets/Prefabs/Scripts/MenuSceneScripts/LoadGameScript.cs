@@ -59,7 +59,7 @@ public class LoadGameScript : MonoBehaviour
     private void GetLevelSelectionButtonComponent()
     {
         listStage.Clear();
-        for (int i = 1; i < 4; i++)
+        for (int i = 1; i < 14; i++)
         {
 
             listStage.Add(levelSelectionLoadGameModal.transform.GetChild(0).GetChild(i).GetComponent<Button>());
@@ -132,7 +132,7 @@ public class LoadGameScript : MonoBehaviour
     private void LoadGameData(int index)
     {
         GameManager.Instance.LoadUserGameData(index);
-        int userLevel = GameManager.Instance.currentUserGameData.level;
+        float userLevel = GameManager.Instance.currentUserGameData.level;
         for (int i = 0; i < listStage.Count; i++)
         {
             int currentIndex = i;
@@ -181,13 +181,43 @@ public class LoadGameScript : MonoBehaviour
         switch (index)
         {
             case 0:
-                Debug.Log("index 0");
                 GameManager.Instance.SwitchSceneToPosition("HistoryHangulExplanationScene", "SpawnPoint");
                 break;
             case 1:
-                Debug.Log("index 1");
-
-                GameManager.Instance.SwitchSceneToPosition("RuangVokalTunggal", "SpawnPoint");
+                GameManager.Instance.SwitchSceneToPosition("QuizScene", "SpawnPointQuiz");
+                break;
+            case 2:
+                GameManager.Instance.SwitchSceneToPosition("RuangSesi2", "SpawnPoint");
+                break;
+            case 3:
+                GameManager.Instance.SwitchSceneToPosition("QuizScene", "SpawnPointQuiz1");
+                break;
+            case 4:
+                GameManager.Instance.SwitchSceneToPosition("RuangSesi3", "SpawnPoint");
+                break;
+            case 5:
+                GameManager.Instance.SwitchSceneToPosition("QuizScene", "SpawnPointQuiz2");
+                break;
+            case 6:
+                GameManager.Instance.SwitchSceneToPosition("RuangSesi4", "SpawnPoint");
+                break;
+            case 7:
+                GameManager.Instance.SwitchSceneToPosition("QuizScene", "SpawnPointQuiz3");
+                break;
+            case 8:
+                GameManager.Instance.SwitchSceneToPosition("RuangSesi5", "SpawnPoint");
+                break;
+            case 9:
+                GameManager.Instance.SwitchSceneToPosition("QuizScene", "SpawnPointQuiz4");
+                break;
+            case 10:
+                GameManager.Instance.SwitchSceneToPosition("RuangSesi6", "SpawnPoint");
+                break;
+            case 11:
+                GameManager.Instance.SwitchSceneToPosition("QuizScene", "SpawnPointQuiz5");
+                break;
+            case 12:
+                GameManager.Instance.SwitchSceneToPosition("QuizScene", "SpawnPointQuiz6");
                 break;
             default:
                 return;

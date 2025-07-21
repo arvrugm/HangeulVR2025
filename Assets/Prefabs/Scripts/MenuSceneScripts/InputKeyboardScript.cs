@@ -35,5 +35,11 @@ public class InputKeyboardScript : MonoBehaviour
     }
 
 
+    public void ClocseKeyboard()
+    {
+        NonNativeKeyboard.Instance.Close();
+    }
+
+
 
 }

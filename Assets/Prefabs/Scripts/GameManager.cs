@@ -18,7 +18,9 @@ public class GameManager : MonoBehaviour
     public GameObject fadeCanvasGameObject;
     public CanvasGroup fadeCanvasCanvasGroup;
 
+    public Action<float> OnCoinEarned;
 
+    public string currentSceneName = "";
 
     public HanguelManager hanguelManager { get; private set; }
 
@@ -50,12 +52,14 @@ public class GameManager : MonoBehaviour
         {
             Instance = this;
             DontDestroyOnLoad(gameObject);
-            // DontDestroyOnLoad(fadeCanvasGameObject);
+            //IMPORTANT: ENABLE THIS WHEN YOU PLAY FROM INITIAL SCENE
+            DontDestroyOnLoad(fadeCanvasGameObject);
         }
         else
         {
             Destroy(gameObject);
-            // Destroy(fadeCanvasGameObject);
+            //IMPORTANT: ENABLE THIS WHEN YOU PLAY FROM INITIAL SCENE
+            Destroy(fadeCanvasGameObject);
         }
         SetupFadeCanvas();
         InitializeUserGameData();
@@ -124,6 +128,7 @@ public class GameManager : MonoBehaviour
     // Modified SwitchScene method to include player positioning
     public void SwitchSceneToPosition(string sceneName, string spawnPointName, bool withoutFadeIn = false)
     {
+        currentSceneName = sceneName;
 
         if (!withoutFadeIn)
         {
@@ -345,8 +350,9 @@ public class GameManager : MonoBehaviour
     }
     public void UpdateLevel(int newLevel)
     {
-        if (currentUserGameData != null)
+        if (currentUserGameData != null && newLevel > currentUserGameData.level)
         {
+
             currentUserGameData.level = newLevel;
             SaveUserGameData(); // Call the parameterless version
         }
@@ -356,7 +362,9 @@ public class GameManager : MonoBehaviour
     {
         if (currentUserGameData != null)
         {
+
             currentUserGameData.score = newScore;
+            OnCoinEarned(currentUserGameData.score);
             SaveUserGameData();
         }
     }

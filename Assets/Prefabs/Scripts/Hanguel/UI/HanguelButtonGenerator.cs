@@ -71,6 +71,8 @@ public class HanguelButtonGenerator : MonoBehaviour
         numberOfYParameter = yParameterPath.Count;
         loopShowingContinouousHanguel = 0;
 
+        hangulDrawerWithGuidenceClass.ClearAllStrokes();
+
         if (!isFinishCreateXParameter)
         {
             for (int i = 0; i < xParameterPath.Count; i++)

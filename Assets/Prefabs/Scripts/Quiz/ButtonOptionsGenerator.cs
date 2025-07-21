@@ -18,6 +18,8 @@ public class ButtonOptionsGenerator : MonoBehaviour
     [SerializeField] private AudioSource audioSource;
     [SerializeField] private Color textColor = Color.black;
 
+    private string fontAsset = "Resources/Fonts & Materials/LiberationSans SDF";
+
 
     private PlaySoundFromPath playSoundFromPath;
 
@@ -37,7 +39,7 @@ public class ButtonOptionsGenerator : MonoBehaviour
         playSoundFromPath = gameObject.AddComponent<PlaySoundFromPath>();
         playSoundFromPath.audioSource = audioSource;
     }
-    public void GenerateOptionButtons(string[] optionTexts, string[] soundOptionTexts, Action<int> onOptionSelected, float fontSizeParams = 8, Vector2? buttonSizeParams = null, float spacingParams = 20f)
+    public void GenerateOptionButtons(GameObject answerGameObject, string[] optionTexts, string[] soundOptionTexts, Action<int> onOptionSelected, float fontSizeParams = 8, Vector2? buttonSizeParams = null, float spacingParams = 20f, string fontFamily = null)
     {
         currentSelectedIndex = 0;
         Debug.Log("Generate Question" + soundOptionTexts.Count());
@@ -48,11 +50,16 @@ public class ButtonOptionsGenerator : MonoBehaviour
         }
         fontSize = fontSizeParams;
         spacing = spacingParams;
-        GameObject answerObj = GameObject.Find("Answer");
+        GameObject answerObj = answerGameObject;
         if (answerObj == null)
         {
             Debug.LogError("GameObject 'Answer' not found!");
             return;
+        }
+
+        if (fontFamily != null)
+        {
+            fontAsset = fontFamily;
         }
 
         Transform textAndSoundAnswerTransform = answerObj.transform.Find("TextAndSoundAnswers");
@@ -183,6 +190,7 @@ public class ButtonOptionsGenerator : MonoBehaviour
             tmpText.color = textColor;
             tmpText.font = defaultFont;
             tmpText.fontSize = fontSize;
+            tmpText.font = Resources.Load<TMP_FontAsset>(fontAsset);
             tmpText.alignment = TextAlignmentOptions.Center;
 
             buttonTexts.Add(tmpText);

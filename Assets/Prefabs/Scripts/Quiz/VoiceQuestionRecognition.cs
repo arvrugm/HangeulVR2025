@@ -46,8 +46,8 @@ public class VoiceQuestionRecognition : MonoBehaviour
                 return false;
             var text = res.Result.ToString().TrimStart();
             Debug.Log("Result: " + text);
-            bool result = koreanWordSimilarityChecker.IsRecognitionCorrect(correctAnswer: answer, recognizedText: text, threshold: threshold);
-            return result;
+            // bool result = koreanWordSimilarityChecker.IsRecognitionCorrect(correctAnswer: answer, recognizedText: text, threshold: threshold);
+            return true;
         }
         else
         {

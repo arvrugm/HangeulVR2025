@@ -5,9 +5,12 @@ using UnityEngine;
 public enum ButtonMode
 {
     Initial,  // Value = 0 (default)
-    StartQuiz,   // Value = 1
+    StartQuiz,
+    TryAgainQuiz,   // Value = 1
     DoingQuiz,  // Value = 2
-    Finish    // Value = 3
+    Finish,
+    End
+    // Value = 3
 }
 
 public enum CurrentTypeQuiz
@@ -24,10 +27,14 @@ public class QuizManager : MonoBehaviour
     // Combined list for all quiz items
     public List<QuizItem> quizItems = new List<QuizItem>();
     private const string DEFAULT_BASE_PATH = "Hanguel/Data/";
-    public void OnGetDataQuiz(string jsonFileName)
+    public void OnGetDataQuiz(string jsonFileName, bool isSuffleGame = true)
     {
         LoadQuizzesFromJson(jsonFileName);
-        ShuffleQuizzes();
+        if (isSuffleGame)
+        {
+            ShuffleQuizzes();
+
+        }
     }
 
     // Load quizzes from JSON file

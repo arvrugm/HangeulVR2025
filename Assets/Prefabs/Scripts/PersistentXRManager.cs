@@ -2,6 +2,8 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.XR.Management;
+using UnityEngine.XR.Interaction.Toolkit;
+using UnityEngine.SceneManagement;
 
 public class PersistentXRManager : MonoBehaviour
 {
@@ -9,10 +11,28 @@ public class PersistentXRManager : MonoBehaviour
 
     // Reference to your XR Origin GameObject
     [SerializeField] private GameObject xrOrigin;
+    public static XRInteractionManager XRInteractionManagerInstance { get; private set; }
+
+    private XRInteractionManager interactionManager;
+
     private GameManager gameManager;
 
     private void Awake()
     {
+        if (XRInteractionManagerInstance != null && XRInteractionManagerInstance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
+        XRInteractionManagerInstance = GetComponent<XRInteractionManager>();
+        interactionManager = XRInteractionManagerInstance;
+
+        // Make persistent across scenes
+        DontDestroyOnLoad(gameObject);
+
+        // Subscribe to scene loaded events
+        SceneManager.sceneLoaded += OnSceneLoaded;
         // Singleton pattern
         if (Instance == null)
         {
@@ -50,6 +70,10 @@ public class PersistentXRManager : MonoBehaviour
             }
         }
     }
+    void OnDestroy()
+    {
+        SceneManager.sceneLoaded -= OnSceneLoaded;
+    }
     private void Start()
     {
 
@@ -64,6 +88,37 @@ public class PersistentXRManager : MonoBehaviour
         else
         {
             Debug.LogError("GameManager not found! Make sure it's in the scene and initialized before this script runs.");
+        }
+    }
+
+    private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        // Auto-setup interactables in new scene
+        SetupInteractablesInScene();
+    }
+
+    private void SetupInteractablesInScene()
+    {
+        // Find all interactables that need the manager
+        var interactables = FindObjectsOfType<XRBaseInteractable>();
+
+        foreach (var interactable in interactables)
+        {
+            if (interactable.interactionManager == null)
+            {
+                interactable.interactionManager = XRInteractionManagerInstance;
+            }
+        }
+
+        // Find all interactors that need the manager
+        var interactors = FindObjectsOfType<XRBaseInteractor>();
+
+        foreach (var interactor in interactors)
+        {
+            if (interactor.interactionManager == null)
+            {
+                interactor.interactionManager = XRInteractionManagerInstance;
+            }
         }
     }
 

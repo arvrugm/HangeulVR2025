@@ -71,7 +71,7 @@ public class KoreanWordSimilarityChecker : MonoBehaviour
     /// <summary>
     /// Public method to check if recognition result is correct
     /// </summary>
-    public bool IsRecognitionCorrect(string correctAnswer, string recognizedText, float threshold = -1f)
+    public (bool isCorrect, float similarityScore) IsRecognitionCorrect(string correctAnswer, string recognizedText, float threshold = -1f)
     {
         if (threshold < 0) threshold = defaultThreshold;
 
@@ -87,7 +87,7 @@ public class KoreanWordSimilarityChecker : MonoBehaviour
             Debug.Log($"Similarity: {similarity:F3}, Threshold: {threshold:F3}, Result: {similarity >= threshold}");
         }
 
-        return similarity >= threshold;
+        return (similarity >= threshold, similarity);
     }
 
     /// <summary>

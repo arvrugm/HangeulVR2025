@@ -29,13 +29,17 @@ public class KosakataGenerator : MonoBehaviour
     private int learnedCount = 0;
 
     private bool isRecordingNow = false;
+    private bool isFinishWrongAnimation = true;
     private int? playingIndex = null;
 
     private AudioSource audioSource;
     private HangulDrawerWithGuidence hangulDrawerWithGuidenceClass;
     private VoiceQuestionRecognition voiceQuestionRecognition;
+    private VoiceRecorderKoreanSpeech voiceRecorderKoreanSpeech;
 
     private bool isPartialDataKosakata = false;
+
+    private Dictionary<string, int> hanguelSpeechCounter = new Dictionary<string, int>();
 
 
 
@@ -51,8 +55,9 @@ public class KosakataGenerator : MonoBehaviour
     }
     private void SetupVoiceRecognition()
     {
-        GameObject voiceControllerGameObject = GameObject.Find("VoiceController");
-        voiceQuestionRecognition = voiceControllerGameObject.GetComponent<VoiceQuestionRecognition>();
+        GameObject voiceRecognitionGameObject = GameObject.Find("VoiceRecognition");
+
+        voiceRecorderKoreanSpeech = voiceRecognitionGameObject.GetComponent<VoiceRecorderKoreanSpeech>();
     }
 
 
@@ -61,6 +66,8 @@ public class KosakataGenerator : MonoBehaviour
     {
         listHangulData = listHangulDataParams;
         Debug.Log("List Hangeul Data Number: " + listHangulData.Count);
+        hanguelSpeechCounter.Clear();
+
 
         // Clear existing children
         ClearContainer();
@@ -71,6 +78,7 @@ public class KosakataGenerator : MonoBehaviour
         // Generate prefabs for each HangulData
         for (int i = 0; i < listHangulData.Count; i++)
         {
+            hanguelSpeechCounter.Add(listHangulData[i].hangulWord, 0);
             CreateKosakataHangulPrefab(listHangulData[i], indonesianTranslations[i], i);
         }
     }
@@ -110,7 +118,7 @@ public class KosakataGenerator : MonoBehaviour
         Image kosakataImage = kosakataGameObject.transform.GetChild(0).GetComponent<Image>();
         TextMeshProUGUI hangulText = kosakataGameObject.transform.GetChild(1).GetComponent<TextMeshProUGUI>();
         TextMeshProUGUI indoText = kosakataGameObject.transform.GetChild(2).GetComponent<TextMeshProUGUI>();
-        TextMeshProUGUI recordingText = kosakataGameObject.transform.GetChild(3).GetComponent<TextMeshProUGUI>();
+        TextMeshProUGUI recordingText = kosakataGameObject.transform.GetChild(0).GetChild(0).GetComponent<TextMeshProUGUI>();
 
         CanvasGroup kosakataImageCanvasGroup = kosakataGameObject.transform.GetChild(0).GetComponent<CanvasGroup>();
         if (GameManager.Instance.currentUserGameData.IsCharacterLearned(hangulData.hangulWord))
@@ -202,11 +210,13 @@ public class KosakataGenerator : MonoBehaviour
 
     private async void OnHangulClicked(HangulData hangulData, CanvasGroup kosakataImageCanvasGroupParam, TextMeshProUGUI indoTextParam, TextMeshProUGUI recordingText, string indonesiaTranslationParam)
     {
-        if (!isRecordingNow)
+        if (!isRecordingNow && isFinishWrongAnimation)
         {
-            PlayHangulSound(hangulData.soundPath, onComplete: () =>
+
+            PlayHangulSound(hangulData.soundPath, onComplete: async () =>
             {
-                voiceQuestionRecognition.OnStartRecord();
+                // voiceQuestionRecognition.OnStartRecord();
+                await voiceRecorderKoreanSpeech.OnRecordButtonClick(keyAnswer: hangulData.hangulWord, threshold: 0.8f);
                 PlaySoundHanguel.Instance.PlaySoundFromPath("Hanguel/Sounds/recordSound", audioSource);
                 isRecordingNow = true;
                 kosakataImageCanvasGroupParam.alpha = 0.35f;
@@ -219,9 +229,14 @@ public class KosakataGenerator : MonoBehaviour
         else
         {
             recordingText.gameObject.SetActive(false);
-            bool isCorrectResult = await voiceQuestionRecognition.OnStopRecord(keyAnswer: hangulData.hangulWord, similarityThreshold: 0.75f);
+            // bool isCorrectResult = await voiceQuestionRecognition.OnStopRecord(keyAnswer: hangulData.hangulWord, similarityThreshold: 0.75f);
+            var (isCorrectResult, similarityScore) = await voiceRecorderKoreanSpeech.OnRecordButtonClick(keyAnswer: hangulData.hangulWord, threshold: 0.8f);
             // isCorrectResult = false;
-            if (isCorrectResult)
+            if (hanguelSpeechCounter[hangulData.hangulWord] == 2 && similarityScore > 0.4)
+            {
+                isCorrectResult = true;
+            }
+            if (isCorrectResult != null && isCorrectResult == true)
             {
                 recordingText.text = "✓";
                 recordingText.color = new Color(0, 1, 0, 0); // Start transparent
@@ -247,12 +262,15 @@ public class KosakataGenerator : MonoBehaviour
             }
             else
             {
+                isFinishWrongAnimation = false;
+                IncrementWordUsage(hangulData.hangulWord, similarityScore);
                 recordingText.text = "x";
                 recordingText.color = new Color(0, 1, 0, 0); // Start transparent
                 recordingText.gameObject.SetActive(true);
                 recordingText.DOColor(Color.red, 1f);
-                recordingText.DOColor(new Color(0, 1, 0, 0), 0.5f).SetDelay(3f).OnComplete(() =>
+                recordingText.DOColor(new Color(0, 1, 0, 0), 0.5f).SetDelay(1.8f).OnComplete(() =>
                   {
+                      isFinishWrongAnimation = true;
                       recordingText.gameObject.SetActive(false);
                   });
                 PlaySoundHanguel.Instance.PlaySoundFromPath("Hanguel/Sounds/wrongSound", audioSource);
@@ -293,8 +311,10 @@ public class KosakataGenerator : MonoBehaviour
 
     }
 
-    void ClearContainer()
+    public void ClearContainer()
     {
+        hangulDrawerWithGuidenceClass.ClearAllStrokes();
+
         // Remove all existing children
         for (int i = parentContainer.childCount - 1; i >= 0; i--)
         {
@@ -307,6 +327,18 @@ public class KosakataGenerator : MonoBehaviour
                 DestroyImmediate(parentContainer.GetChild(i).gameObject);
             }
         }
+    }
+
+    public void IncrementWordUsage(string recognizedWord, float similarityScore)
+    {
+        if (hanguelSpeechCounter.ContainsKey(recognizedWord))
+        {
+            if (similarityScore > 0.4)
+            {
+                hanguelSpeechCounter[recognizedWord]++;
+            }
+        }
+
     }
 
 }

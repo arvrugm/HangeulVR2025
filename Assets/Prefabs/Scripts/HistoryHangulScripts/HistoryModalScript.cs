@@ -11,6 +11,7 @@ public class HistoryModalScript : MonoBehaviour
     [SerializeField] private RectTransform titleRect;
     [SerializeField] private RectTransform subtitleRect;
     [SerializeField] private GameObject buttonGameObject;
+    [SerializeField] private AudioSource audioSource;
     private RectTransform buttonGameObjectRectTransform;
     private Button buttonModal;
     private RectTransform buttonModalRectTransform;
@@ -41,14 +42,13 @@ public class HistoryModalScript : MonoBehaviour
     private readonly Ease easeType = Ease.OutBack;
     void Start()
     {
-
+        PlaySoundHanguel.Instance.PlaySoundFromPath("Hanguel/ModulSounds/HistoryScene/sejarahHangeul.mp3", audioSource, () =>
+           {
+               PlaySoundHanguel.Instance.PlaySoundFromPath("Hanguel/ModulSounds/HistoryScene/history1.mp3", audioSource);
+           });
     }
 
     // Update is called once per frame
-    void Update()
-    {
-
-    }
 
 
     public void StartTheAnimationSejongKing()
@@ -56,39 +56,63 @@ public class HistoryModalScript : MonoBehaviour
         if (indexText == 0)
         {
             OnStartAnimationSejongKing();
+            PlaySoundHanguel.Instance.PlaySoundFromPath("Hanguel/ModulSounds/HistoryScene/history2.mp3", audioSource);
+
         }
 
         if (indexText == 1)
         {
             OnShowHanjaImageExample();
+            PlaySoundHanguel.Instance.PlaySoundFromPath("Hanguel/ModulSounds/HistoryScene/history3.mp3", audioSource);
         }
 
         if (indexText == 2)
         {
             OnHideHanjaImageExample();
+            PlaySoundHanguel.Instance.PlaySoundFromPath("Hanguel/ModulSounds/HistoryScene/history4.mp3", audioSource);
+        }
+
+        if (indexText == 3)
+        {
+
+            PlaySoundHanguel.Instance.PlaySoundFromPath("Hanguel/ModulSounds/HistoryScene/history5.mp3", audioSource);
         }
 
         if (indexText == 4)
         {
             OnHideSejongKingImage();
             OnShowKonsonanHanguelImage();
+            PlaySoundHanguel.Instance.PlaySoundFromPath("Hanguel/ModulSounds/HistoryScene/history6.mp3", audioSource);
         }
 
         if (indexText == 5)
         {
             OnHideKonsonanHanguelImage();
             OnShowVokalHanguelImage();
+            PlaySoundHanguel.Instance.PlaySoundFromPath("Hanguel/ModulSounds/HistoryScene/history7.mp3", audioSource);
         }
+
+        if (indexText == 6)
+        {
+            PlaySoundHanguel.Instance.PlaySoundFromPath("Hanguel/ModulSounds/HistoryScene/history8.mp3", audioSource);
+
+        }
+
+
 
         if (indexText == 7)
         {
             OnHideVokalHanguelImage();
             LastSectionText();
+            PlaySoundHanguel.Instance.PlaySoundFromPath("Hanguel/ModulSounds/HistoryScene/history9.mp3", audioSource);
+
         }
 
         if (indexText == 8)
         {
             FinishScene();
+
+
         }
 
         indexText += 1;
@@ -208,6 +232,6 @@ public class HistoryModalScript : MonoBehaviour
     {
 
         GameManager.Instance.UpdateLevel(2);
-        GameManager.Instance.SwitchSceneToPosition("RuangVokalTunggal", "SpawnPoint");
+        GameManager.Instance.SwitchSceneToPosition("QuizScene", "SpawnPointQuiz");
     }
 }
