@@ -1,0 +1,128 @@
+{
+
+  "textQuizzess": [
+    
+    {
+      "id": "q1 image",
+      "scoreValue": 10,
+      "instruction": "Silahkan tekan suara dan pilihlah Hangeul yang sesuai",
+      "questionText": "Hanguel/kosakataImages/mentimun",
+      "questionSound": "Hanguel/kosakataSounds/Modul1and2/mentimun.mp3",
+      "answerOptions": ["오이", "아이", "아기"],
+      "answerSounds": [],
+      "correctAnswerIndex": 0
+    },
+    {
+      "id": "q2 image",
+      "scoreValue": 10,
+      "instruction": "Silahkan tekan suara dan pilihlah Hangeul yang sesuai",
+      "questionText": "Hanguel/kosakataImages/Celana",
+      "questionSound": "Hanguel/kosakataSounds/Modul3/celana.mp3",
+      "answerOptions": ["가지", "바지", "다리"],
+      "answerSounds": [],
+      "correctAnswerIndex": 1
+    },
+    {
+      "id": "q3 image",
+      "scoreValue": 10,
+      "instruction": "Silahkan tekan suara dan pilihlah Hangeul yang sesuai",
+      "questionText": "Hanguel/kosakataImages/Gereja",
+      "questionSound": "Hanguel/kosakataSounds/Modul4/gereja.mp3",
+      "answerOptions": ["교내", "까치", "교회"],
+      "answerSounds": [],
+      "correctAnswerIndex": 2
+    },
+    {
+      "id": "q4 image",
+      "scoreValue": 10,
+      "instruction": "Silahkan tekan suara dan pilihlah Hangeul yang sesuai",
+      "questionText": "Hanguel/kosakataImages/Sweater",
+      "questionSound": "Hanguel/kosakataSounds/Modul4/sweter.mp3",
+      "answerOptions": ["스웨터", "티셔츠", "스위스"],
+      "answerSounds": [],
+      "correctAnswerIndex": 0
+    },
+    {
+      "id": "q5 image",
+      "scoreValue": 10,
+      "instruction": "Silahkan tekan suara dan pilihlah Hangeul yang sesuai",
+      "questionText": "Hanguel/kosakataImages/Gajah",
+      "questionSound": "Hanguel/kosakataSounds/Modul5/gajah.mp3",
+      "answerOptions": ["까마귀", "코끼리", "코뿔소"],
+      "answerSounds": [],
+      "correctAnswerIndex": 1
+    },
+    {
+      "id": "q6 image",
+      "scoreValue": 10,
+      "instruction": "Silahkan tekan suara dan pilihlah Hangeul yang sesuai",
+      "questionText": "Hanguel/kosakataImages/Mata",
+      "questionSound": "Hanguel/kosakataSounds/Modul6/mata.mp3",
+      "answerOptions": ["산", "문", "눈"],
+      "answerSounds": [],
+      "correctAnswerIndex": 2
+    },{
+      "id": "q7 image",
+      "scoreValue": 10,
+      "instruction": "Silahkan tekan suara dan pilihlah Hangeul yang sesuai",
+      "questionText": "Hanguel/kosakataImages/Sendok",
+      "questionSound": "Hanguel/kosakataSounds/Modul6/sendok.mp3",
+      "answerOptions": ["숟가락", "젓가락", "손가락"],
+      "answerSounds": [],
+      "correctAnswerIndex": 0
+    }
+  ],
+  "soundQuizzess": [
+   
+    {
+      "id": "q1 image",
+      "scoreValue": 15,
+      "audioClipPath": "Hanguel/kosakataSounds/Modul1and2/mentimun.mp3",
+      "imagePath": "Hanguel/kosakataImages/mentimun",
+      "expectedVoiceResponse": "오이"
+    },
+    {
+      "id": "q2 image",
+      "scoreValue": 15,
+      "audioClipPath": "Hanguel/kosakataSounds/Modul3/celana.mp3",
+      "imagePath": "Hanguel/kosakataImages/Celana",
+      "expectedVoiceResponse": "바지"
+    },
+    {
+      "id": "q3 image",
+      "scoreValue": 15,
+      "audioClipPath": "Hanguel/kosakataSounds/Modul4/gereja.mp3",
+      "imagePath": "Hanguel/kosakataImages/Gereja",
+      "expectedVoiceResponse": "교회"
+    },
+    {
+      "id": "q4 image",
+      "scoreValue": 15,
+      "audioClipPath": "Hanguel/kosakataSounds/Modul4/sweter.mp3",
+      "imagePath": "Hanguel/kosakataImages/Sweater",
+      "expectedVoiceResponse": "스웨터"
+    },
+    {
+      "id": "q5 image",
+      "scoreValue": 15,
+      "audioClipPath": "Hanguel/kosakataSounds/Modul5/gajah.mp3",
+      "imagePath": "Hanguel/kosakataImages/Gajah",
+      "expectedVoiceResponse": "코끼리"
+    },
+    {
+      "id": "q6 image",
+      "scoreValue": 15,
+      "audioClipPath": "Hanguel/kosakataSounds/Modul6/mata.mp3",
+      "imagePath": "Hanguel/kosakataImages/Mata",
+      "expectedVoiceResponse": "눈"
+    },
+    {
+      "id": "q7 image",
+      "scoreValue": 15,
+      "audioClipPath": "Hanguel/kosakataSounds/Modul6/sendok.mp3",
+      "imagePath": "Hanguel/kosakataImages/Sendok",
+      "expectedVoiceResponse": "숟가락"
+    }
+     
+  ]
+}

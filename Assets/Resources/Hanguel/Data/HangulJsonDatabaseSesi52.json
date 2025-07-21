@@ -3,7 +3,7 @@
     
    {
       "hangulWord": "티셔츠",
-      "soundPath": "Resources/Hanguel/Sounds/a.wav",
+      "soundPath": "Hanguel/kosakataSounds/Modul5/kaos.mp3",
       "imagePath": "Hanguel/kosakataImages/Kaos",
       "isLearned": false,
       "coinBonus": 5,
@@ -226,7 +226,7 @@
     },
     {
       "hangulWord": "카메라",
-      "soundPath": "Resources/Hanguel/Sounds/eo.wav",
+      "soundPath": "Hanguel/kosakataSounds/Modul5/kamera.mp3",
       "imagePath": "Hanguel/kosakataImages/Kamera",
       "isLearned": false,
       "coinBonus": 5,
@@ -515,7 +515,7 @@
     },
     {
       "hangulWord": "토마토",
-      "soundPath": "Resources/Hanguel/Sounds/o.wav",
+      "soundPath": "Hanguel/kosakataSounds/Modul5/tomat.mp3",
       "imagePath": "Hanguel/kosakataImages/Tomat",
       "isLearned": false,
       "coinBonus": 5,
@@ -856,7 +856,7 @@
     },
     {
       "hangulWord": "아파트",
-      "soundPath": "Resources/Hanguel/Sounds/u.wav",
+      "soundPath": "Hanguel/kosakataSounds/Modul5/apartemen.mp3",
       "imagePath": "Hanguel/kosakataImages/Apartemen",
       "isLearned": false,
       "coinBonus": 5,
@@ -1122,7 +1122,7 @@
     },
     {
       "hangulWord": "포도",
-      "soundPath": "Resources/Hanguel/Sounds/eu.wav",
+      "soundPath": "Hanguel/kosakataSounds/Modul5/anggur.mp3",
       "imagePath": "Hanguel/kosakataImages/Anggur",
       "isLearned": false,
       "coinBonus": 5,
@@ -1335,7 +1335,7 @@
     },
     {
       "hangulWord": "토끼",
-      "soundPath": "Resources/Hanguel/Sounds/i.wav",
+      "soundPath": "Hanguel/kosakataSounds/Modul5/kelinci.mp3",
       "imagePath": "Hanguel/kosakataImages/Kelinci",
       "isLearned": false,
       "coinBonus": 5,
@@ -1522,7 +1522,7 @@
     },
     {
     "hangulWord": "코끼리",
-    "soundPath": "Resources/Hanguel/Sounds/o.wav",
+    "soundPath": "Hanguel/kosakataSounds/Modul5/gajah.mp3",
     "imagePath": "Hanguel/kosakataImages/Gajah",
     "isLearned": false,
     "coinBonus": 5,
@@ -1748,7 +1748,7 @@
     },
     {
     "hangulWord": "메뚜기",
-    "soundPath": "Resources/Hanguel/Sounds/ge.wav",
+    "soundPath": "Hanguel/kosakataSounds/Modul5/belalang.mp3",
     "imagePath": "Hanguel/kosakataImages/Belalang",
     "isLearned": false,
     "coinBonus": 5,
@@ -2048,7 +2048,7 @@
   },
   {
     "hangulWord": "뿌리",
-    "soundPath": "Resources/Hanguel/Sounds/ne.wav",
+    "soundPath": "Hanguel/kosakataSounds/Modul5/akar.mp3",
     "imagePath": "Hanguel/kosakataImages/Akar",
     "isLearned": false,
     "coinBonus": 5,
@@ -2299,7 +2299,7 @@
   },
    {
     "hangulWord": "아빠",
-    "soundPath": "Resources/Hanguel/Sounds/ne.wav",
+    "soundPath": "Hanguel/kosakataSounds/Modul5/ayah.mp3",
     "imagePath": "Hanguel/kosakataImages/Ayah",
     "isLearned": false,
     "coinBonus": 5,
@@ -2549,7 +2549,7 @@
   },
   {
     "hangulWord": "쓰레기",
-    "soundPath": "Resources/Hanguel/Sounds/de.wav",
+    "soundPath": "Hanguel/kosakataSounds/Modul5/sampah.mp3",
     "imagePath": "Hanguel/kosakataImages/Sampah",
     "isLearned": false,
     "coinBonus": 5,
@@ -2779,7 +2779,7 @@
   },
   {
     "hangulWord": "찌개 ",
-    "soundPath": "Resources/Hanguel/Sounds/re.wav",
+    "soundPath": "Hanguel/kosakataSounds/Modul5/sup.mp3",
     "imagePath": "Hanguel/kosakataImages/Sup",
     "isLearned": false,
     "coinBonus": 5,

@@ -1,0 +1,128 @@
+{
+
+  "textQuizzes": [
+    
+    {
+      "id": "q1 image",
+      "scoreValue": 10,
+      "instruction": "Silahkan tekan suara dan pilihlah Hangeul yang sesuai",
+      "questionText": "Hanguel/kosakataImages/mebel",
+      "questionSound": "Hanguel/kosakataSounds/Modul1and2/mebel.mp3",
+      "answerOptions": ["고기", "구두", "가구"],
+      "answerSounds": [],
+      "correctAnswerIndex": 2
+    },
+    {
+      "id": "q2 image",
+      "scoreValue": 10,
+      "instruction": "Silahkan tekan suara dan pilihlah Hangeul yang sesuai",
+      "questionText": "Hanguel/kosakataImages/JungkatJungkit",
+      "questionSound": "Hanguel/kosakataSounds/Modul3/jungkatJungkit.mp3",
+      "answerOptions": ["소스", "스시", "시소"],
+      "answerSounds": [],
+      "correctAnswerIndex": 2
+    },
+    {
+      "id": "q3 image",
+      "scoreValue": 10,
+      "instruction": "Silahkan tekan suara dan pilihlah Hangeul yang sesuai",
+      "questionText": "Hanguel/kosakataImages/Bantal",
+      "questionSound": "Hanguel/kosakataSounds/Modul4/bantal.mp3",
+      "answerOptions": ["네개", "베게", "세개"],
+      "answerSounds": [],
+      "correctAnswerIndex": 1
+    },
+    {
+      "id": "q4 image",
+      "scoreValue": 10,
+      "instruction": "Silahkan tekan suara dan pilihlah Hangeul yang sesuai",
+      "questionText": "Hanguel/kosakataImages/Apartemen",
+      "questionSound": "Hanguel/kosakataSounds/Modul5/apartemen.mp3",
+      "answerOptions": ["아파트", "아토피", "아마도"],
+      "answerSounds": [],
+      "correctAnswerIndex": 0
+    },
+    {
+      "id": "q5 image",
+      "scoreValue": 10,
+      "instruction": "Silahkan tekan suara dan pilihlah Hangeul yang sesuai",
+      "questionText": "Hanguel/kosakataImages/Akar",
+      "questionSound": "Hanguel/kosakataSounds/Modul5/akar.mp3",
+      "answerOptions": ["부리", "뿌리", "풀이"],
+      "answerSounds": [],
+      "correctAnswerIndex": 1
+    },
+    {
+      "id": "q6 image",
+      "scoreValue": 10,
+      "instruction": "Silahkan tekan suara dan pilihlah Hangeul yang sesuai",
+      "questionText": "Hanguel/kosakataImages/Ada",
+      "questionSound": "Hanguel/kosakataSounds/Modul6/ada.mp3",
+      "answerOptions": ["있다", "얻다", "웃다"],
+      "answerSounds": [],
+      "correctAnswerIndex": 0
+    },{
+      "id": "q7 image",
+      "scoreValue": 10,
+      "instruction": "Silahkan tekan suara dan pilihlah Hangeul yang sesuai",
+      "questionText": "Hanguel/kosakataImages/Bulan",
+      "questionSound": "Hanguel/kosakataSounds/Modul6/bulan.mp3",
+      "answerOptions": ["말", "살", "달"],
+      "answerSounds": [],
+      "correctAnswerIndex": 2
+    }
+  ],
+  "soundQuizzes": [
+   
+    {
+      "id": "q1 image",
+      "scoreValue": 15,
+      "audioClipPath": "Hanguel/kosakataSounds/Modul1and2/mebel.mp3",
+      "imagePath": "Hanguel/kosakataImages/mebel",
+      "expectedVoiceResponse": "가구"
+    },
+    {
+      "id": "q2 image",
+      "scoreValue": 15,
+      "audioClipPath": "Hanguel/kosakataSounds/Modul3/jungkatJungkit.mp3",
+      "imagePath": "Hanguel/kosakataImages/JungkatJungkit",
+      "expectedVoiceResponse": "시소"
+    },
+    {
+      "id": "q3 image",
+      "scoreValue": 15,
+      "audioClipPath": "Hanguel/kosakataSounds/Modul4/bantal.mp3",
+      "imagePath": "Hanguel/kosakataImages/Bantal",
+      "expectedVoiceResponse": "베개"
+    },
+    {
+      "id": "q4 image",
+      "scoreValue": 15,
+      "audioClipPath": "Hanguel/kosakataSounds/Modul5/apartemen.mp3",
+      "imagePath": "Hanguel/kosakataImages/Apartemen",
+      "expectedVoiceResponse": "아파트"
+    },
+    {
+      "id": "q5 image",
+      "scoreValue": 15,
+      "audioClipPath": "Hanguel/kosakataSounds/Modul5/akar.mp3",
+      "imagePath": "Hanguel/kosakataImages/Akar",
+      "expectedVoiceResponse": "뿌리"
+    },
+    {
+      "id": "q6 image",
+      "scoreValue": 15,
+      "audioClipPath": "Hanguel/kosakataSounds/Modul6/ada.mp3",
+      "imagePath": "Hanguel/kosakataImages/Ada",
+      "expectedVoiceResponse": "있다"
+    },
+    {
+      "id": "q7 image",
+      "scoreValue": 15,
+      "audioClipPath": "Hanguel/kosakataSounds/Modul6/bulan.mp3",
+      "imagePath": "Hanguel/kosakataImages/Bulan",
+      "expectedVoiceResponse": "달"
+    }
+     
+  ]
+}

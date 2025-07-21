@@ -1,0 +1,56 @@
+{
+
+  "textQuizzes": [
+    
+    {
+      "id": "q1",
+      "scoreValue": 10,
+      "instruction": "pilihlah jawaban O jika benar dan X jika salah",
+      "questionText": "Hangeul diciptakan oleh Maha raja Sejong",
+      "questionSound": "",
+      "answerOptions": ["O", "X"],
+      "answerSounds": [],
+      "correctAnswerIndex": 0
+    },
+    {
+      "id": "q2",
+      "scoreValue": 10,
+      "instruction": "pilihlah jawaban O jika benar dan X jika salah",
+      "questionText": "Nama Hangeul pada waktu diciptakan adalah “Hangeul” ",
+      "questionSound": "",
+      "answerOptions": ["O", "X"],
+      "answerSounds": [],
+      "correctAnswerIndex": 1
+    },
+    {
+      "id": "q3",
+      "scoreValue": 10,
+      "instruction": "pilihlah jawaban O jika benar dan X jika salah",
+      "questionText": "Aksara Hangeul terdiri atas 14 konsonan dan 10 vokal.",
+      "questionSound": "",
+      "answerOptions": ["O", "X"],
+      "answerSounds": [],
+      "correctAnswerIndex": 0
+    },
+    {
+      "id": "q4",
+      "scoreValue": 10,
+      "instruction": "pilihlah jawaban O jika benar dan X jika salah",
+      "questionText": "Vokal Hangeul dibuat berdasarkan filosofi Api dan Air",
+      "questionSound": "",
+      "answerOptions": ["O", "X"],
+      "answerSounds": [],
+      "correctAnswerIndex": 1
+    },
+    {
+      "id": "q5",
+      "scoreValue": 10,
+      "instruction": "pilihlah jawaban O jika benar dan X jika salah",
+      "questionText": "Konsonan Hangeul dibuat mengikuti bentuk organ pelafalan manusia",
+      "questionSound": "",
+      "answerOptions": ["O", "X"],
+      "answerSounds": [],
+      "correctAnswerIndex": 0
+    }
+  ]
+}

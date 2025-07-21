@@ -2,7 +2,7 @@
      "characters": [
     {
       "hangulWord": "아이",
-      "soundPath": "Resources/Hanguel/Sounds/a.wav",
+      "soundPath": "Hanguel/kosakataSounds/Modul1and2/anak.mp3",
       "imagePath": "Hanguel/kosakataImages/anak",
       "isLearned": false,
       "coinBonus": 5,
@@ -105,7 +105,7 @@
     },  
     {
       "hangulWord": "오이",
-      "soundPath": "Resources/Hanguel/Sounds/a.wav",
+      "soundPath": "Hanguel/kosakataSounds/Modul1and2/mentimun.mp3",
       "imagePath": "Hanguel/kosakataImages/mentimun",
       "isLearned": false,
       "coinBonus": 5,
@@ -209,7 +209,7 @@
     },
     {
       "hangulWord": "아가",
-      "soundPath": "Resources/Hanguel/Sounds/a.wav",
+      "soundPath": "Hanguel/kosakataSounds/Modul1and2/bayi.mp3",
       "imagePath": "Hanguel/kosakataImages/bayi",
       "isLearned": false,
       "coinBonus": 5,
@@ -320,7 +320,7 @@
     },
     {
   "hangulWord": "가구",
-  "soundPath": "Resources/Hanguel/Sounds/eo.wav",
+  "soundPath": "Hanguel/kosakataSounds/Modul1and2/mebel.mp3",
   "imagePath": "Hanguel/kosakataImages/mebel",
   "isLearned": false,
   "coinBonus": 5,
@@ -437,7 +437,7 @@
 },
 {
   "hangulWord": "구두",
-  "soundPath": "Resources/Hanguel/Sounds/i.wav",
+  "soundPath": "Hanguel/kosakataSounds/Modul1and2/sepatuKerja.mp3",
   "imagePath": "Hanguel/kosakataImages/sepatuKerja",
   "isLearned": false,
   "coinBonus": 5,
@@ -603,7 +603,7 @@
 },
 {
   "hangulWord": "고기",
-  "soundPath": "Resources/Hanguel/Sounds/o.wav",
+  "soundPath": "Hanguel/kosakataSounds/Modul1and2/daging.mp3",
   "imagePath": "Hanguel/kosakataImages/daging",
   "isLearned": false,
   "coinBonus": 5,
@@ -710,7 +710,7 @@
 },    
 {
       "hangulWord": "나",
-      "soundPath": "Resources/Hanguel/Sounds/a.wav",
+      "soundPath": "Hanguel/kosakataSounds/Modul1and2/aku.mp3",
       "imagePath": "Hanguel/kosakataImages/aku",
       "isLearned": false,
       "coinBonus": 5,
@@ -783,7 +783,7 @@
     },  
     {
       "hangulWord": "나이",
-      "soundPath": "Resources/Hanguel/Sounds/a.wav",
+      "soundPath": "Hanguel/kosakataSounds/Modul1and2/umur.mp3",
       "imagePath": "Hanguel/kosakataImages/umur",
       "isLearned": false,
       "coinBonus": 5,
@@ -893,7 +893,7 @@
     },
     {
       "hangulWord": "나라",
-      "soundPath": "Resources/Hanguel/Sounds/a.wav",
+      "soundPath": "Hanguel/kosakataSounds/Modul1and2/negara.mp3",
       "imagePath": "Hanguel/kosakataImages/negara",
       "isLearned": false,
       "coinBonus": 5,
@@ -1057,7 +1057,7 @@
     },
     {
   "hangulWord": "다리",
-  "soundPath": "Resources/Hanguel/Sounds/eo.wav",
+  "soundPath": "Hanguel/kosakataSounds/Modul1and2/jembatan.mp3",
   "imagePath": "Hanguel/kosakataImages/jembatan",
   "isLearned": false,
   "coinBonus": 5,
@@ -1213,7 +1213,7 @@
 },
 {
   "hangulWord": "라디오",
-  "soundPath": "Resources/Hanguel/Sounds/i.wav",
+  "soundPath": "Hanguel/kosakataSounds/Modul1and2/radio.mp3",
   "imagePath": "Hanguel/kosakataImages/radio",
   "isLearned": false,
   "coinBonus": 5,
@@ -1425,7 +1425,7 @@
 },
 {
   "hangulWord": "거리",
-  "soundPath": "Resources/Hanguel/Sounds/o.wav",
+  "soundPath": "Hanguel/kosakataSounds/Modul1and2/jalan.mp3",
   "imagePath": "Hanguel/kosakataImages/jalan",
   "isLearned": false,
   "coinBonus": 5,

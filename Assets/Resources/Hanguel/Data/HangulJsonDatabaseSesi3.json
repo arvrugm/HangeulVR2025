@@ -3,7 +3,7 @@
     
    {
       "hangulWord": "ㅑ",
-      "soundPath": "Resources/Hanguel/Sounds/a.wav",
+      "soundPath": "Resources/Hanguel/HangeulDasarSounds/Modul3/ㅑ.mp3",
       "imagePath": "Resources/Hanguel/Images/a.png",
       "isLearned": false,
       "coinBonus": 5,
@@ -70,7 +70,7 @@
     },
     {
       "hangulWord": "ㅕ",
-      "soundPath": "Resources/Hanguel/Sounds/eo.wav",
+      "soundPath": "Resources/Hanguel/HangeulDasarSounds/Modul3/ㅕ.mp3",
       "imagePath": "Resources/Hanguel/Images/eo.png",
       "isLearned": false,
       "coinBonus": 5,
@@ -138,7 +138,7 @@
     },
     {
       "hangulWord": "ㅛ",
-      "soundPath": "Resources/Hanguel/Sounds/o.wav",
+      "soundPath": "Resources/Hanguel/HangeulDasarSounds/Modul3/ㅛ.mp3",
       "imagePath": "Resources/Hanguel/Images/o.png",
       "isLearned": false,
       "coinBonus": 5,
@@ -205,7 +205,7 @@
     },
     {
       "hangulWord": "ㅠ",
-      "soundPath": "Resources/Hanguel/Sounds/u.wav",
+      "soundPath": "Resources/Hanguel/HangeulDasarSounds/Modul3/ㅠ.mp3",
       "imagePath": "Resources/Hanguel/Images/u.png",
       "isLearned": false,
       "coinBonus": 5,
@@ -272,7 +272,7 @@
     },
     {
       "hangulWord": "ㅁ",
-      "soundPath": "Resources/Hanguel/Sounds/eu.wav",
+      "soundPath": "Resources/Hanguel/HangeulDasarSounds/Modul3/ㅁ.mp3",
       "imagePath": "Resources/Hanguel/Images/eu.png",
       "isLearned": false,
       "coinBonus": 5,
@@ -357,7 +357,7 @@
     },
     {
       "hangulWord": "ㅂ",
-      "soundPath": "Resources/Hanguel/Sounds/i.wav",
+      "soundPath": "Resources/Hanguel/HangeulDasarSounds/Modul3/ㅂ.mp3",
       "imagePath": "Resources/Hanguel/Images/i.png",
       "isLearned": false,
       "coinBonus": 5,
@@ -443,7 +443,7 @@
     },
     {
     "hangulWord": "ㅅ",
-    "soundPath": "Resources/Hanguel/Sounds/o.wav",
+    "soundPath": "Resources/Hanguel/HangeulDasarSounds/Modul3/ㅅ.mp3",
     "imagePath": "Resources/Hanguel/Images/o.png",
     "isLearned": false,
     "coinBonus": 5,
@@ -484,7 +484,7 @@
     },
     {
     "hangulWord": "ㅈ",
-    "soundPath": "Resources/Hanguel/Sounds/ge.wav",
+    "soundPath": "Resources/Hanguel/HangeulDasarSounds/Modul3/ㅈ.mp3",
     "imagePath": "Resources/Hanguel/Images/o.png",
     "isLearned": false,
     "coinBonus": 5,
@@ -543,7 +543,7 @@
   },
   {
     "hangulWord": "ㅎ",
-    "soundPath": "Resources/Hanguel/Sounds/ne.wav",
+    "soundPath": "Resources/Hanguel/HangeulDasarSounds/Modul3/ㅎ.mp3",
     "imagePath": "Resources/Hanguel/Images/o.png",
     "isLearned": false,
     "coinBonus": 5,

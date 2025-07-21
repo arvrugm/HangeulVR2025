@@ -1,0 +1,129 @@
+
+
+{
+
+  "textQuizzes": [
+    
+    {
+      "id": "q1 sound",
+      "scoreValue": 10,
+      "instruction": "Dengarkanlah pelafalan dengan baik lalu pilihlah jawaban O jika benar dan X jika salah ",
+      "questionText": "저",
+      "questionSound": "Hanguel/HangeulQuizSounds/jeo.mp3",
+      "answerOptions": ["O", "X"],
+      "answerSounds": [],
+      "correctAnswerIndex": 0
+    },
+    {
+      "id": "q2 sound",
+      "scoreValue": 10,
+      "instruction": "Dengarkanlah pelafalan dengan baik lalu pilihlah jawaban O jika benar dan X jika salah ",
+      "questionText": "묘",
+      "questionSound": "Hanguel/HangeulCombinationSounds/Modul3/1.mp3",
+      "answerOptions": ["O", "X"],
+      "answerSounds": [],
+      "correctAnswerIndex": 1
+    },
+    {
+      "id": "q3 sound",
+      "scoreValue": 10,
+      "instruction": "Dengarkanlah pelafalan dengan baik lalu pilihlah jawaban O jika benar dan X jika salah ",
+      "questionText": "비",
+      "questionSound": "Hanguel/HangeulQuizSounds/bi.mp3",
+      "answerOptions": ["O", "X"],
+      "answerSounds": [],
+      "correctAnswerIndex": 0
+    },
+    {
+      "id": "q4 sound",
+      "scoreValue": 10,
+      "instruction": "Dengarkanlah pelafalan dengan baik lalu pilihlah jawaban O jika benar dan X jika salah ",
+      "questionText": "슈",
+      "questionSound": "Hanguel/HangeulCombinationSounds/Modul3/12.mp3",
+      "answerOptions": ["O", "X"],
+      "answerSounds": [],
+      "correctAnswerIndex": 0
+    },
+    {
+      "id": "q5 sound",
+      "scoreValue": 10,
+      "instruction": "Dengarkanlah pelafalan dengan baik lalu pilihlah jawaban O jika benar dan X jika salah ",
+      "questionText": "혀",
+      "questionSound": "Hanguel/HangeulCombinationSounds/Modul3/5.mp3",
+      "answerOptions": ["O", "X"],
+      "answerSounds": [],
+      "correctAnswerIndex": 1
+    }
+  ],
+  "soundQuizzes": [
+   
+    {
+      "id": "q1 image",
+      "scoreValue": 15,
+      "audioClipPath": "Hanguel/kosakataSounds/Modul3/topi.mp3",
+      "imagePath": "Hanguel/kosakataImages/Topi",
+      "expectedVoiceResponse": "모자"
+    },
+    {
+      "id": "q2 image",
+      "scoreValue": 15,
+      "audioClipPath": "Hanguel/kosakataSounds/Modul3/bus.mp3",
+      "imagePath": "Hanguel/kosakataImages/Bus",
+      "expectedVoiceResponse": "버스"
+    },
+    {
+      "id": "q3 image",
+      "scoreValue": 15,
+      "audioClipPath": "Hanguel/kosakataSounds/Modul3/dokumen.mp3",
+      "imagePath": "Hanguel/kosakataImages/Dokumen",
+      "expectedVoiceResponse": "서류"
+    }
+     
+  ],
+  "imageQuizzes": [
+    {
+      "id": "q1",
+      "scoreValue": 20,
+      "instruction": "Draw the character you see",
+      "imageRelativeWidth": 0.8,
+      "imageRelativeHeight": 0.8,
+      "imagePath": "Hanguel/HangeulImageGuide/topi",
+      "expectedCharacter": "모자"
+      
+    },
+    {
+      "id": "q2",
+      "scoreValue": 20,
+      "instruction": "Draw the character you see",
+      "imageRelativeWidth": 0.8,
+      "imageRelativeHeight": 0.8,
+      "imagePath": "Hanguel/HangeulImageGuide/bus",
+      "expectedCharacter": "버스"
+      
+    }
+    
+  ],
+     "textQuizzess": [
+    
+    {
+      "id": "q1 sound",
+      "scoreValue": 10,
+      "instruction": "Dengarkanlah pelafalan dengan baik lalu pilihlah jawaban O jika benar dan X jika salah ",
+      "questionText": "오",
+      "questionSound": "Hanguel/HangeulCombinationSounds/Modul1and2/4.mp3",
+      "answerOptions": ["O", "X"],
+      "answerSounds": [],
+      "correctAnswerIndex": 0
+    },
+    {
+      "id": "q2 sound",
+      "scoreValue": 10,
+      "instruction": "Dengarkanlah pelafalan dengan baik lalu pilihlah jawaban O jika benar dan X jika salah ",
+      "questionText": "구",
+      "questionSound": "Hanguel/HangeulCombinationSounds/Modul1and2/9.mp3",
+      "answerOptions": ["O", "X"],
+      "answerSounds": [],
+      "correctAnswerIndex": 1
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+{
+
+  "textQuizzes": [
+    
+    {
+      "id": "q1 image",
+      "scoreValue": 10,
+      "instruction": "Silahkan tekan suara dan pilihlah Hangeul yang sesuai",
+      "questionText": "Hanguel/kosakataImages/anak",
+      "questionSound": "Hanguel/kosakataSounds/Modul1and2/anak.mp3",
+      "answerOptions": ["아이", "오이", "우유"],
+      "answerSounds": [],
+      "correctAnswerIndex": 0
+    },
+    {
+      "id": "q2 image",
+      "scoreValue": 10,
+      "instruction": "Silahkan tekan suara dan pilihlah Hangeul yang sesuai",
+      "questionText": "Hanguel/kosakataImages/Bus",
+      "questionSound": "Hanguel/kosakataSounds/Modul3/bus.mp3",
+      "answerOptions": ["바다", "버스", "비서"],
+      "answerSounds": [],
+      "correctAnswerIndex": 1
+    },
+    {
+      "id": "q3 image",
+      "scoreValue": 10,
+      "instruction": "Silahkan tekan suara dan pilihlah Hangeul yang sesuai",
+      "questionText": "Hanguel/kosakataImages/Rainbow",
+      "questionSound": "Hanguel/kosakataSounds/Modul4/pelangi.mp3",
+      "answerOptions": ["무시로", "멋있다", "무지개"],
+      "answerSounds": [],
+      "correctAnswerIndex": 2
+    },
+    {
+      "id": "q4 image",
+      "scoreValue": 10,
+      "instruction": "Silahkan tekan suara dan pilihlah Hangeul yang sesuai",
+      "questionText": "Hanguel/kosakataImages/Kaos",
+      "questionSound": "Hanguel/kosakataSounds/Modul5/kaos.mp3",
+      "answerOptions": ["티머니", "티셔츠", "키다리"],
+      "answerSounds": [],
+      "correctAnswerIndex": 1
+    },
+    {
+      "id": "q5 image",
+      "scoreValue": 10,
+      "instruction": "Silahkan tekan suara dan pilihlah Hangeul yang sesuai",
+      "questionText": "Hanguel/kosakataImages/Belalang",
+      "questionSound": "Hanguel/kosakataSounds/Modul5/belalang.mp3",
+      "answerOptions": ["메뚜기", "개나리", "까나리"],
+      "answerSounds": [],
+      "correctAnswerIndex": 0
+    },
+    {
+      "id": "q6 image",
+      "scoreValue": 10,
+      "instruction": "Silahkan tekan suara dan pilihlah Hangeul yang sesuai",
+      "questionText": "Hanguel/kosakataImages/Dapur",
+      "questionSound": "Hanguel/kosakataSounds/Modul6/dapur.mp3",
+      "answerOptions": ["수박", "부엌", "바닥"],
+      "answerSounds": [],
+      "correctAnswerIndex": 1
+    },{
+      "id": "q7 image",
+      "scoreValue": 10,
+      "instruction": "Silahkan tekan suara dan pilihlah Hangeul yang sesuai",
+      "questionText": "Hanguel/kosakataImages/Ladang",
+      "questionSound": "Hanguel/kosakataSounds/Modul6/ladang.mp3",
+      "answerOptions": ["밭", "솥", "밖"],
+      "answerSounds": [],
+      "correctAnswerIndex": 0
+    }
+  ],
+  "soundQuizzes": [
+   
+    {
+      "id": "q1 image",
+      "scoreValue": 15,
+      "audioClipPath": "Hanguel/kosakataSounds/Modul1and2/anak.mp3",
+      "imagePath": "Hanguel/kosakataImages/anak",
+      "expectedVoiceResponse": "아이"
+    },
+    {
+      "id": "q2 image",
+      "scoreValue": 15,
+      "audioClipPath": "Hanguel/kosakataSounds/Modul3/bus.mp3",
+      "imagePath": "Hanguel/kosakataImages/Bus",
+      "expectedVoiceResponse": "버스"
+    },
+    {
+      "id": "q3 image",
+      "scoreValue": 15,
+      "audioClipPath": "Hanguel/kosakataSounds/Modul4/pelangi.mp3",
+      "imagePath": "Hanguel/kosakataImages/Rainbow",
+      "expectedVoiceResponse": "무지개"
+    },
+    {
+      "id": "q4 image",
+      "scoreValue": 15,
+      "audioClipPath": "Hanguel/kosakataSounds/Modul5/kaos.mp3",
+      "imagePath": "Hanguel/kosakataImages/Kaos",
+      "expectedVoiceResponse": "티셔츠"
+    },
+    {
+      "id": "q5 image",
+      "scoreValue": 15,
+      "audioClipPath": "Hanguel/kosakataSounds/Modul5/belalang.mp3",
+      "imagePath": "Hanguel/kosakataImages/Belalang",
+      "expectedVoiceResponse": "메뚜기"
+    },
+    {
+      "id": "q6 image",
+      "scoreValue": 15,
+      "audioClipPath": "Hanguel/kosakataSounds/Modul6/dapur.mp3",
+      "imagePath": "Hanguel/kosakataImages/Dapur",
+      "expectedVoiceResponse": "부엌"
+    },
+    {
+      "id": "q7 image",
+      "scoreValue": 15,
+      "audioClipPath": "Hanguel/kosakataSounds/Modul6/ladang.mp3",
+      "imagePath": "Hanguel/kosakataImages/Ladang",
+      "expectedVoiceResponse": "밭"
+    }
+     
+  ]
+}
