@@ -10,9 +10,11 @@ public class DisplayInputData : MonoBehaviour
     [Header("Button States")]
     private bool wasYPressed = false;
     private bool wasXPressed = false;
-
-    private InputData _inputData;
-
+    public static DisplayInputData Instance { get; private set; }
+    public InputData _inputData;
+    bool wasGripPressed = false;
+    bool wasAPressed = false;
+    bool wasTriggerPressed = false;
     private void Start()
     {
         _inputData = GetComponent<InputData>();
@@ -58,6 +60,37 @@ public class DisplayInputData : MonoBehaviour
                 OnXButtonPressed();
             }
             wasXPressed = xPressed;
+        }
+
+        bool gripPressed;
+        if (_inputData._rightController.TryGetFeatureValue(CommonUsages.gripButton, out gripPressed))
+        {
+            if (gripPressed && !wasGripPressed)
+            {
+                ObjectController.Instance.RotateObject();
+            }
+            wasGripPressed = gripPressed;
+        }
+
+        bool triggerPressed;
+        if (_inputData._rightController.TryGetFeatureValue(CommonUsages.triggerButton, out triggerPressed))
+        {
+            if (triggerPressed && !wasTriggerPressed)
+            {
+                ObjectController.Instance.HandleInput();
+            }
+            wasTriggerPressed = triggerPressed;
+        }
+
+        bool aPressed;
+        if (_inputData._rightController.TryGetFeatureValue(CommonUsages.primaryButton, out aPressed))
+        {
+            if (aPressed && !wasAPressed)
+            {
+                ObjectController.Instance.onSelectPlacedItem(true);
+
+            }
+            wasAPressed = aPressed;
         }
 
         // KEYBOARD TESTING - Add this part

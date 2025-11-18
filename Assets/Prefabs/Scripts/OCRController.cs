@@ -20,14 +20,13 @@ public class OCRController : MonoBehaviour
     [SerializeField] private string screenshotPath = "Screenshots";
     [SerializeField] private int screenshotWidth = 1920;
     [SerializeField] private int screenshotHeight = 1080;
-    private string serverUrl = "https://172.172.221.16/ocr";
-    private KoreanWordSimilarityChecker koreanWordSimilarityChecker;
+    private string serverUrl = "https://ocr-service-vrpehtlpeq-uc.a.run.app/ocr";
+
 
     private RenderTexture renderTexture;
 
     private void Awake()
     {
-        koreanWordSimilarityChecker = gameObject.AddComponent<KoreanWordSimilarityChecker>();
 
     }
     public void SetupOCR()
@@ -98,7 +97,7 @@ public class OCRController : MonoBehaviour
             // Send request
             using (UnityWebRequest request = new UnityWebRequest(serverUrl, "POST"))
             {
-                request.certificateHandler = new BypassCertificateHandler();
+                // request.certificateHandler = new BypassCertificateHandler();
 
                 byte[] bodyRaw = Encoding.UTF8.GetBytes(jsonPayload);
                 request.uploadHandler = new UploadHandlerRaw(bodyRaw);
@@ -134,7 +133,7 @@ public class OCRController : MonoBehaviour
                                 Debug.Log($"Confidence level: {response.results.confidence}");
 
                                 string recognizedText = response.results.text.ToString().TrimStart();
-                                var (result, similarityScore) = koreanWordSimilarityChecker.IsRecognitionCorrect(correctAnswer: answer, recognizedText: recognizedText, threshold: threshold);
+                                var (similarityScore, result) = KoreanSimilarityAlgorithm.Evaluate(s1: answer, s2: recognizedText, threshold: threshold);
                                 return (result, $"OCR detected text: {response.results.text} " + $"Confidence level: {response.results.confidence}");
                             }
                         }
@@ -227,7 +226,7 @@ public class OCRController : MonoBehaviour
             // Continue with web request (same as above)...
             using (UnityWebRequest request = new UnityWebRequest(serverUrl, "POST"))
             {
-                request.certificateHandler = new BypassCertificateHandler();
+                // request.certificateHandler = new BypassCertificateHandler();
 
                 byte[] bodyRaw = Encoding.UTF8.GetBytes(jsonPayload);
                 request.uploadHandler = new UploadHandlerRaw(bodyRaw);
@@ -247,7 +246,7 @@ public class OCRController : MonoBehaviour
                     if (response.success && !string.IsNullOrEmpty(response.results.text))
                     {
                         string recognizedText = response.results.text.ToString().TrimStart();
-                        var (result, similarityScore) = koreanWordSimilarityChecker.IsRecognitionCorrect(correctAnswer: answer, recognizedText: recognizedText, threshold: threshold);
+                        var (similarityScore, result) = KoreanSimilarityAlgorithm.Evaluate(s1: answer, s2: recognizedText, threshold: threshold);
                         return (result, $"OCR detected text: {response.results.text} Confidence: {response.results.confidence}");
                     }
                     else
@@ -326,7 +325,7 @@ public class OCRController : MonoBehaviour
         // Send request
         using (UnityWebRequest request = new UnityWebRequest(serverUrl, "POST"))
         {
-            request.certificateHandler = new BypassCertificateHandler();
+            // request.certificateHandler = new BypassCertificateHandler();
 
             byte[] bodyRaw = Encoding.UTF8.GetBytes(jsonPayload);
             request.uploadHandler = new UploadHandlerRaw(bodyRaw);
@@ -435,11 +434,11 @@ public class OCRController : MonoBehaviour
 
 
 // Add this class to your project
-public class BypassCertificateHandler : CertificateHandler
-{
-    protected override bool ValidateCertificate(byte[] certificateData)
-    {
-        // Return true to accept the certificate
-        return true;
-    }
-}
+// public class BypassCertificateHandler : CertificateHandler
+// {
+//     protected override bool ValidateCertificate(byte[] certificateData)
+//     {
+//         // Return true to accept the certificate
+//         return true;
+//     }
+// }

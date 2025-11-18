@@ -69,6 +69,16 @@ namespace BitWave_Labs.AnimatedTextReveal
 
         }
 
+        public void OnPreviousAnimation()
+        {
+            StartCoroutine(PreviousCycleLines());
+        }
+
+        public void OnCustomIndexAnimation(int number)
+        {
+            StartCoroutine(CustomCycleLines(number));
+        }
+
 
 
 
@@ -89,6 +99,34 @@ namespace BitWave_Labs.AnimatedTextReveal
             if (currentIndexText < lines.Count - 1)
             {
                 currentIndexText += 1;
+                animatedTextReveal.TextMesh.text = lines[currentIndexText];
+                animatedTextReveal.SetAllCharactersAlpha(0);
+
+                // Fade in if enabled or required by combined mode
+                if (fadeMode is FadeMode.FadeIn or FadeMode.FadeInAndOut)
+                    yield return StartCoroutine(animatedTextReveal.FadeText(true));
+            }
+        }
+
+        private IEnumerator PreviousCycleLines()
+        {
+            if (currentIndexText < lines.Count - 1)
+            {
+                currentIndexText -= 1;
+                animatedTextReveal.TextMesh.text = lines[currentIndexText];
+                animatedTextReveal.SetAllCharactersAlpha(0);
+
+                // Fade in if enabled or required by combined mode
+                if (fadeMode is FadeMode.FadeIn or FadeMode.FadeInAndOut)
+                    yield return StartCoroutine(animatedTextReveal.FadeText(true));
+            }
+        }
+
+        private IEnumerator CustomCycleLines(int number)
+        {
+            if (currentIndexText < lines.Count - 1)
+            {
+                currentIndexText -= number;
                 animatedTextReveal.TextMesh.text = lines[currentIndexText];
                 animatedTextReveal.SetAllCharactersAlpha(0);
 

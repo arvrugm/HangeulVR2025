@@ -4,7 +4,7 @@
    {
       "hangulWord": "ㅊ",
       "soundPath": "Resources/Hanguel/HangeulDasarSounds/Modul5/ㅊ.mp3",
-      "imagePath": "Che",
+      "imagePath": "Hanguel/ImageLearningFundamental/che",
       "isLearned": false,
       "coinBonus": 5,
       "imageSize": {
@@ -25,7 +25,7 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
+          "drawDuration": 0.7,
           "drawDelay": 0,
           "isCircle": false,
           "circleData": null
@@ -33,7 +33,7 @@
      {
       "isCurve": true,
       "isCircle": false,
-      "drawDuration": 1.2,
+      "drawDuration": 0.8,
       "drawDelay": 0,
       "curveData": {
         "startPoint": {"x": 0.002, "y": 1.17, "z": 3.2},
@@ -47,7 +47,7 @@
      {
       "isCurve": true,
       "isCircle": false,
-      "drawDuration": 1.2,
+      "drawDuration": 0.8,
       "drawDelay": 0,
       "curveData": {
         "startPoint": {"x": 0.002, "y": 1.17, "z": 3.2},
@@ -63,7 +63,7 @@
     {
       "hangulWord": "ㅋ",
       "soundPath": "Resources/Hanguel/HangeulDasarSounds/Modul5/ㅋ.mp3",
-      "imagePath": "Khe",
+      "imagePath": "Hanguel/ImageLearningFundamental/khe",
       "isLearned": false,
       "coinBonus": 5,
       "imageSize": {
@@ -84,8 +84,8 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
-          "drawDelay": 0.3,
+          "drawDuration": 0.7,
+          "drawDelay": 0.15,
           "isCircle": false,
           "circleData": null
         },
@@ -102,7 +102,7 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
+          "drawDuration": 0.7,
           "drawDelay": 0,
           "isCircle": false,
           "circleData": null
@@ -110,7 +110,7 @@
          {
       "isCurve": true,
       "isCircle": false,
-      "drawDuration": 1.2,
+      "drawDuration": 0.8,
       "drawDelay": 0,
       "curveData": {
         "startPoint": {"x": -0.3, "y": 1, "z": 3.2},
@@ -126,7 +126,7 @@
     {
       "hangulWord": "ㅌ",
       "soundPath": "Resources/Hanguel/HangeulDasarSounds/Modul5/ㅌ.mp3",
-      "imagePath": "The",
+      "imagePath": "Hanguel/ImageLearningFundamental/the",
       "isLearned": false,
       "coinBonus": 5,
       "imageSize": {
@@ -140,7 +140,7 @@
         {"x": 0.25, "y": 1.2, "z": 3.2}
       ],
       "drawDuration": 0.8,
-      "drawDelay": 0.3,
+      "drawDelay": 0.15,
       "isCircle": false,
       "isCurve": false
     },
@@ -150,7 +150,7 @@
         {"x": -0.2, "y": 0.8, "z": 3.2}
       ],
       "drawDuration": 0.8,
-      "drawDelay": 0.3,
+      "drawDelay": 0.15,
       "isCircle": false,
       "isCurve": false
     },
@@ -170,7 +170,7 @@
         {"x": 0.25, "y": 1, "z": 3.2}
       ],
       "drawDuration": 0.8,
-      "drawDelay": 0.3,
+      "drawDelay": 0.15,
       "isCircle": false,
       "isCurve": false
     }
@@ -179,7 +179,7 @@
     {
       "hangulWord": "ㅍ",
       "soundPath": "Resources/Hanguel/HangeulDasarSounds/Modul5/ㅍ.mp3",
-      "imagePath": "Phe",
+      "imagePath": "Hanguel/ImageLearningFundamental/phe",
       "isLearned": false,
       "coinBonus": 5,
       "imageSize": {
@@ -200,8 +200,8 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
-          "drawDelay": 0.3,
+          "drawDuration": 0.7,
+          "drawDelay": 0.15,
           "isCircle": false,
           "circleData": null
         },
@@ -218,8 +218,8 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
-          "drawDelay": 0.3,
+          "drawDuration": 0.7,
+          "drawDelay": 0.15,
           "isCircle": false,
           "circleData": null
         },{
@@ -235,8 +235,8 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
-          "drawDelay": 0.3,
+          "drawDuration": 0.7,
+          "drawDelay": 0.15,
           "isCircle": false,
           "circleData": null
         },
@@ -253,8 +253,8 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
-          "drawDelay": 0.3,
+          "drawDuration": 0.7,
+          "drawDelay": 0.15,
           "isCircle": false,
           "circleData": null
         }
@@ -263,7 +263,7 @@
     {
       "hangulWord": "ㄲ",
       "soundPath": "Resources/Hanguel/HangeulDasarSounds/Modul5/ㄲ.mp3",
-      "imagePath": "ke",
+      "imagePath": "Hanguel/ImageLearningFundamental/ke",
       "isLearned": false,
       "coinBonus": 5,
       "imageSize": {
@@ -284,8 +284,8 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
-          "drawDelay": 0.3,
+          "drawDuration": 0.7,
+          "drawDelay": 0.15,
           "isCircle": false,
           "circleData": null
         },
@@ -302,7 +302,7 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
+          "drawDuration": 0.7,
           "drawDelay": 0,
           "isCircle": false,
           "circleData": null
@@ -320,8 +320,8 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
-          "drawDelay": 0.3,
+          "drawDuration": 0.7,
+          "drawDelay": 0.15,
           "isCircle": false,
           "circleData": null
         },
@@ -338,7 +338,7 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
+          "drawDuration": 0.7,
           "drawDelay": 0,
           "isCircle": false,
           "circleData": null
@@ -348,7 +348,7 @@
     {
       "hangulWord": "ㄸ",
       "soundPath": "Resources/Hanguel/HangeulDasarSounds/Modul5/ㄸ.mp3",
-      "imagePath": "te",
+      "imagePath": "Hanguel/ImageLearningFundamental/te",
       "isLearned": false,
       "coinBonus": 5,
       "imageSize": {
@@ -369,8 +369,8 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
-          "drawDelay": 0.3,
+          "drawDuration": 0.7,
+          "drawDelay": 0.15,
           "isCircle": false,
           "circleData": null
         },
@@ -387,15 +387,15 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
-          "drawDelay": 0.3,
+          "drawDuration": 0.7,
+          "drawDelay": 0.15,
           "isCircle": false,
           "circleData": null
         },
  {
       "isCurve": true,
       "isCircle": false,
-      "drawDuration": 1.2,
+      "drawDuration": 0.8,
       "drawDelay": 0,
       "curveData": {
         "startPoint": {"x": -0.24, "y": 0.98, "z": 3.2},
@@ -419,8 +419,8 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
-          "drawDelay": 0.3,
+          "drawDuration": 0.7,
+          "drawDelay": 0.15,
           "isCircle": false,
           "circleData": null
         },
@@ -437,8 +437,8 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
-          "drawDelay": 0.3,
+          "drawDuration": 0.7,
+          "drawDelay": 0.15,
           "isCircle": false,
           "circleData": null
         },
@@ -455,7 +455,7 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
+          "drawDuration": 0.7,
           "drawDelay": 0,
           "isCircle": false,
           "circleData": null
@@ -465,7 +465,7 @@
     {
     "hangulWord": "ㅃ",
     "soundPath": "Resources/Hanguel/HangeulDasarSounds/Modul5/ㅃ.mp3",
-    "imagePath": "pe",
+    "imagePath": "Hanguel/ImageLearningFundamental/pe",
     "isLearned": false,
     "coinBonus": 5,
     "imageSize": {
@@ -486,8 +486,8 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
-          "drawDelay": 0.3,
+          "drawDuration": 0.6,
+          "drawDelay": 0.15,
           "isCircle": false,
           "circleData": null
         },
@@ -504,8 +504,8 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
-          "drawDelay": 0.3,
+          "drawDuration": 0.6,
+          "drawDelay": 0.15,
           "isCircle": false,
           "circleData": null
         },
@@ -522,8 +522,8 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
-          "drawDelay": 0.3,
+          "drawDuration": 0.6,
+          "drawDelay": 0.15,
           "isCircle": false,
           "circleData": null
         },
@@ -540,8 +540,8 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
-          "drawDelay": 0.3,
+          "drawDuration": 0.6,
+          "drawDelay": 0.15,
           "isCircle": false,
           "circleData": null
         },
@@ -558,8 +558,8 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
-          "drawDelay": 0.3,
+          "drawDuration": 0.6,
+          "drawDelay": 0.15,
           "isCircle": false,
           "circleData": null
         },
@@ -576,8 +576,8 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
-          "drawDelay": 0.3,
+          "drawDuration": 0.6,
+          "drawDelay": 0.15,
           "isCircle": false,
           "circleData": null
         },
@@ -594,8 +594,8 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
-          "drawDelay": 0.3,
+          "drawDuration": 0.6,
+          "drawDelay": 0.15,
           "isCircle": false,
           "circleData": null
         },
@@ -612,8 +612,8 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
-          "drawDelay": 0.3,
+          "drawDuration": 0.6,
+          "drawDelay": 0.15,
           "isCircle": false,
           "circleData": null
         }
@@ -622,7 +622,7 @@
     {
     "hangulWord": "ㅆ",
     "soundPath": "Resources/Hanguel/HangeulDasarSounds/Modul5/ㅆ.mp3",
-    "imagePath": "sse",
+    "imagePath": "Hanguel/ImageLearningFundamental/sse",
     "isLearned": false,
     "coinBonus": 5,
     "imageSize": {
@@ -633,7 +633,7 @@
        {
       "isCurve": true,
       "isCircle": false,
-      "drawDuration": 1.2,
+      "drawDuration": 0.8,
       "drawDelay": 0,
       "curveData": {
         "startPoint": {"x": -0.21, "y": 1.17, "z": 3.2},
@@ -647,7 +647,7 @@
      {
       "isCurve": true,
       "isCircle": false,
-      "drawDuration": 1.2,
+      "drawDuration": 0.8,
       "drawDelay": 0,
       "curveData": {
         "startPoint": {"x": -0.21, "y": 1.17, "z": 3.2},
@@ -661,7 +661,7 @@
        {
       "isCurve": true,
       "isCircle": false,
-      "drawDuration": 1.2,
+      "drawDuration": 0.8,
       "drawDelay": 0,
       "curveData": {
         "startPoint": {"x": 0.11, "y": 1.17, "z": 3.2},
@@ -675,7 +675,7 @@
      {
       "isCurve": true,
       "isCircle": false,
-      "drawDuration": 1.2,
+      "drawDuration": 0.8,
       "drawDelay": 0,
       "curveData": {
         "startPoint": {"x": 0.11, "y": 1.17, "z": 3.2},
@@ -691,7 +691,7 @@
   {
     "hangulWord": "ㅉ",
     "soundPath": "Resources/Hanguel/HangeulDasarSounds/Modul5/ㅉ.mp3",
-    "imagePath": "Ce",
+    "imagePath": "Hanguel/ImageLearningFundamental/ce",
     "isLearned": false,
     "coinBonus": 5,
     "imageSize": {
@@ -712,15 +712,15 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
-          "drawDelay": 0.3,
+          "drawDuration": 0.7,
+          "drawDelay": 0.15,
           "isCircle": false,
           "circleData": null
         },
    {
       "isCurve": true,
       "isCircle": false,
-      "drawDuration": 1.2,
+      "drawDuration": 0.8,
       "drawDelay": 0,
       "curveData": {
         "startPoint": {"x": -0.21, "y": 1.17, "z": 3.2},
@@ -734,7 +734,7 @@
      {
       "isCurve": true,
       "isCircle": false,
-      "drawDuration": 1.2,
+      "drawDuration": 0.8,
       "drawDelay": 0,
       "curveData": {
         "startPoint": {"x": -0.21, "y": 1.17, "z": 3.2},
@@ -758,15 +758,15 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
-          "drawDelay": 0.3,
+          "drawDuration": 0.7,
+          "drawDelay": 0.15,
           "isCircle": false,
           "circleData": null
         },
        {
       "isCurve": true,
       "isCircle": false,
-      "drawDuration": 1.2,
+      "drawDuration": 0.8,
       "drawDelay": 0,
       "curveData": {
         "startPoint": {"x": 0.11, "y": 1.17, "z": 3.2},
@@ -780,7 +780,7 @@
      {
       "isCurve": true,
       "isCircle": false,
-      "drawDuration": 1.2,
+      "drawDuration": 0.8,
       "drawDelay": 0,
       "curveData": {
         "startPoint": {"x": 0.11, "y": 1.17, "z": 3.2},

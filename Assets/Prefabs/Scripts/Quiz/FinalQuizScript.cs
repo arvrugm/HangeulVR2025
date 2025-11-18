@@ -10,6 +10,7 @@ using UnityEngine.UI;
 using URandom = UnityEngine.Random;
 public class FinalQuizScript : MonoBehaviour
 {
+    [SerializeField] private SimpleBackgroundMusic simpleBackgroundMusic;
 
     [SerializeField] private RectTransform canvasRect;
 
@@ -532,6 +533,9 @@ public class FinalQuizScript : MonoBehaviour
             {
                 if (isRecordingVoice)
                 {
+                    simpleBackgroundMusic.PlayTwoSounds("BackgroundSounds/bird", "BackgroundSounds/wind");
+
+
                     backgroundModalButton.DOFade(0, .1f);
                     tmpTextButton.fontSize = 20;
                     ColorBlock buttonColorsLoading = buttonModal.colors;
@@ -601,6 +605,8 @@ public class FinalQuizScript : MonoBehaviour
                 }
                 else
                 {
+                    simpleBackgroundMusic.StopSound();
+
                     backgroundModalButton.DOFade(1, .1f);
                     tmpTextButton.text = "■";
                     tmpTextButton.fontSize = 32;

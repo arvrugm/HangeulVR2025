@@ -2,13 +2,18 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using DG.Tweening;
+using UnityEngine.UI;
+using TMPro;
 
 
 public class MenuModalScript : MonoBehaviour
 {
     // Start is called before the first frame update
-
     [SerializeField] private GameObject newGameGameobject;
+    [SerializeField] private GameObject alertExitCanvasGameOject;
+    private CanvasGroup canvasGroupAlertModal;
+    private RectTransform rectTransformAlertModal;
+
     private NewGameScript newGameScript;
     private GameObject newGameButton;
     private CanvasGroup newGameButtonCanvasGroup;
@@ -54,14 +59,52 @@ public class MenuModalScript : MonoBehaviour
         newGameScript.OnCloseModal += HandleOnCloseSubModal;
         newGameScript.Setup();
 
+
         loadGameScript = loadGameGameobject.GetComponent<LoadGameScript>();
         loadGameScript.OnCloseModal += HandleOnCloseSubModal;
         loadGameScript.Setup();
 
 
+
+    }
+
+    void Start()
+    {
+
+
+    }
+
+    private void SetupAlertExitGame()
+    {
+        canvasGroupAlertModal = alertExitCanvasGameOject.GetComponent<CanvasGroup>();
+        rectTransformAlertModal = alertExitCanvasGameOject.GetComponent<RectTransform>();
+        alertExitCanvasGameOject.transform.Find("Background/OkButtonExit").GetComponent<Button>().onClick.AddListener(() =>
+        {
+            Application.Quit();
+
+        });
+        alertExitCanvasGameOject.transform.Find("Background/CancelButtonExit").GetComponent<Button>().onClick.AddListener(() =>
+        {
+            HandleOnCloseSubModal();
+            OnCloseAlertExitModal();
+        });
     }
 
 
+    private void ShowAlertExitModal()
+    {
+        canvasGroupAlertModal.alpha = 0;
+        rectTransformAlertModal.localScale = Vector3.zero;
+        alertExitCanvasGameOject.SetActive(true);
+        canvasGroupAlertModal.DOFade(1, 1).SetEase(Ease.OutQuint);
+        rectTransformAlertModal.DOScale(new Vector3(0.0147F, 0.0147F, 0.0147F), 1f).SetEase(Ease.OutQuint);
+    }
+
+    private void OnCloseAlertExitModal()
+    {
+        canvasGroupAlertModal.DOFade(0, 1).SetEase(Ease.OutQuint);
+        rectTransformAlertModal.DOScale(Vector3.zero, 1).SetEase(Ease.OutQuint);
+    }
 
 
     public void OnOKWelcomeModalPressed()
@@ -81,7 +124,7 @@ public class MenuModalScript : MonoBehaviour
         settingsButtonRectTransform.DOAnchorPos3D(new(-375, -13.1f, 0), 1f).SetEase(Ease.OutQuad).SetDelay(0.4f);
         settingsButtonCanvasGroup.DOFade(1, durationFadeButtons).SetEase(Ease.OutQuint).SetDelay(0.4f);
 
-        exitButtonRectTransform.DOAnchorPos3D(new(-375, -41.7f, 0), 1f).SetEase(Ease.OutQuad).SetDelay(0.6f);
+        exitButtonRectTransform.DOAnchorPos3D(new(-375, -16f, 0), 1f).SetEase(Ease.OutQuad).SetDelay(0.6f);
         exitButtonCanvasGroup.DOFade(1, durationFadeButtons).SetEase(Ease.OutQuint).SetDelay(0.6f);
 
     }
@@ -92,17 +135,21 @@ public class MenuModalScript : MonoBehaviour
         {
             case 0:
                 FadeOutAllButtons();
+                newGameScript.CheckGameData();
                 newGameScript.OnShowNewGameModal();
                 break;
             case 1:
                 FadeOutAllButtons();
+                loadGameScript.CheckGameData();
                 loadGameScript.OnShowLoadGameModal();
+
                 break;
             case 2:
                 FadeOutAllButtons();
                 break;
             case 3:
                 FadeOutAllButtons();
+                ShowAlertExitModal();
                 break;
             default:
                 break;

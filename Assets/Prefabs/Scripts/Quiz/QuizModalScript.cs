@@ -14,6 +14,8 @@ using UnityEngine.UI;
 public class QuizModalScript : MonoBehaviour
 {
     // Start is called before the first frame update
+    [SerializeField] private SimpleBackgroundMusic simpleBackgroundMusic;
+
     [SerializeField] private RectTransform canvasRect;
 
 
@@ -574,6 +576,8 @@ public class QuizModalScript : MonoBehaviour
             {
                 if (isRecordingVoice)
                 {
+                    simpleBackgroundMusic.PlayTwoSounds("BackgroundSounds/bird", "BackgroundSounds/wind");
+
                     backgroundModalButton.DOFade(0, .1f);
                     tmpTextButton.fontSize = 20;
                     ColorBlock buttonColorsLoading = buttonModal.colors;
@@ -643,6 +647,8 @@ public class QuizModalScript : MonoBehaviour
                 }
                 else
                 {
+                    simpleBackgroundMusic.StopSound();
+
                     backgroundModalButton.DOFade(1, .1f);
                     tmpTextButton.text = "■";
                     tmpTextButton.fontSize = 32;
@@ -653,6 +659,7 @@ public class QuizModalScript : MonoBehaviour
                     playSoundFromPath.Play("Hanguel/Sounds/recordSound");
                     isRecordingVoice = true;
                     // voiceQuestionRecognition.OnStartRecord();
+
                     await voiceRecorderKoreanSpeech.OnRecordButtonClick(keyAnswer: answerSoundHanguel, threshold: 0.8f);
 
                 }
@@ -752,7 +759,8 @@ public class QuizModalScript : MonoBehaviour
                     // Add small delay to ensure UI updates are visible
                     await Task.Yield();
 
-                    var (result, errorMessage) = await ocrController.SendDataToServer(answer: answerImageHanguel, threshold: 0.65f);
+                    var (result, errorMessage) = await ocrController.SendDataToServer(answer: answerImageHanguel, threshold: 0.8f);
+                    errorOCRMessage.text = errorMessage;
 
                     if (result == true)
                     {
@@ -860,7 +868,7 @@ public class QuizModalScript : MonoBehaviour
         coinText.text = totalCoins.ToString();
 
 
-        if (finalScore < 1)
+        if (finalScore < 70)
         {
             FailInformation.gameObject.SetActive(true);
 
@@ -877,6 +885,7 @@ public class QuizModalScript : MonoBehaviour
         else
         {
             ColorBlock buttonColorsFinish = buttonModal.colors;
+            GameManager.Instance.AddScore((int)finalScore);
             buttonColorsFinish.selectedColor = new Color(0.83137f, 0.4666f, 0.10588f);
             buttonColorsFinish.normalColor = new Color(0.83137f, 0.4666f, 0.10588f);
             buttonModal.colors = buttonColorsFinish;

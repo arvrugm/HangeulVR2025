@@ -40,6 +40,17 @@ public class InputKeyboardScript : MonoBehaviour
         NonNativeKeyboard.Instance.Close();
     }
 
+    public void ClearText()
+    {
+        inputField.text = "";
+    }
+
+    public void DeleteText()
+    {
+        string text = inputField.text.Remove(inputField.text.Length - 1);
+        inputField.text = text;
+    }
+
 
 
 }

@@ -51,6 +51,12 @@ public class SimpleBackgroundMusic : MonoBehaviour
         Debug.Log($"{debugName} - IsPlaying: {audioSource.isPlaying}");
     }
 
+    public void StopSound()
+    {
+        StopFirstAudio();
+        StopSecondAudio();
+    }
+
     public void StopFirstAudio()
     {
         if (audioSource1 != null)

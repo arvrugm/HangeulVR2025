@@ -73,3 +73,14 @@ crashlytics-build.properties
 # Temporary auto-generated Android Assets
 /[Aa]ssets/[Ss]treamingAssets/aa.meta
 /[Aa]ssets/[Ss]treamingAssets/aa/*
+
+
+# Ignoring Huge Assets
+SajeongjeonComplex/
+StonePagoda/
+Baelyeomgaog/
+propsv2/
+Handpainted_Grass_and_Ground_Textures/
+Assets/Prefabs/UI/
+Assets/Prefabs/Textures/
+Assets/Untitled.glb

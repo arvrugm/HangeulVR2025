@@ -6,7 +6,7 @@
       "soundPath": "Hanguel/kosakataSounds/Modul6/semangka.mp3",
       "imagePath": "Hanguel/kosakataImages/Semangka",
       "isLearned": false,
-      "coinBonus": 5,
+      "coinBonus": 10,
       "imageSize": {
         "x": 256,
         "y": 256
@@ -15,7 +15,7 @@
            {
       "isCurve": true,
       "isCircle": false,
-      "drawDuration": 1.2,
+      "drawDuration": 0.8,
       "drawDelay": 0,
       "curveData": {
         "startPoint": {"x": -0.3, "y": 1.27, "z": 3.2},
@@ -29,7 +29,7 @@
      {
       "isCurve": true,
       "isCircle": false,
-      "drawDuration": 1.2,
+      "drawDuration": 0.8,
       "drawDelay": 0,
       "curveData": {
         "startPoint": {"x": -0.3, "y": 1.27, "z": 3.2},
@@ -54,8 +54,8 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
-          "drawDelay": 0.3,
+          "drawDuration": 0.7,
+          "drawDelay": 0.15,
           "isCircle": false,
           "circleData": null
         },
@@ -72,7 +72,7 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
+          "drawDuration": 0.7,
           "drawDelay": 0,
           "isCircle": false,
           "circleData": null
@@ -91,7 +91,7 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
+          "drawDuration": 0.7,
           "drawDelay": 0,
           "isCircle": false,
           "circleData": null
@@ -109,7 +109,7 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
+          "drawDuration": 0.7,
           "drawDelay": 0,
           "isCircle": false,
           "circleData": null
@@ -127,7 +127,7 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
+          "drawDuration": 0.7,
           "drawDelay": 0,
           "isCircle": false,
           "circleData": null
@@ -145,7 +145,7 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
+          "drawDuration": 0.7,
           "drawDelay": 0,
           "isCircle": false,
           "circleData": null
@@ -164,7 +164,7 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
+          "drawDuration": 0.7,
           "drawDelay": 0,
           "isCircle": false,
           "circleData": null
@@ -182,7 +182,7 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
+          "drawDuration": 0.7,
           "drawDelay": 0,
           "isCircle": false,
           "circleData": null
@@ -201,7 +201,7 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
+          "drawDuration": 0.7,
           "drawDelay": 0,
           "isCircle": false,
           "circleData": null
@@ -219,7 +219,7 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
+          "drawDuration": 0.7,
           "drawDelay": 0,
           "isCircle": false,
           "circleData": null
@@ -232,7 +232,7 @@
       "soundPath": "Hanguel/kosakataSounds/Modul6/dapur.mp3",
       "imagePath": "Hanguel/kosakataImages/Dapur",
       "isLearned": false,
-      "coinBonus": 5,
+      "coinBonus": 10,
       "imageSize": {
         "x": 256,
         "y": 256
@@ -251,8 +251,8 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
-          "drawDelay": 0.3,
+          "drawDuration": 0.7,
+          "drawDelay": 0.15,
           "isCircle": false,
           "circleData": null
         },
@@ -269,7 +269,7 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
+          "drawDuration": 0.7,
           "drawDelay": 0,
           "isCircle": false,
           "circleData": null
@@ -287,7 +287,7 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
+          "drawDuration": 0.7,
           "drawDelay": 0,
           "isCircle": false,
           "circleData": null
@@ -305,8 +305,8 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
-          "drawDelay": 0.3,
+          "drawDuration": 0.7,
+          "drawDelay": 0.15,
           "isCircle": false,
           "circleData": null
         },
@@ -323,7 +323,7 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
+          "drawDuration": 0.7,
           "drawDelay": 0,
           "isCircle": false,
           "circleData": null
@@ -341,16 +341,16 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
-          "drawDelay": 0.3,
+          "drawDuration": 0.7,
+          "drawDelay": 0.15,
           "isCircle": false,
           "circleData": null
         },
 
         {
         "points": null,
-        "drawDuration": 2,
-        "drawDelay": 0.3,
+        "drawDuration": 1,
+        "drawDelay": 0.15,
         "isCircle": true,
         "circleData": {
           "center": {
@@ -378,8 +378,8 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
-          "drawDelay": 0.3,
+          "drawDuration": 0.7,
+          "drawDelay": 0.15,
           "isCircle": false,
           "circleData": null
         },
@@ -397,8 +397,8 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
-          "drawDelay": 0.3,
+          "drawDuration": 0.7,
+          "drawDelay": 0.15,
           "isCircle": false,
           "circleData": null
         },
@@ -415,8 +415,8 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
-          "drawDelay": 0.3,
+          "drawDuration": 0.7,
+          "drawDelay": 0.15,
           "isCircle": false,
           "circleData": null
         },
@@ -433,7 +433,7 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
+          "drawDuration": 0.7,
           "drawDelay": 0,
           "isCircle": false,
           "circleData": null
@@ -441,7 +441,7 @@
          {
       "isCurve": true,
       "isCircle": false,
-      "drawDuration": 1.2,
+      "drawDuration": 0.8,
       "drawDelay": 0,
       "curveData": {
         "startPoint": {"x": 0.02, "y": 0.54, "z": 3.2},
@@ -460,7 +460,7 @@
       "soundPath": "Hanguel/kosakataSounds/Modul6/luar.mp3",
       "imagePath": "Hanguel/kosakataImages/Luar",
       "isLearned": false,
-      "coinBonus": 5,
+      "coinBonus": 10,
       "imageSize": {
         "x": 256,
         "y": 256
@@ -479,7 +479,7 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
+          "drawDuration": 0.7,
           "drawDelay": 0,
           "isCircle": false,
           "circleData": null
@@ -497,7 +497,7 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
+          "drawDuration": 0.7,
           "drawDelay": 0,
           "isCircle": false,
           "circleData": null
@@ -515,7 +515,7 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
+          "drawDuration": 0.7,
           "drawDelay": 0,
           "isCircle": false,
           "circleData": null
@@ -533,7 +533,7 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
+          "drawDuration": 0.7,
           "drawDelay": 0,
           "isCircle": false,
           "circleData": null
@@ -552,7 +552,7 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
+          "drawDuration": 0.7,
           "drawDelay": 0,
           "isCircle": false,
           "circleData": null
@@ -570,7 +570,7 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
+          "drawDuration": 0.7,
           "drawDelay": 0,
           "isCircle": false,
           "circleData": null
@@ -589,7 +589,7 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
+          "drawDuration": 0.7,
           "drawDelay": 0,
           "isCircle": false,
           "circleData": null
@@ -607,7 +607,7 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
+          "drawDuration": 0.7,
           "drawDelay": 0,
           "isCircle": false,
           "circleData": null
@@ -625,7 +625,7 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
+          "drawDuration": 0.7,
           "drawDelay": 0,
           "isCircle": false,
           "circleData": null
@@ -643,7 +643,7 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
+          "drawDuration": 0.7,
           "drawDelay": 0,
           "isCircle": false,
           "circleData": null
@@ -655,7 +655,7 @@
       "soundPath": "Hanguel/kosakataSounds/Modul6/mata.mp3",
       "imagePath": "Hanguel/kosakataImages/Mata",
       "isLearned": false,
-      "coinBonus": 5,
+      "coinBonus": 10,
       "imageSize": {
         "x": 256,
         "y": 256
@@ -674,8 +674,8 @@
             "z": 3.2
           }
         ],
-        "drawDuration": 1,
-        "drawDelay": 0.3,
+        "drawDuration": 0.7,
+        "drawDelay": 0.15,
         "isCircle": false,
         "circleData": null
       },
@@ -692,7 +692,7 @@
             "z": 3.2
           }
         ],
-        "drawDuration": 1,
+        "drawDuration": 0.7,
         "drawDelay": 0,
         "isCircle": false,
         "circleData": null
@@ -710,8 +710,8 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
-          "drawDelay": 0.3,
+          "drawDuration": 0.7,
+          "drawDelay": 0.15,
           "isCircle": false,
           "circleData": null
         },
@@ -728,8 +728,8 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
-          "drawDelay": 0.3,
+          "drawDuration": 0.7,
+          "drawDelay": 0.15,
           "isCircle": false,
           "circleData": null
         },
@@ -746,8 +746,8 @@
             "z": 3.2
           }
         ],
-        "drawDuration": 1,
-        "drawDelay": 0.3,
+        "drawDuration": 0.7,
+        "drawDelay": 0.15,
         "isCircle": false,
         "circleData": null
       },
@@ -764,7 +764,7 @@
             "z": 3.2
           }
         ],
-        "drawDuration": 1,
+        "drawDuration": 0.7,
         "drawDelay": 0,
         "isCircle": false,
         "circleData": null
@@ -776,7 +776,7 @@
       "soundPath": "Hanguel/kosakataSounds/Modul6/gunung.mp3",
       "imagePath": "Hanguel/kosakataImages/Gunung",
       "isLearned": false,
-      "coinBonus": 5,
+      "coinBonus": 10,
       "imageSize": {
         "x": 256,
         "y": 256
@@ -785,7 +785,7 @@
       {
       "isCurve": true,
       "isCircle": false,
-      "drawDuration": 1.2,
+      "drawDuration": 0.8,
       "drawDelay": 0,
       "curveData": {
         "startPoint": {"x": -0.2, "y": 1.2, "z": 3.2},
@@ -799,7 +799,7 @@
      {
       "isCurve": true,
       "isCircle": false,
-      "drawDuration": 1.2,
+      "drawDuration": 0.8,
       "drawDelay": 0,
       "curveData": {
         "startPoint": {"x": -0.2, "y": 1.2, "z": 3.2},
@@ -823,8 +823,8 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
-          "drawDelay": 0.3,
+          "drawDuration": 0.7,
+          "drawDelay": 0.15,
           "isCircle": false,
           "circleData": null
         },
@@ -841,8 +841,8 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
-          "drawDelay": 0.3,
+          "drawDuration": 0.7,
+          "drawDelay": 0.15,
           "isCircle": false,
           "circleData": null
         },
@@ -860,8 +860,8 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
-          "drawDelay": 0.3,
+          "drawDuration": 0.7,
+          "drawDelay": 0.15,
           "isCircle": false,
           "circleData": null
         },
@@ -890,7 +890,7 @@
       "soundPath": "Hanguel/kosakataSounds/Modul6/sendok.mp3",
       "imagePath": "Hanguel/kosakataImages/Sendok",
       "isLearned": false,
-      "coinBonus": 5,
+      "coinBonus": 10,
       "imageSize": {
         "x": 256,
         "y": 256
@@ -899,7 +899,7 @@
                {
       "isCurve": true,
       "isCircle": false,
-      "drawDuration": 1.2,
+      "drawDuration": 0.8,
       "drawDelay": 0,
       "curveData": {
         "startPoint": {"x": -0.8, "y": 1.27, "z": 3.2},
@@ -913,7 +913,7 @@
      {
       "isCurve": true,
       "isCircle": false,
-      "drawDuration": 1.2,
+      "drawDuration": 0.8,
       "drawDelay": 0,
       "curveData": {
         "startPoint": {"x": -0.8, "y": 1.27, "z": 3.2},
@@ -938,8 +938,8 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
-          "drawDelay": 0.3,
+          "drawDuration": 0.7,
+          "drawDelay": 0.15,
           "isCircle": false,
           "circleData": null
         },
@@ -956,8 +956,8 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
-          "drawDelay": 0.3,
+          "drawDuration": 0.7,
+          "drawDelay": 0.15,
           "isCircle": false,
           "circleData": null
         },  
@@ -974,8 +974,8 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
-          "drawDelay": 0.3,
+          "drawDuration": 0.7,
+          "drawDelay": 0.15,
           "isCircle": false,
           "circleData": null
         },
@@ -992,8 +992,8 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
-          "drawDelay": 0.3,
+          "drawDuration": 0.7,
+          "drawDelay": 0.15,
           "isCircle": false,
           "circleData": null
         },
@@ -1010,7 +1010,7 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
+          "drawDuration": 0.7,
           "drawDelay": 0,
           "isCircle": false,
           "circleData": null
@@ -1022,14 +1022,14 @@
         {"x": 0, "y": 1.17, "z": 3.2}
       ],
       "drawDuration": 0.8,
-      "drawDelay": 0.3,
+      "drawDelay": 0.15,
       "isCircle": false,
       "isCurve": false
     },
     {
       "isCurve": true,
       "isCircle": false,
-      "drawDuration": 1.2,
+      "drawDuration": 0.8,
       "drawDelay": 0,
       "curveData": {
         "startPoint": {"x": 0, "y": 1.17, "z": 3.2},
@@ -1045,7 +1045,7 @@
         {"x": 0.17, "y": 1.25, "z": 3.2},
         {"x": 0.17, "y": 0.55, "z": 3.2}
       ],
-      "drawDuration": 1,
+      "drawDuration": 0.7,
       "drawDelay": 0,
       "isCircle": false,
       "isCurve": false
@@ -1055,7 +1055,7 @@
         {"x": 0.17, "y": 0.9, "z": 3.2},
         {"x": 0.29, "y": 0.9, "z": 3.2}
       ],
-      "drawDuration": 1,
+      "drawDuration": 0.7,
       "drawDelay": 0,
       "isCircle": false,
       "isCurve": false
@@ -1067,7 +1067,7 @@
         {"x": 0.8, "y": 1.22, "z": 3.2}
       ],
       "drawDuration": 0.8,
-      "drawDelay": 0.3,
+      "drawDelay": 0.15,
       "isCircle": false,
       "isCurve": false
     },
@@ -1087,7 +1087,7 @@
         {"x": 0.8, "y": 1.05, "z": 3.2}
       ],
       "drawDuration": 0.8,
-      "drawDelay": 0.3,
+      "drawDelay": 0.15,
       "isCircle": false,
       "isCurve": false
     },
@@ -1097,14 +1097,14 @@
         {"x": 0.48, "y": 0.89, "z": 3.2}
       ],
       "drawDuration": 0.8,
-      "drawDelay": 0.3,
+      "drawDelay": 0.15,
       "isCircle": false,
       "isCurve": false
     },
     {
       "isCurve": true,
       "isCircle": false,
-      "drawDuration": 1.2,
+      "drawDuration": 0.8,
       "drawDelay": 0,
       "curveData": {
         "startPoint": {"x": 0.48, "y": 0.88, "z": 3.2},
@@ -1129,7 +1129,7 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
+          "drawDuration": 0.7,
           "drawDelay": 0,
           "isCircle": false,
           "circleData": null
@@ -1147,7 +1147,7 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
+          "drawDuration": 0.7,
           "drawDelay": 0,
           "isCircle": false,
           "circleData": null
@@ -1166,7 +1166,7 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
+          "drawDuration": 0.7,
           "drawDelay": 0,
           "isCircle": false,
           "circleData": null
@@ -1184,7 +1184,7 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
+          "drawDuration": 0.7,
           "drawDelay": 0,
           "isCircle": false,
           "circleData": null
@@ -1196,7 +1196,7 @@
     "soundPath": "Hanguel/kosakataSounds/Modul6/baju.mp3",
     "imagePath": "Hanguel/kosakataImages/Baju",
     "isLearned": false,
-    "coinBonus": 5,
+    "coinBonus": 10,
     "imageSize": {
       "x": 256,
       "y": 256
@@ -1204,8 +1204,8 @@
     "strokes": [
        {
         "points": null,
-        "drawDuration": 2,
-        "drawDelay": 0.3,
+        "drawDuration": 1,
+        "drawDelay": 0.15,
         "isCircle": true,
         "circleData": {
           "center": {
@@ -1233,8 +1233,8 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
-          "drawDelay": 0.3,
+          "drawDuration": 0.7,
+          "drawDelay": 0.15,
           "isCircle": false,
           "circleData": null
         },
@@ -1251,7 +1251,7 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
+          "drawDuration": 0.7,
           "drawDelay": 0,
           "isCircle": false,
           "circleData": null
@@ -1259,7 +1259,7 @@
         {
       "isCurve": true,
       "isCircle": false,
-      "drawDuration": 1.2,
+      "drawDuration": 0.8,
       "drawDelay": 0,
       "curveData": {
         "startPoint": {"x": 0, "y": 0.79, "z": 3.2},
@@ -1273,7 +1273,7 @@
      {
       "isCurve": true,
       "isCircle": false,
-      "drawDuration": 1.2,
+      "drawDuration": 0.8,
       "drawDelay": 0,
       "curveData": {
         "startPoint": {"x": 0, "y": 0.79, "z": 3.2},
@@ -1291,7 +1291,7 @@
     "soundPath": "Hanguel/kosakataSounds/Modul6/ada.mp3",
     "imagePath": "Hanguel/kosakataImages/Ada",
     "isLearned": false,
-    "coinBonus": 5,
+    "coinBonus": 10,
     "imageSize": {
       "x": 256,
       "y": 256
@@ -1299,8 +1299,8 @@
     "strokes": [
         {
         "points": null,
-        "drawDuration": 2,
-        "drawDelay": 0.3,
+        "drawDuration": 0.7,
+        "drawDelay": 0.15,
         "isCircle": true,
         "circleData": {
           "center": {
@@ -1328,16 +1328,16 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
-          "drawDelay": 0.3,
+          "drawDuration": 0.7,
+          "drawDelay": 0.15,
           "isCircle": false,
           "circleData": null
         },
 {
       "isCurve": true,
       "isCircle": false,
-      "drawDuration": 1.2,
-      "drawDelay": 0.3,
+      "drawDuration": 0.8,
+      "drawDelay": 0.15,
       "curveData": {
         "startPoint": {"x": -0.45, "y": 0.71, "z": 3.2},
         "controlPoint1": {"x": -0.45, "y": 0.7, "z": 3.2},
@@ -1350,7 +1350,7 @@
      {
       "isCurve": true,
       "isCircle": false,
-      "drawDuration": 1.2,
+      "drawDuration": 0.8,
       "drawDelay": 0,
       "curveData": {
         "startPoint": {"x": -0.45, "y": 0.71, "z": 3.2},
@@ -1364,7 +1364,7 @@
     {
       "isCurve": true,
       "isCircle": false,
-      "drawDuration": 1.2,
+      "drawDuration": 0.8,
       "drawDelay": 0,
       "curveData": {
         "startPoint": {"x": -0.15, "y": 0.71, "z": 3.2},
@@ -1378,7 +1378,7 @@
      {
       "isCurve": true,
       "isCircle": false,
-      "drawDuration": 1.2,
+      "drawDuration": 0.8,
       "drawDelay": 0,
       "curveData": {
         "startPoint": {"x": -0.15, "y": 0.71, "z": 3.2},
@@ -1399,7 +1399,7 @@
         {"x": 0.43, "y": 1.2, "z": 3.2}
       ],
       "drawDuration": 0.8,
-      "drawDelay": 0.3,
+      "drawDelay": 0.15,
       "isCircle": false,
       "isCurve": false
     },
@@ -1409,14 +1409,14 @@
         {"x": 0.15, "y": 0.7, "z": 3.2}
       ],
       "drawDuration": 0.8,
-      "drawDelay": 0.3,
+      "drawDelay": 0.15,
       "isCircle": false,
       "isCurve": false
     },
     {
       "isCurve": true,
       "isCircle": false,
-      "drawDuration": 1.2,
+      "drawDuration": 0.8,
       "drawDelay": 0,
       "curveData": {
         "startPoint": {"x": 0.15, "y": 0.7, "z": 3.2},
@@ -1440,8 +1440,8 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
-          "drawDelay": 0.3,
+          "drawDuration": 0.7,
+          "drawDelay": 0.15,
           "isCircle": false,
           "circleData": null
         },
@@ -1458,7 +1458,7 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
+          "drawDuration": 0.7,
           "drawDelay": 0,
           "isCircle": false,
           "circleData": null
@@ -1470,7 +1470,7 @@
     "soundPath": "Hanguel/kosakataSounds/Modul6/siang.mp3",
     "imagePath": "Hanguel/kosakataImages/Siang",
     "isLearned": false,
-    "coinBonus": 5,
+    "coinBonus": 10,
     "imageSize": {
       "x": 256,
       "y": 256
@@ -1482,14 +1482,14 @@
         {"x": -0.3, "y": 0.9, "z": 3.2}
       ],
       "drawDuration": 0.8,
-      "drawDelay": 0.3,
+      "drawDelay": 0.15,
       "isCircle": false,
       "isCurve": false
     },
     {
       "isCurve": true,
       "isCircle": false,
-      "drawDuration": 1.2,
+      "drawDuration": 0.8,
       "drawDelay": 0,
       "curveData": {
         "startPoint": {"x": -0.3, "y": 0.9, "z": 3.2},
@@ -1513,8 +1513,8 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
-          "drawDelay": 0.3,
+          "drawDuration": 0.7,
+          "drawDelay": 0.15,
           "isCircle": false,
           "circleData": null
         },
@@ -1531,7 +1531,7 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
+          "drawDuration": 0.7,
           "drawDelay": 0,
           "isCircle": false,
           "circleData": null
@@ -1550,7 +1550,7 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
+          "drawDuration": 0.7,
           "drawDelay": 0,
           "isCircle": false,
           "circleData": null
@@ -1558,7 +1558,7 @@
   {
       "isCurve": true,
       "isCircle": false,
-      "drawDuration": 1.2,
+      "drawDuration": 0.8,
       "drawDelay": 0,
       "curveData": {
         "startPoint": {"x": -0.02, "y": 0.74, "z": 3.2},
@@ -1572,7 +1572,7 @@
      {
       "isCurve": true,
       "isCircle": false,
-      "drawDuration": 1.2,
+      "drawDuration": 0.8,
       "drawDelay": 0,
       "curveData": {
         "startPoint": {"x": -0.02, "y": 0.74, "z": 3.2},
@@ -1592,7 +1592,7 @@
     "soundPath": "Hanguel/kosakataSounds/Modul6/bunga.mp3",
     "imagePath": "Hanguel/kosakataImages/Bunga",
     "isLearned": false,
-    "coinBonus": 5,
+    "coinBonus": 10,
     "imageSize": {
       "x": 256,
       "y": 256
@@ -1612,7 +1612,7 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
+          "drawDuration": 0.7,
           "drawDelay": 0,
           "isCircle": false,
           "circleData": null
@@ -1620,7 +1620,7 @@
         {
       "isCurve": true,
       "isCircle": false,
-      "drawDuration": 1.2,
+      "drawDuration": 0.8,
       "drawDelay": 0,
       "curveData": {
         "startPoint": {"x": -0.08, "y": 1.25, "z": 3.2},
@@ -1644,7 +1644,7 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
+          "drawDuration": 0.7,
           "drawDelay": 0,
           "isCircle": false,
           "circleData": null
@@ -1652,7 +1652,7 @@
         {
       "isCurve": true,
       "isCircle": false,
-      "drawDuration": 1.2,
+      "drawDuration": 0.8,
       "drawDelay": 0,
       "curveData": {
         "startPoint": {"x": 0.2, "y": 1.25, "z": 3.2},
@@ -1680,8 +1680,8 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
-          "drawDelay": 0.3,
+          "drawDuration": 0.7,
+          "drawDelay": 0.15,
           "isCircle": false,
           "circleData": null
         },
@@ -1698,8 +1698,8 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
-          "drawDelay": 0.3,
+          "drawDuration": 0.7,
+          "drawDelay": 0.15,
           "isCircle": false,
           "circleData": null
         },
@@ -1717,15 +1717,15 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
-          "drawDelay": 0.3,
+          "drawDuration": 0.7,
+          "drawDelay": 0.15,
           "isCircle": false,
           "circleData": null
         },
   {
       "isCurve": true,
       "isCircle": false,
-      "drawDuration": 1.2,
+      "drawDuration": 0.8,
       "drawDelay": 0,
       "curveData": {
         "startPoint": {"x": 0, "y": 0.79, "z": 3.2},
@@ -1739,7 +1739,7 @@
      {
       "isCurve": true,
       "isCircle": false,
-      "drawDuration": 1.2,
+      "drawDuration": 0.8,
       "drawDelay": 0,
       "curveData": {
         "startPoint": {"x": 0, "y": 0.79, "z": 3.2},
@@ -1759,7 +1759,7 @@
     "soundPath": "Hanguel/kosakataSounds/Modul6/ladang.mp3",
     "imagePath": "Hanguel/kosakataImages/Ladang",
     "isLearned": false,
-    "coinBonus": 5,
+    "coinBonus": 10,
     "imageSize": {
       "x": 256,
       "y": 256
@@ -1778,7 +1778,7 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
+          "drawDuration": 0.7,
           "drawDelay": 0,
           "isCircle": false,
           "circleData": null
@@ -1796,7 +1796,7 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
+          "drawDuration": 0.7,
           "drawDelay": 0,
           "isCircle": false,
           "circleData": null
@@ -1814,7 +1814,7 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
+          "drawDuration": 0.7,
           "drawDelay": 0,
           "isCircle": false,
           "circleData": null
@@ -1832,7 +1832,7 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
+          "drawDuration": 0.7,
           "drawDelay": 0,
           "isCircle": false,
           "circleData": null
@@ -1851,7 +1851,7 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
+          "drawDuration": 0.7,
           "drawDelay": 0,
           "isCircle": false,
           "circleData": null
@@ -1869,7 +1869,7 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
+          "drawDuration": 0.7,
           "drawDelay": 0,
           "isCircle": false,
           "circleData": null
@@ -1881,7 +1881,7 @@
         {"x": 0.20, "y": 0.78, "z": 3.2}
       ],
       "drawDuration": 0.8,
-      "drawDelay": 0.3,
+      "drawDelay": 0.15,
       "isCircle": false,
       "isCurve": false
     },
@@ -1891,7 +1891,7 @@
         {"x": -0.22, "y": 0.48, "z": 3.2}
       ],
       "drawDuration": 0.8,
-      "drawDelay": 0.3,
+      "drawDelay": 0.15,
       "isCircle": false,
       "isCurve": false
     },
@@ -1911,7 +1911,7 @@
         {"x": 0.2, "y": 0.63, "z": 3.2}
       ],
       "drawDuration": 0.8,
-      "drawDelay": 0.3,
+      "drawDelay": 0.15,
       "isCircle": false,
       "isCurve": false
     }
@@ -1925,7 +1925,7 @@
     "soundPath": "Hanguel/kosakataSounds/Modul6/putih.mp3",
     "imagePath": "Hanguel/kosakataImages/Putih",
     "isLearned": false,
-    "coinBonus": 5,
+    "coinBonus": 10,
     "imageSize": {
       "x": 256,
       "y": 256
@@ -1944,8 +1944,8 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
-          "drawDelay": 0.3,
+          "drawDuration": 0.7,
+          "drawDelay": 0.15,
           "isCircle": false,
           "circleData": null
         },
@@ -1962,16 +1962,16 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
-          "drawDelay": 0.3,
+          "drawDuration": 0.7,
+          "drawDelay": 0.15,
           "isCircle": false,
           "circleData": null
         },
 
         {
         "points": null,
-        "drawDuration": 2,
-        "drawDelay": 0.3,
+        "drawDuration": 1,
+        "drawDelay": 0.15,
         "isCircle": true,
         "circleData": {
           "center": {
@@ -2000,8 +2000,8 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
-          "drawDelay": 0.3,
+          "drawDuration": 0.7,
+          "drawDelay": 0.15,
           "isCircle": false,
           "circleData": null
         },
@@ -2018,7 +2018,7 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
+          "drawDuration": 0.7,
           "drawDelay": 0,
           "isCircle": false,
           "circleData": null
@@ -2026,7 +2026,7 @@
             {
         "points": null,
         "drawDuration": 2,
-        "drawDelay": 0.3,
+        "drawDelay": 0.15,
         "isCircle": true,
         "circleData": {
           "center": {
@@ -2047,7 +2047,7 @@
         {"x": 0.2, "y": 0.9, "z": 3.2}
       ],
       "drawDuration": 0.8,
-      "drawDelay": 0.3,
+      "drawDelay": 0.15,
       "isCircle": false,
       "isCurve": false
     },
@@ -2057,7 +2057,7 @@
         {"x": 0.32, "y": 1.17, "z": 3.2}
       ],
       "drawDuration": 0.8,
-      "drawDelay": 0.3,
+      "drawDelay": 0.15,
       "isCircle": false,
       "isCurve": false
     },
@@ -2067,7 +2067,7 @@
         {"x": 0.32, "y": 1.03, "z": 3.2}
       ],
       "drawDuration": 0.8,
-      "drawDelay": 0.3,
+      "drawDelay": 0.15,
       "isCircle": false,
       "isCurve": false
     },
@@ -2084,8 +2084,8 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
-          "drawDelay": 0.3,
+          "drawDuration": 0.7,
+          "drawDelay": 0.15,
           "isCircle": false,
           "circleData": null
         },
@@ -2102,7 +2102,7 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
+          "drawDuration": 0.7,
           "drawDelay": 0,
           "isCircle": false,
           "circleData": null
@@ -2111,7 +2111,7 @@
         {
         "points": null,
         "drawDuration": 2,
-        "drawDelay": 0.3,
+        "drawDelay": 0.15,
         "isCircle": true,
         "circleData": {
           "center": {
@@ -2136,7 +2136,7 @@
         {"x": 0.78, "y": 1.2, "z": 3.2}
       ],
       "drawDuration": 0.8,
-      "drawDelay": 0.3,
+      "drawDelay": 0.15,
       "isCircle": false,
       "isCurve": false
     },
@@ -2146,14 +2146,14 @@
         {"x": 0.5, "y": 0.7, "z": 3.2}
       ],
       "drawDuration": 0.8,
-      "drawDelay": 0.3,
+      "drawDelay": 0.15,
       "isCircle": false,
       "isCurve": false
     },
     {
       "isCurve": true,
       "isCircle": false,
-      "drawDuration": 1.2,
+      "drawDuration": 0.8,
       "drawDelay": 0,
       "curveData": {
         "startPoint": {"x": 0.5, "y": 0.7, "z": 3.2},
@@ -2177,8 +2177,8 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
-          "drawDelay": 0.3,
+          "drawDuration": 0.7,
+          "drawDelay": 0.15,
           "isCircle": false,
           "circleData": null
         },
@@ -2195,7 +2195,7 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
+          "drawDuration": 0.7,
           "drawDelay": 0,
           "isCircle": false,
           "circleData": null
@@ -2208,7 +2208,7 @@
     "soundPath": "Hanguel/kosakataSounds/Modul6/bulan.mp3",
     "imagePath": "Hanguel/kosakataImages/Bulan",
     "isLearned": false,
-    "coinBonus": 5,
+    "coinBonus": 10,
     "imageSize": {
       "x": 256,
       "y": 256
@@ -2227,7 +2227,7 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
+          "drawDuration": 0.7,
           "drawDelay": 0,
           "isCircle": false,
           "circleData": null
@@ -2245,7 +2245,7 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
+          "drawDuration": 0.7,
           "drawDelay": 0,
           "isCircle": false,
           "circleData": null
@@ -2254,7 +2254,7 @@
          {
       "isCurve": true,
       "isCircle": false,
-      "drawDuration": 1.2,
+      "drawDuration": 0.8,
       "drawDelay": 0,
       "curveData": {
         "startPoint": {"x": -0.35, "y": 0.93, "z": 3.2},
@@ -2281,7 +2281,7 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
+          "drawDuration": 0.7,
           "drawDelay": 0,
           "isCircle": false,
           "circleData": null
@@ -2299,7 +2299,7 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
+          "drawDuration": 0.7,
           "drawDelay": 0,
           "isCircle": false,
           "circleData": null
@@ -2310,7 +2310,7 @@
         {"x": 0.20, "y": 0.78, "z": 3.2}
       ],
       "drawDuration": 0.8,
-      "drawDelay": 0.3,
+      "drawDelay": 0.15,
       "isCircle": false,
       "isCurve": false
     },
@@ -2330,7 +2330,7 @@
         {"x": 0.2, "y": 0.63, "z": 3.2}
       ],
       "drawDuration": 0.8,
-      "drawDelay": 0.3,
+      "drawDelay": 0.15,
       "isCircle": false,
       "isCurve": false
     },
@@ -2341,7 +2341,7 @@
         {"x": -0.25, "y": 0.48, "z": 3.2}
       ],
       "drawDuration": 0.8,
-      "drawDelay": 0.3,
+      "drawDelay": 0.15,
       "isCircle": false,
       "isCurve": false
     },
@@ -2364,7 +2364,7 @@
     "soundPath": "Hanguel/kosakataSounds/Modul6/kuda.mp3",
     "imagePath": "Hanguel/kosakataImages/Kuda",
     "isLearned": false,
-    "coinBonus": 5,
+    "coinBonus": 10,
     "imageSize": {
       "x": 256,
       "y": 256
@@ -2383,7 +2383,7 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
+          "drawDuration": 0.7,
           "drawDelay": 0,
           "isCircle": false,
           "circleData": null
@@ -2401,7 +2401,7 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
+          "drawDuration": 0.7,
           "drawDelay": 0.3,
           "isCircle": false,
           "circleData": null
@@ -2420,7 +2420,7 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
+          "drawDuration": 0.7,
           "drawDelay": 0,
           "isCircle": false,
           "circleData": null
@@ -2439,8 +2439,8 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
-          "drawDelay": 0.3,
+          "drawDuration": 0.7,
+          "drawDelay": 0.15,
           "isCircle": false,
           "circleData": null
         },
@@ -2460,7 +2460,7 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
+          "drawDuration": 0.7,
           "drawDelay": 0,
           "isCircle": false,
           "circleData": null
@@ -2478,7 +2478,7 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
+          "drawDuration": 0.7,
           "drawDelay": 0,
           "isCircle": false,
           "circleData": null
@@ -2489,7 +2489,7 @@
         {"x": 0.20, "y": 0.78, "z": 3.2}
       ],
       "drawDuration": 0.8,
-      "drawDelay": 0.3,
+      "drawDelay": 0.15,
       "isCircle": false,
       "isCurve": false
     },
@@ -2509,7 +2509,7 @@
         {"x": 0.2, "y": 0.63, "z": 3.2}
       ],
       "drawDuration": 0.8,
-      "drawDelay": 0.3,
+      "drawDelay": 0.15,
       "isCircle": false,
       "isCurve": false
     },
@@ -2520,7 +2520,7 @@
         {"x": -0.25, "y": 0.48, "z": 3.2}
       ],
       "drawDuration": 0.8,
-      "drawDelay": 0.3,
+      "drawDelay": 0.15,
       "isCircle": false,
       "isCurve": false
     },
@@ -2543,7 +2543,7 @@
     "soundPath": "Hanguel/kosakataSounds/Modul6/tiga.mp3",
     "imagePath": "Hanguel/kosakataImages/Tiga",
     "isLearned": false,
-    "coinBonus": 5,
+    "coinBonus": 10,
     "imageSize": {
       "x": 256,
       "y": 256
@@ -2552,7 +2552,7 @@
      {
       "isCurve": true,
       "isCircle": false,
-      "drawDuration": 1.2,
+      "drawDuration": 0.8,
       "drawDelay": 0,
       "curveData": {
         "startPoint": {"x": -0.2, "y": 1.17, "z": 3.2},
@@ -2566,7 +2566,7 @@
      {
       "isCurve": true,
       "isCircle": false,
-      "drawDuration": 1.2,
+      "drawDuration": 0.8,
       "drawDelay": 0,
       "curveData": {
         "startPoint": {"x": -0.2, "y": 1.17, "z": 3.2},
@@ -2590,8 +2590,8 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
-          "drawDelay": 0.3,
+          "drawDuration": 0.7,
+          "drawDelay": 0.15,
           "isCircle": false,
           "circleData": null
         },
@@ -2608,8 +2608,8 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
-          "drawDelay": 0.3,
+          "drawDuration": 0.7,
+          "drawDelay": 0.15,
           "isCircle": false,
           "circleData": null
         },
@@ -2627,8 +2627,8 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
-          "drawDelay": 0.3,
+          "drawDuration": 0.7,
+          "drawDelay": 0.15,
           "isCircle": false,
           "circleData": null
         },
@@ -2645,8 +2645,8 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
-          "drawDelay": 0.3,
+          "drawDuration": 0.7,
+          "drawDelay": 0.15,
           "isCircle": false,
           "circleData": null
         },
@@ -2663,7 +2663,7 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
+          "drawDuration": 0.7,
           "drawDelay": 0,
           "isCircle": false,
           "circleData": null
@@ -2681,7 +2681,7 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
+          "drawDuration": 0.7,
           "drawDelay": 0,
           "isCircle": false,
           "circleData": null
@@ -2693,7 +2693,7 @@
     "soundPath": "Hanguel/kosakataSounds/Modul6/beruang.mp3",
     "imagePath": "Hanguel/kosakataImages/Beruang",
     "isLearned": false,
-    "coinBonus": 5,
+    "coinBonus": 10,
     "imageSize": {
       "x": 256,
       "y": 256
@@ -2705,14 +2705,14 @@
         {"x": 0.3, "y": 1.47, "z": 3.2}
       ],
       "drawDuration": 0.8,
-      "drawDelay": 0.3,
+      "drawDelay": 0.15,
       "isCircle": false,
       "isCurve": false
     },
     {
       "isCurve": true,
       "isCircle": false,
-      "drawDuration": 1.2,
+      "drawDuration": 0.8,
       "drawDelay": 0,
       "curveData": {
         "startPoint": {"x": 0.3, "y": 1.47, "z": 3.2},
@@ -2736,8 +2736,8 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
-          "drawDelay": 0.3,
+          "drawDuration": 0.7,
+          "drawDelay": 0.15,
           "isCircle": false,
           "circleData": null
         },
@@ -2754,7 +2754,7 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
+          "drawDuration": 0.7,
           "drawDelay": 0,
           "isCircle": false,
           "circleData": null
@@ -2772,8 +2772,8 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
-          "drawDelay": 0.3,
+          "drawDuration": 0.7,
+          "drawDelay": 0.15,
           "isCircle": false,
           "circleData": null
         },
@@ -2790,8 +2790,8 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
-          "drawDelay": 0.3,
+          "drawDuration": 0.7,
+          "drawDelay": 0.15,
           "isCircle": false,
           "circleData": null
         },
@@ -2808,7 +2808,7 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
+          "drawDuration": 0.7,
           "drawDelay": 0,
           "isCircle": false,
           "circleData": null
@@ -2826,7 +2826,7 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
+          "drawDuration": 0.7,
           "drawDelay": 0,
           "isCircle": false,
           "circleData": null
@@ -2838,7 +2838,7 @@
     "soundPath": "Hanguel/kosakataSounds/Modul6/nasi.mp3",
     "imagePath": "Hanguel/kosakataImages/Nasi",
     "isLearned": false,
-    "coinBonus": 5,
+    "coinBonus": 10,
     "imageSize": {
       "x": 256,
       "y": 256
@@ -2857,7 +2857,7 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
+          "drawDuration": 0.7,
           "drawDelay": 0,
           "isCircle": false,
           "circleData": null
@@ -2875,7 +2875,7 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
+          "drawDuration": 0.7,
           "drawDelay": 0,
           "isCircle": false,
           "circleData": null
@@ -2893,7 +2893,7 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
+          "drawDuration": 0.7,
           "drawDelay": 0,
           "isCircle": false,
           "circleData": null
@@ -2911,7 +2911,7 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
+          "drawDuration": 0.7,
           "drawDelay": 0,
           "isCircle": false,
           "circleData": null
@@ -2929,7 +2929,7 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
+          "drawDuration": 0.7,
           "drawDelay": 0,
           "isCircle": false,
           "circleData": null
@@ -2947,7 +2947,7 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
+          "drawDuration": 0.7,
           "drawDelay": 0,
           "isCircle": false,
           "circleData": null
@@ -2959,7 +2959,7 @@
         {"x": -0.24, "y": 0.48, "z": 3.2}
       ],
       "drawDuration": 0.8,
-      "drawDelay": 0.3,
+      "drawDelay": 0.15,
       "isCircle": false,
       "isCurve": false
     },
@@ -2969,7 +2969,7 @@
         {"x": 0.18, "y": 0.48, "z": 3.2}
       ],
       "drawDuration": 0.8,
-      "drawDelay": 0.3,
+      "drawDelay": 0.15,
       "isCircle": false,
       "isCurve": false
     },
@@ -2979,7 +2979,7 @@
         {"x": 0.18, "y": 0.645, "z": 3.2}
       ],
       "drawDuration": 0.8,
-      "drawDelay": 0.3,
+      "drawDelay": 0.15,
       "isCircle": false,
       "isCurve": false
     },
@@ -3003,7 +3003,7 @@
     "soundPath": "Hanguel/kosakataSounds/Modul6/daun.mp3",
     "imagePath": "Hanguel/kosakataImages/Daun",
     "isLearned": false,
-    "coinBonus": 5,
+    "coinBonus": 10,
     "imageSize": {
       "x": 256,
       "y": 256
@@ -3012,8 +3012,8 @@
          
       {
         "points": null,
-        "drawDuration": 2,
-        "drawDelay": 0.3,
+        "drawDuration": 1,
+        "drawDelay": 0.15,
         "isCircle": true,
         "circleData": {
           "center": {
@@ -3042,7 +3042,7 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
+          "drawDuration": 0.7,
           "drawDelay": 0,
           "isCircle": false,
           "circleData": null
@@ -3055,7 +3055,7 @@
         {"x": 0.18, "y": 0.78, "z": 3.2}
       ],
       "drawDuration": 0.8,
-      "drawDelay": 0.3,
+      "drawDelay": 0.15,
       "isCircle": false,
       "isCurve": false
     },
@@ -3065,7 +3065,7 @@
         {"x": -0.15, "y": 0.53, "z": 3.2}
       ],
       "drawDuration": 0.8,
-      "drawDelay": 0.3,
+      "drawDelay": 0.15,
       "isCircle": false,
       "isCurve": false
     },
@@ -3075,7 +3075,7 @@
         {"x": 0.05, "y": 0.53, "z": 3.2}
       ],
       "drawDuration": 0.8,
-      "drawDelay": 0.3,
+      "drawDelay": 0.15,
       "isCircle": false,
       "isCurve": false
     },
@@ -3086,7 +3086,7 @@
         {"x": 0.18, "y": 0.53, "z": 3.2}
       ],
       "drawDuration": 0.8,
-      "drawDelay": 0.3,
+      "drawDelay": 0.15,
       "isCircle": false,
       "isCurve": false
     }
@@ -3100,7 +3100,7 @@
     "soundPath": "Hanguel/kosakataSounds/Modul6/kamar.mp3",
     "imagePath": "Hanguel/kosakataImages/Kamar",
     "isLearned": false,
-    "coinBonus": 5,
+    "coinBonus": 10,
     "imageSize": {
       "x": 256,
       "y": 256
@@ -3120,7 +3120,7 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
+          "drawDuration": 0.7,
           "drawDelay": 0,
           "isCircle": false,
           "circleData": null
@@ -3138,7 +3138,7 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
+          "drawDuration": 0.7,
           "drawDelay": 0,
           "isCircle": false,
           "circleData": null
@@ -3156,7 +3156,7 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
+          "drawDuration": 0.7,
           "drawDelay": 0,
           "isCircle": false,
           "circleData": null
@@ -3174,7 +3174,7 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
+          "drawDuration": 0.7,
           "drawDelay": 0,
           "isCircle": false,
           "circleData": null
@@ -3192,7 +3192,7 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
+          "drawDuration": 0.7,
           "drawDelay": 0,
           "isCircle": false,
           "circleData": null
@@ -3210,7 +3210,7 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
+          "drawDuration": 0.7,
           "drawDelay": 0,
           "isCircle": false,
           "circleData": null
@@ -3218,8 +3218,8 @@
 
      {
         "points": null,
-        "drawDuration": 2,
-        "drawDelay": 0.3,
+        "drawDuration": 1,
+        "drawDelay": 0.15,
         "isCircle": true,
         "circleData": {
           "center": {
@@ -3244,7 +3244,7 @@
     "soundPath": "Hanguel/kosakataSounds/Modul6/bola.mp3",
     "imagePath": "Hanguel/kosakataImages/Bola",
     "isLearned": false,
-    "coinBonus": 5,
+    "coinBonus": 10,
     "imageSize": {
       "x": 256,
       "y": 256
@@ -3256,14 +3256,14 @@
         {"x": 0.25, "y": 1.47, "z": 3.2}
       ],
       "drawDuration": 0.8,
-      "drawDelay": 0.3,
+      "drawDelay": 0.15,
       "isCircle": false,
       "isCurve": false
     },
     {
       "isCurve": true,
       "isCircle": false,
-      "drawDuration": 1.2,
+      "drawDuration": 0.8,
       "drawDelay": 0,
       "curveData": {
         "startPoint": {"x": 0.25, "y": 1.47, "z": 3.2},
@@ -3287,8 +3287,8 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
-          "drawDelay": 0.3,
+          "drawDuration": 0.7,
+          "drawDelay": 0.15,
           "isCircle": false,
           "circleData": null
         },
@@ -3305,7 +3305,7 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
+          "drawDuration": 0.7,
           "drawDelay": 0,
           "isCircle": false,
           "circleData": null
@@ -3313,8 +3313,8 @@
 
         {
         "points": null,
-        "drawDuration": 2,
-        "drawDelay": 0.3,
+        "drawDuration": 1,
+        "drawDelay": 0.15,
         "isCircle": true,
         "circleData": {
           "center": {

@@ -1,5 +1,26 @@
 {
   "dependencies": {
+    "com.autodesk.fbx": {
+      "version": "4.2.1",
+      "depth": 1,
+      "source": "registry",
+      "dependencies": {},
+      "url": "https://packages.unity.com"
+    },
+    "com.cysharp.yetanotherhttphandler": {
+      "version": "https://github.com/Cysharp/YetAnotherHttpHandler.git?path=src/YetAnotherHttpHandler",
+      "depth": 0,
+      "source": "git",
+      "dependencies": {},
+      "hash": "f3b95f01f50d921daad4c0989513acef2c81b734"
+    },
+    "com.github-glitchenzo.nugetforunity": {
+      "version": "https://github.com/GlitchEnzo/NuGetForUnity.git?path=/src/NuGetForUnity",
+      "depth": 0,
+      "source": "git",
+      "dependencies": {},
+      "hash": "f789083c31250c83082da9b29be0c976152d699b"
+    },
     "com.qiaozhilei.easy-text-effects": {
       "version": "https://github.com/LeiQiaoZhi/Easy-Text-Effect.git",
       "depth": 0,
@@ -20,7 +41,7 @@
       "url": "https://packages.unity.com"
     },
     "com.unity.cloud.gltfast": {
-      "version": "6.12.1",
+      "version": "6.13.0",
       "depth": 0,
       "source": "registry",
       "dependencies": {
@@ -54,6 +75,16 @@
       "depth": 1,
       "source": "registry",
       "dependencies": {},
+      "url": "https://packages.unity.com"
+    },
+    "com.unity.formats.fbx": {
+      "version": "4.2.1",
+      "depth": 0,
+      "source": "registry",
+      "dependencies": {
+        "com.autodesk.fbx": "4.2.1",
+        "com.unity.timeline": "1.7.1"
+      },
       "url": "https://packages.unity.com"
     },
     "com.unity.ide.rider": {
@@ -270,6 +301,15 @@
       "source": "git",
       "dependencies": {},
       "hash": "529a628a915a97799e89e061af9cb7c71407124d"
+    },
+    "dev.onevr.vrworldtoolkit": {
+      "version": "https://github.com/oneVR/VRWorldToolkit.git",
+      "depth": 0,
+      "source": "git",
+      "dependencies": {
+        "com.unity.postprocessing": "3.1.1"
+      },
+      "hash": "e23419e026eb6ea6b9426de6eb64487e8f307826"
     },
     "com.unity.modules.ai": {
       "version": "1.0.0",

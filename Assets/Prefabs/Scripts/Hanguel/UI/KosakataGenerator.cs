@@ -4,10 +4,12 @@ using UnityEngine.UI;
 using TMPro;
 using DG.Tweening;
 using System;
+using Google.Api;
 
 public class KosakataGenerator : MonoBehaviour
 {
     [Header("Prefab Settings")]
+    [SerializeField] private SimpleBackgroundMusic simpleBackgroundMusic;
     public GameObject kosakataHangulPrefab; // Assign your prefab in inspector
     public Transform parentContainer; // Container to hold generated prefabs
 
@@ -29,8 +31,12 @@ public class KosakataGenerator : MonoBehaviour
     private int learnedCount = 0;
 
     private bool isRecordingNow = false;
-    private bool isFinishWrongAnimation = true;
+    private bool isFinishProcessingAll = true;
+    private bool isPlayingSound = false;
+    private bool isSendingData = false;
     private int? playingIndex = null;
+
+
 
     private AudioSource audioSource;
     private HangulDrawerWithGuidence hangulDrawerWithGuidenceClass;
@@ -210,16 +216,37 @@ public class KosakataGenerator : MonoBehaviour
 
     private async void OnHangulClicked(HangulData hangulData, CanvasGroup kosakataImageCanvasGroupParam, TextMeshProUGUI indoTextParam, TextMeshProUGUI recordingText, string indonesiaTranslationParam)
     {
-        if (!isRecordingNow && isFinishWrongAnimation)
+        Debug.Log(isPlayingSound + " " + isSendingData + " " + isFinishProcessingAll + " " + isRecordingNow);
+        if (isPlayingSound)
+        {
+            return;
+        }
+        if (isSendingData)
+        {
+            return;
+        }
+        if (!isFinishProcessingAll)
+        {
+            return;
+        }
+        if (!isRecordingNow)
         {
 
+            isPlayingSound = true;
             PlayHangulSound(hangulData.soundPath, onComplete: async () =>
             {
+                isPlayingSound = false;
+                simpleBackgroundMusic.StopSound();
                 // voiceQuestionRecognition.OnStartRecord();
-                await voiceRecorderKoreanSpeech.OnRecordButtonClick(keyAnswer: hangulData.hangulWord, threshold: 0.8f);
+                await voiceRecorderKoreanSpeech.OnRecordButtonClick(keyAnswer: hangulData.hangulWord, threshold: 0.7f);
                 PlaySoundHanguel.Instance.PlaySoundFromPath("Hanguel/Sounds/recordSound", audioSource);
                 isRecordingNow = true;
-                kosakataImageCanvasGroupParam.alpha = 0.35f;
+                if (!GameManager.Instance.currentUserGameData.IsCharacterLearned(hangulData.hangulWord))
+                {
+                    kosakataImageCanvasGroupParam.alpha = 0.35f;
+
+                }
+
                 recordingText.text = "■";
                 recordingText.color = Color.red;
                 recordingText.gameObject.SetActive(true);
@@ -228,10 +255,18 @@ public class KosakataGenerator : MonoBehaviour
         }
         else
         {
-            recordingText.gameObject.SetActive(false);
+            simpleBackgroundMusic.PlayTwoSounds("BackgroundSounds/bird", "BackgroundSounds/wind");
+
+            isSendingData = true;
+            recordingText.gameObject.SetActive(true);
+            recordingText.text = "O";
+            recordingText.color = Color.black; // Start transparent
             // bool isCorrectResult = await voiceQuestionRecognition.OnStopRecord(keyAnswer: hangulData.hangulWord, similarityThreshold: 0.75f);
-            var (isCorrectResult, similarityScore) = await voiceRecorderKoreanSpeech.OnRecordButtonClick(keyAnswer: hangulData.hangulWord, threshold: 0.8f);
+            var (isCorrectResult, similarityScore) = await voiceRecorderKoreanSpeech.OnRecordButtonClick(keyAnswer: hangulData.hangulWord, threshold: 0.7f);
             // isCorrectResult = false;
+            isSendingData = false;
+            isFinishProcessingAll = false;
+
             if (hanguelSpeechCounter[hangulData.hangulWord] == 2 && similarityScore > 0.4)
             {
                 isCorrectResult = true;
@@ -251,18 +286,29 @@ public class KosakataGenerator : MonoBehaviour
                 {
                     if (GameManager.Instance.currentUserGameData.IsCharacterLearned(hangulData.hangulWord))
                     {
-                        StartDrawing(hangulData, null, null, null, false);
+                        StartDrawing(hangulData, null, null, null, false, () =>
+                        {
+                            GameManager.Instance.AddScore(hangulData.coinBonus);
+                            isFinishProcessingAll = true;
+
+                        });
                     }
                     else
                     {
-                        StartDrawing(hangulData, kosakataImageCanvasGroupParam, indoTextParam, indonesiaTranslationParam, true);
+                        StartDrawing(hangulData, kosakataImageCanvasGroupParam, indoTextParam, indonesiaTranslationParam, true, () =>
+                        {
+                            GameManager.Instance.AddScore(hangulData.coinBonus);
+
+                            isFinishProcessingAll = true;
+
+                        });
                     }
                 });
 
             }
             else
             {
-                isFinishWrongAnimation = false;
+
                 IncrementWordUsage(hangulData.hangulWord, similarityScore);
                 recordingText.text = "x";
                 recordingText.color = new Color(0, 1, 0, 0); // Start transparent
@@ -270,13 +316,17 @@ public class KosakataGenerator : MonoBehaviour
                 recordingText.DOColor(Color.red, 1f);
                 recordingText.DOColor(new Color(0, 1, 0, 0), 0.5f).SetDelay(1.8f).OnComplete(() =>
                   {
-                      isFinishWrongAnimation = true;
+                      isFinishProcessingAll = true;
                       recordingText.gameObject.SetActive(false);
                   });
                 PlaySoundHanguel.Instance.PlaySoundFromPath("Hanguel/Sounds/wrongSound", audioSource);
                 playingIndex = null;
             }
-            kosakataImageCanvasGroupParam.alpha = 0.5f;
+            if (!GameManager.Instance.currentUserGameData.IsCharacterLearned(hangulData.hangulWord))
+            {
+                kosakataImageCanvasGroupParam.alpha = 0.5f;
+
+            }
             isRecordingNow = false;
 
 
@@ -285,7 +335,7 @@ public class KosakataGenerator : MonoBehaviour
 
 
     }
-    void StartDrawing(HangulData data, CanvasGroup kosakataImageCanvasGroupParam = null, TextMeshProUGUI indoTextParam = null, string indonesiaTranslationParam = null, bool isPlayedCollectPoint = true)
+    void StartDrawing(HangulData data, CanvasGroup kosakataImageCanvasGroupParam = null, TextMeshProUGUI indoTextParam = null, string indonesiaTranslationParam = null, bool isPlayedCollectPoint = true, System.Action onComplete = null)
     {
         hangulDrawerWithGuidenceClass.PlayHanguel(data.strokes, () =>
           {
@@ -299,11 +349,17 @@ public class KosakataGenerator : MonoBehaviour
                   {
                       checkAllHanguelsLearned?.Invoke(true);
                   }
-                  PlaySoundHanguel.Instance.PlaySoundFromPath("Resources/Hanguel/Sounds/collectCoinSound.wav", audioSource);
+                  PlaySoundHanguel.Instance.PlaySoundFromPath("Resources/Hanguel/Sounds/collectCoinSound.wav", audioSource, () =>
+                  {
+                      onComplete.Invoke();
+                  });
                   GameManager.Instance.CompleteLesson(data.hangulWord);
                   kosakataImageCanvasGroupParam.alpha = 1f;
                   indoTextParam.text = indonesiaTranslationParam;
+
               }
+              onComplete.Invoke();
+
               playingIndex = null;
 
           });

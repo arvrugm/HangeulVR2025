@@ -144,6 +144,8 @@ public class PersistentXRManager : MonoBehaviour
             {
                 Debug.Log("Reposition One");
                 Vector3 heightAdjustment = new Vector3(0, cameraOffset.localPosition.y, 0);
+                // Vector3 heightAdjustment = new Vector3(0, 0, 0);
+
                 xrOrigin.transform.SetPositionAndRotation(spawnPoint.position - heightAdjustment, spawnPoint.rotation);
             }
             else

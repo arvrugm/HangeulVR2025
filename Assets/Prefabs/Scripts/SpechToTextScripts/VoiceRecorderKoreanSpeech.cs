@@ -16,6 +16,7 @@ using System.Linq;
 public class OptimizedSpeechContext
 {
     public string[] phrases; // Hint words for better recognition
+    public float boost;
 }
 
 [System.Serializable]
@@ -76,7 +77,7 @@ public class VoiceRecorderKoreanSpeech : MonoBehaviour
     [Header("Korean Vocabulary Context")]
     [TextArea(5, 15)]
     private string koreanWordsModul123 = "아이,오이,아가,가구,구두,고기,나,나이,나라,다리,라디오,거리,나무,모자,다리미,바나나,버스,바지,사자,서류,시소,여자,휴지,주스"; // Comma-separated for easy editing
-    private string koreanWordsModul45 = "무지개,베개,얘기,시계,사과,화가,돼지,교회,더워요,스웨터,가위,가위,의자,티셔츠,카메라,토마토,아파트,포도,토끼,코끼리,메뚜기,뿌리,아빠,쓰레기,찌개";
+    private string koreanWordsModul45 = "무지개,베개,얘기,시계,사과,화가,돼지,교회,더워요,스웨터,가위,의자,티셔츠,카메라,토마토,아파트,포도,토끼,코끼리,메뚜기,뿌리,아빠,쓰레기,찌개";
 
     private string koreanWordsModul6 = "수박,부엌,밖,눈,산,숟가락,옷,있다,낮,꽃,밭,하얗다,달,말,삼,곰,밥,잎,방,공";
 
@@ -361,15 +362,16 @@ public class VoiceRecorderKoreanSpeech : MonoBehaviour
                             sampleRateHertz = sampleRate,
                             languageCode = "ko-KR",
                             enableAutomaticPunctuation = false,
-                            model = "command_and_search", // Best for single words
+                            model = "command_and_search",
                             useEnhanced = true,
-                            maxAlternatives = 1, // Speed optimization
-                            enableWordTimeOffsets = false, // Speed optimization
+                            maxAlternatives = 1,
+                            enableWordTimeOffsets = false,
                             speechContexts = new OptimizedSpeechContext[]
                             {
                                 new OptimizedSpeechContext
                                 {
-                                    phrases = koreanWords // Context hints for accuracy
+                                    phrases = koreanWords,
+                                    boost = 15.0f
                                 }
                             }
                         },
@@ -542,8 +544,8 @@ public class VoiceRecorderKoreanSpeech : MonoBehaviour
                 {
                     LogDebug($"🎯 Word #{wordIndex + 1} recognized: {result}");
                 }
-                var (answerBoolean, similarityScore) = koreanWordSimilarityChecker.IsRecognitionCorrect(correctAnswer: keyAnswer, recognizedText: finalResult, threshold: threshold);
-                return (answerBoolean, similarityScore);
+                var (similarityScore, answerBoolean) = KoreanSimilarityAlgorithm.Evaluate(s1: keyAnswer, s2: finalResult, threshold: threshold);
+                return (answerBoolean, (float)similarityScore);
             }
         }
         catch (Exception e)

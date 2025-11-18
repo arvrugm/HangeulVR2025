@@ -19,8 +19,8 @@
         {"x": -0.3, "y": 1.47, "z": 3.2},
         {"x": 0.3, "y": 1.47, "z": 3.2}
       ],
-      "drawDuration": 0.8,
-      "drawDelay": 0.3,
+      "drawDuration": 0.7,
+      "drawDelay": 0.15,
       "isCircle": false,
       "isCurve": false
     },
@@ -29,7 +29,7 @@
         {"x": 0.3, "y": 1.47, "z": 3.2},
         {"x": 0.3, "y": 1.22, "z": 3.2}
       ],
-      "drawDuration": 0.8,
+      "drawDuration": 0.7,
       "drawDelay": 0,
       "isCircle": false,
       "isCurve": false
@@ -61,8 +61,8 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
-          "drawDelay": 0.3,
+          "drawDuration": 0.7,
+          "drawDelay": 0.15,
           "isCircle": false,
           "circleData": null
         },
@@ -79,7 +79,7 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
+          "drawDuration": 0.7,
           "drawDelay": 0,
           "isCircle": false,
           "circleData": null
@@ -110,8 +110,8 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
-          "drawDelay": 0.3,
+          "drawDuration": 0.7,
+          "drawDelay": 0.15,
           "isCircle": false,
           "circleData": null
         },
@@ -128,8 +128,8 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
-          "drawDelay": 0.3,
+          "drawDuration": 0.7,
+          "drawDelay": 0.15,
           "isCircle": false,
           "circleData": null
         },
@@ -146,7 +146,7 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
+          "drawDuration": 0.7,
           "drawDelay": 0,
           "isCircle": false,
           "circleData": null
@@ -164,7 +164,7 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
+          "drawDuration": 0.7,
           "drawDelay": 0,
           "isCircle": false,
           "circleData": null
@@ -197,7 +197,7 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
+          "drawDuration": 0.7,
           "drawDelay": 0,
           "isCircle": false,
           "circleData": null
@@ -215,7 +215,7 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
+          "drawDuration": 0.7,
           "drawDelay": 0,
           "isCircle": false,
           "circleData": null
@@ -233,7 +233,7 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
+          "drawDuration": 0.7,
           "drawDelay": 0,
           "isCircle": false,
           "circleData": null
@@ -251,7 +251,7 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
+          "drawDuration": 0.7,
           "drawDelay": 0,
           "isCircle": false,
           "circleData": null
@@ -282,7 +282,7 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
+          "drawDuration": 0.7,
           "drawDelay": 0,
           "isCircle": false,
           "circleData": null
@@ -300,7 +300,7 @@
               "z": 3.2
             }
           ],
-          "drawDuration": 1,
+          "drawDuration": 0.7,
           "drawDelay": 0,
           "isCircle": false,
           "circleData": null
@@ -320,8 +320,8 @@
     "strokes": [
      {
         "points": null,
-        "drawDuration": 2,
-        "drawDelay": 0.3,
+        "drawDuration": 0.9,
+        "drawDelay": 0.15,
         "isCircle": true,
         "circleData": {
           "center": {

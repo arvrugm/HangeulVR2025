@@ -7,6 +7,7 @@ using UnityEngine;
 public class WelcomeModal : MonoBehaviour
 {
     // Start is called before the first frame update
+    [SerializeField] private TextMeshProUGUI halo;
     [SerializeField] private MenuModalScript menuModalScript;
 
     private CanvasGroup welcomeModalCanvasGroup;
@@ -23,6 +24,10 @@ public class WelcomeModal : MonoBehaviour
 
     void Start()
     {
+        LeftControllerModalSesi2Script.Instance.DebugAction = (text) =>
+                {
+                    halo.text = text;
+                };
 
     }
 

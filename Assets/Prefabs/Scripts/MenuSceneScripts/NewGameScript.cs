@@ -29,6 +29,32 @@ public class NewGameScript : MonoBehaviour
 
     private List<UserGameData> listUserGameData;
 
+    private bool isAcceptedToCloseInputNameModal = true;
+    private bool isAcceptedToOpenInputNameModal = true;
+
+    private bool isAcceptedToShowAlertModal = true;
+    private static readonly Dictionary<int, int> indexMap = new Dictionary<int, int>
+{
+    { 13, 6 },
+    { 12, 6 },
+    { 11, 6 },
+    { 10, 5 },
+    { 9, 5 },
+    { 8, 4 },
+    { 7, 4 },
+    { 6, 3 },
+    { 5, 3 }, // updated
+    { 4, 2 },
+    { 3, 2 },
+    { 2, 1 },
+    { 1, 1 }
+};
+
+    public static int GetMappedValue(int input)
+    {
+        return indexMap.TryGetValue(input, out var value) ? value : -1;
+    }
+
     public void Setup()
     {
         inputKeyboardScript = inputNameCanvasGameOject.GetComponentInChildren<InputKeyboardScript>();
@@ -102,7 +128,7 @@ public class NewGameScript : MonoBehaviour
                 //Set Data to UI
                 transform.Find($"Background/Slot{i + 1}/SavedGameDataText/Name").GetComponent<TextMeshProUGUI>().text = userGameData.playerName;
                 transform.Find($"Background/Slot{i + 1}/SavedGameDataText/Date").GetComponent<TextMeshProUGUI>().text = userGameData.completionDate;
-                transform.Find($"Background/Slot{i + 1}/SavedGameDataText/Stage").GetComponent<TextMeshProUGUI>().text = "Stage " + userGameData.level;
+                transform.Find($"Background/Slot{i + 1}/SavedGameDataText/Stage").GetComponent<TextMeshProUGUI>().text = "Stage " + GetMappedValue(userGameData.level);
                 transform.Find($"Background/Slot{i + 1}/SavedGameDataText/Point/Number").GetComponent<TextMeshProUGUI>().text = userGameData.score.ToString();
 
 
@@ -121,12 +147,20 @@ public class NewGameScript : MonoBehaviour
                 {
                     if (userGameData.hasData)
                     {
+                        if (!isAcceptedToShowAlertModal)
+                        {
+                            return;
+                        }
                         GameManager.Instance.currentSelectedSlotGame = optionIndex;
                         OnCloseNewGameModal(false);
                         OnShowAlertReplaceCurrentData();
                     }
                     else
                     {
+                        if (!isAcceptedToOpenInputNameModal)
+                        {
+                            return;
+                        }
                         GameManager.Instance.currentSelectedSlotGame = optionIndex;
                         OnCloseNewGameModal(false);
                         OnShowInputNameModal();
@@ -136,22 +170,62 @@ public class NewGameScript : MonoBehaviour
         }
     }
 
+    public void CheckGameData()
+    {
+        GameManager.Instance.ReinizializeData();
+        List<UserGameData> listUser = GameManager.Instance.listUserGameData;
+        for (int i = 0; i < listUser.Count; i++)
+        {
+
+
+
+
+            UserGameData userGameData = listUser[i];
+
+            if (userGameData.hasData)
+            {
+
+
+                //Set Data to UI
+                transform.Find($"Background/Slot{i + 1}/SavedGameDataText/Name").GetComponent<TextMeshProUGUI>().text = userGameData.playerName;
+                transform.Find($"Background/Slot{i + 1}/SavedGameDataText/Date").GetComponent<TextMeshProUGUI>().text = userGameData.completionDate;
+                transform.Find($"Background/Slot{i + 1}/SavedGameDataText/Stage").GetComponent<TextMeshProUGUI>().text = "Stage " + GetMappedValue(userGameData.level);
+                transform.Find($"Background/Slot{i + 1}/SavedGameDataText/Point/Number").GetComponent<TextMeshProUGUI>().text = userGameData.score.ToString();
+
+
+
+            }
+
+        }
+    }
+
 
     private void OnShowInputNameModal()
     {
+        isAcceptedToCloseInputNameModal = false;
         canvasGroupInputName.alpha = 0;
         rectTransformInputName.localScale = Vector3.zero;
         inputNameCanvasGameOject.SetActive(true);
         canvasGroupInputName.DOFade(1, 1).SetEase(Ease.OutQuint);
-        rectTransformInputName.DOScale(new Vector3(0.0147F, 0.0147F, 0.0147F), 1f).SetEase(Ease.OutQuint);
+        rectTransformInputName.DOScale(new Vector3(0.0147F, 0.0147F, 0.0147F), 1f).SetEase(Ease.OutQuint).OnComplete(() =>
+        {
+            isAcceptedToCloseInputNameModal = true;
+
+        });
     }
 
 
     public void OnCloseInputNameModal()
     {
+        if (!isAcceptedToCloseInputNameModal)
+        {
+            return;
+        }
+        isAcceptedToOpenInputNameModal = false;
         canvasGroupInputName.DOFade(0, 1).SetEase(Ease.OutQuint);
         rectTransformInputName.DOScale(Vector3.zero, 1).SetEase(Ease.OutQuint).OnComplete(() =>
         {
+            isAcceptedToOpenInputNameModal = true;
             inputNameCanvasGameOject.SetActive(false);
         });
         OnShowNewGameModal();
@@ -160,6 +234,7 @@ public class NewGameScript : MonoBehaviour
 
     private void OnShowAlertReplaceCurrentData()
     {
+
         canvasGroupAlertModal.alpha = 0;
         rectTransformAlertModal.localScale = Vector3.zero;
         alertCanvasGameOject.SetActive(true);
@@ -170,9 +245,12 @@ public class NewGameScript : MonoBehaviour
 
     private void OnCloseAlertReplaceCurrentData(bool isInvokeNewGameModal = true)
     {
+        isAcceptedToShowAlertModal = false;
         canvasGroupAlertModal.DOFade(0, 1).SetEase(Ease.OutQuint);
         rectTransformAlertModal.DOScale(Vector3.zero, 1).SetEase(Ease.OutQuint).OnComplete(() =>
         {
+            isAcceptedToShowAlertModal = true;
+
             alertCanvasGameOject.SetActive(false);
         });
         if (isInvokeNewGameModal) OnShowNewGameModal();
@@ -180,8 +258,10 @@ public class NewGameScript : MonoBehaviour
 
     private void CreateNewDataGame(string name)
     {
+
         GameManager.Instance.SaveUserGameData(name, 1, 0);
-        GameManager.Instance.SwitchSceneToPosition("HistoryHangulExplanationScene", "SpawnPoint");
+        GameManager.Instance.SwitchSceneToPosition("HomeBaseScene", "SpawnPoint");
+        LeftControllerModalSesi2Script.Instance.SetupCoinUser();
     }
 
 }

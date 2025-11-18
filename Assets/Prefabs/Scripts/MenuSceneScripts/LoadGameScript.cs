@@ -21,7 +21,27 @@ public class LoadGameScript : MonoBehaviour
     private List<UserGameData> listUserGameData;
 
     private readonly List<Button> listStage = new List<Button>();
+    private static readonly Dictionary<int, int> indexMap = new Dictionary<int, int>
+{
+    { 13, 6 },
+    { 12, 6 },
+    { 11, 6 },
+    { 10, 5 },
+    { 9, 5 },
+    { 8, 4 },
+    { 7, 4 },
+    { 6, 3 },
+    { 5, 3 }, // updated
+    { 4, 2 },
+    { 3, 2 },
+    { 2, 1 },
+    { 1, 1 }
+};
 
+    public static int GetMappedValue(int input)
+    {
+        return indexMap.TryGetValue(input, out var value) ? value : -1;
+    }
     public void Setup()
     {
 
@@ -85,7 +105,7 @@ public class LoadGameScript : MonoBehaviour
                 //Set Data to UI
                 transform.Find($"Background/Slot{i + 1}/SavedGameDataText/Name").GetComponent<TextMeshProUGUI>().text = userGameData.playerName;
                 transform.Find($"Background/Slot{i + 1}/SavedGameDataText/Date").GetComponent<TextMeshProUGUI>().text = userGameData.completionDate;
-                transform.Find($"Background/Slot{i + 1}/SavedGameDataText/Stage").GetComponent<TextMeshProUGUI>().text = "Stage " + userGameData.level;
+                transform.Find($"Background/Slot{i + 1}/SavedGameDataText/Stage").GetComponent<TextMeshProUGUI>().text = "Stage " + GetMappedValue(userGameData.level);
                 transform.Find($"Background/Slot{i + 1}/SavedGameDataText/Point/Number").GetComponent<TextMeshProUGUI>().text = userGameData.score.ToString();
 
 
@@ -116,6 +136,36 @@ public class LoadGameScript : MonoBehaviour
                 });
         }
     }
+    public void CheckGameData()
+    {
+        GameManager.Instance.ReinizializeData();
+        List<UserGameData> listUser = GameManager.Instance.listUserGameData;
+        for (int i = 0; i < listUser.Count; i++)
+        {
+
+
+
+
+            UserGameData userGameData = listUser[i];
+            if (userGameData.hasData)
+            {
+
+
+
+                //Set Data to UI
+                transform.Find($"Background/Slot{i + 1}/SavedGameDataText/Name").GetComponent<TextMeshProUGUI>().text = userGameData.playerName;
+                transform.Find($"Background/Slot{i + 1}/SavedGameDataText/Date").GetComponent<TextMeshProUGUI>().text = userGameData.completionDate;
+                transform.Find($"Background/Slot{i + 1}/SavedGameDataText/Stage").GetComponent<TextMeshProUGUI>().text = "Stage " + GetMappedValue(userGameData.level);
+                transform.Find($"Background/Slot{i + 1}/SavedGameDataText/Point/Number").GetComponent<TextMeshProUGUI>().text = userGameData.score.ToString();
+
+
+
+            }
+
+
+
+        }
+    }
 
 
 
@@ -124,31 +174,31 @@ public class LoadGameScript : MonoBehaviour
         LoadGameData(optionIndex);
 
         yield return new WaitForSeconds(0.00000000001f);
-
-        OnShowSelectionLoadGameModal();
+        GameManager.Instance.SwitchSceneToPosition("HomeBaseScene", "SpawnPoint");
+        // OnShowSelectionLoadGameModal();
     }
 
 
     private void LoadGameData(int index)
     {
         GameManager.Instance.LoadUserGameData(index);
-        float userLevel = GameManager.Instance.currentUserGameData.level;
-        for (int i = 0; i < listStage.Count; i++)
-        {
-            int currentIndex = i;
-            if (i < userLevel)
-            {
+        // float userLevel = GameManager.Instance.currentUserGameData.level;
+        // for (int i = 0; i < listStage.Count; i++)
+        // {
+        //     int currentIndex = i;
+        //     if (i < userLevel)
+        //     {
 
-                listStage[i].interactable = true;
-                listStage[i].onClick.AddListener(() => { SetLevelSelectionDataBasedOnUserData(currentIndex); });
-            }
-            else
-            {
-                listStage[i].interactable = false;
-            }
+        //         listStage[i].interactable = true;
+        //         listStage[i].onClick.AddListener(() => { SetLevelSelectionDataBasedOnUserData(currentIndex); });
+        //     }
+        //     else
+        //     {
+        //         listStage[i].interactable = false;
+        //     }
 
 
-        }
+        // }
     }
 
     private void OnShowSelectionLoadGameModal()
@@ -177,6 +227,7 @@ public class LoadGameScript : MonoBehaviour
 
     private void SetLevelSelectionDataBasedOnUserData(int index)
     {
+        LeftControllerModalSesi2Script.Instance.SetupCoinUser();
 
         switch (index)
         {
@@ -184,40 +235,40 @@ public class LoadGameScript : MonoBehaviour
                 GameManager.Instance.SwitchSceneToPosition("HistoryHangulExplanationScene", "SpawnPoint");
                 break;
             case 1:
-                GameManager.Instance.SwitchSceneToPosition("QuizScene", "SpawnPointQuiz");
+                GameManager.Instance.SwitchSceneToPosition("QuizScene", "SpawnPointQuiz", delayToFadeOut: 3);
                 break;
             case 2:
                 GameManager.Instance.SwitchSceneToPosition("RuangSesi2", "SpawnPoint");
                 break;
             case 3:
-                GameManager.Instance.SwitchSceneToPosition("QuizScene", "SpawnPointQuiz1");
+                GameManager.Instance.SwitchSceneToPosition("QuizScene", "SpawnPointQuiz1", delayToFadeOut: 3);
                 break;
             case 4:
                 GameManager.Instance.SwitchSceneToPosition("RuangSesi3", "SpawnPoint");
                 break;
             case 5:
-                GameManager.Instance.SwitchSceneToPosition("QuizScene", "SpawnPointQuiz2");
+                GameManager.Instance.SwitchSceneToPosition("QuizScene", "SpawnPointQuiz2", delayToFadeOut: 3);
                 break;
             case 6:
                 GameManager.Instance.SwitchSceneToPosition("RuangSesi4", "SpawnPoint");
                 break;
             case 7:
-                GameManager.Instance.SwitchSceneToPosition("QuizScene", "SpawnPointQuiz3");
+                GameManager.Instance.SwitchSceneToPosition("QuizScene", "SpawnPointQuiz3", delayToFadeOut: 3);
                 break;
             case 8:
                 GameManager.Instance.SwitchSceneToPosition("RuangSesi5", "SpawnPoint");
                 break;
             case 9:
-                GameManager.Instance.SwitchSceneToPosition("QuizScene", "SpawnPointQuiz4");
+                GameManager.Instance.SwitchSceneToPosition("QuizScene", "SpawnPointQuiz4", delayToFadeOut: 3);
                 break;
             case 10:
                 GameManager.Instance.SwitchSceneToPosition("RuangSesi6", "SpawnPoint");
                 break;
             case 11:
-                GameManager.Instance.SwitchSceneToPosition("QuizScene", "SpawnPointQuiz5");
+                GameManager.Instance.SwitchSceneToPosition("QuizScene", "SpawnPointQuiz5", delayToFadeOut: 3);
                 break;
             case 12:
-                GameManager.Instance.SwitchSceneToPosition("QuizScene", "SpawnPointQuiz6");
+                GameManager.Instance.SwitchSceneToPosition("QuizScene", "SpawnPointQuiz6", delayToFadeOut: 3);
                 break;
             default:
                 return;

@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using DG.Tweening;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -19,6 +20,8 @@ public class GameManager : MonoBehaviour
     public CanvasGroup fadeCanvasCanvasGroup;
 
     public Action<float> OnCoinEarned;
+
+
 
     public string currentSceneName = "";
 
@@ -85,7 +88,6 @@ public class GameManager : MonoBehaviour
 
 
 
-
     // Load a scene additively (keeps current scene loaded)
     public void LoadSceneAdditive(string sceneName)
     {
@@ -104,7 +106,25 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    private void SetMockGameManagerAndUserData()
+    {
 
+        // gameManager = gameObject.AddComponent<GameManager>();
+        Debug.Log("LIHAT 11");
+        Instance.currentSelectedSlotGame = 2;
+        List<string> secondGameData = new() { "ㅏ", "ㅓ", "ㅗ", "ㅜ", "ㅡ", "ㅣ", "ㅇ", "ㄱ", "ㄴ", "ㄷ", "ㄹ", "아", "어", "이", "오", "우", "으", "가", "거", "기", "고", "구", "그", "나", "너", "니", "노", "누", "느", "다", "더", "디", "도", "두", "드", "라", "러", "리", "로", "루", "르", "아이", "오이", "아가", "가구", "구두", "고기", "나", "나이", "나라", "다리", "라디오", "거리" };
+        List<string> thirdGameData = new() { "ㅑ", "ㅕ", "ㅛ", "ㅠ", "ㅁ", "ㅂ", "ㅅ", "ㅈ", "ㅎ", "먀", "며", "묘", "뮤", "뱌", "벼", "뵤", "뷰", "샤", "셔", "쇼", "슈", "쟈", "져", "죠", "쥬", "햐", "혀", "효", "휴", "나라", "가구", "나무", "모자", "다리미", "바나나", "버스", "바지", "사자", "서류", "시소", "여자", "휴지", "주스" };
+        List<string> fourthGameData = new() { "ㅐ", "ㅒ", "ㅔ", "ㅖ", "ㅘ", "ㅙ", "ㅚ", "ㅝ", "ㅞ", "ㅟ", "ㅢ", "무지개", "베개", "얘기", "시계", "사과", "화가", "돼지", "교회", "더워요", "스웨터", "가위", "의자" };
+        List<string> fiveGameData = new() { "ㅊ", "ㅋ", "ㅌ", "ㅍ", "ㄲ", "ㄸ", "ㅃ", "ㅆ", "ㅉ", "티셔츠", "카메라", "토마토", "아파트", "포도", "토끼", "코끼리", "메뚜기", "뿌리", "아빠", "쓰레기", "찌개 " };
+        List<string> sixGameData = new() { "ㅊ", "ㅋ", "ㅌ", "ㅍ", "ㄲ", "ㄸ", "ㅃ", "ㅆ", "ㅉ", "bang", "gom", "수박", "부엌", "밖", "눈", "산", "숟가락", "옷", "있다", "낮", "꽃", "밭", "하얗다", "달", "말", "삼", "곰", "밥", "잎", "방", "공" };
+        List<string> totalAll = new(secondGameData);
+        totalAll.AddRange(thirdGameData);
+        totalAll.AddRange(fourthGameData);
+        totalAll.AddRange(fiveGameData);
+        totalAll.AddRange(sixGameData);
+        Instance.SaveUserGameData("Master", 13, 0, new List<string> { }, true);
+        // gameManager.SaveUserGameData("test", 1, 0, new List<string> { "ㅑ", "ㅕ", "ㅛ", "ㅠ", "ㅁ", "ㅂ", "ㅅ", "ㅈ", "ㅎ" }, true);
+    }
 
     public void SwitchPosition(Transform transform, Action onComplete)
     {
@@ -126,9 +146,9 @@ public class GameManager : MonoBehaviour
 
     // Switch to a new scene (unloads current scene)
     // Modified SwitchScene method to include player positioning
-    public void SwitchSceneToPosition(string sceneName, string spawnPointName, bool withoutFadeIn = false)
+    public void SwitchSceneToPosition(string sceneName, string spawnPointName, bool withoutFadeIn = false, int delayToFadeOut = 2)
     {
-        currentSceneName = sceneName;
+        currentSceneName = GetDisplaySceneName(sceneName);
 
         if (!withoutFadeIn)
         {
@@ -141,7 +161,7 @@ public class GameManager : MonoBehaviour
                {
                    StartCoroutine(SwitchSceneToPositionAsync(sceneName, spawnPointName));
                });
-            fadeCanvasCanvasGroup.DOFade(0, 2).SetEase(Ease.OutQuint).SetDelay(2).OnComplete(() =>
+            fadeCanvasCanvasGroup.DOFade(0, 2).SetEase(Ease.OutQuint).SetDelay(delayToFadeOut).OnComplete(() =>
             {
 
                 fadeCanvasGameObject.SetActive(false);
@@ -290,16 +310,60 @@ public class GameManager : MonoBehaviour
         UserGameData data = new UserGameData();
         data.playerName = PlayerPrefs.GetString(prefix + "PlayerName", "");
         data.completionDate = PlayerPrefs.GetString(prefix + "CompletionDate", "");
-        data.level = PlayerPrefs.GetInt(prefix + "Level", 0);
+        data.level = PlayerPrefs.GetInt(prefix + "Level", 1);
         data.score = PlayerPrefs.GetInt(prefix + "Score", 0);
         data.hasData = true;
+
+        string placedObjectsJson = PlayerPrefs.GetString(prefix + "PlacedObjects", "");
+        if (!string.IsNullOrEmpty(placedObjectsJson))
+        {
+            var wrapper = JsonUtility.FromJson<Serializable<PlacedObjectData[]>>(placedObjectsJson);
+            data.placedObjects = wrapper.target;
+        }
+
+
+
+
+
+
         string learnedJson = PlayerPrefs.GetString(prefix + "LearnedCharacters", "");
         if (!string.IsNullOrEmpty(learnedJson))
         {
             var wrapper = JsonUtility.FromJson<Serializable<List<string>>>(learnedJson);
             data.learnedCharacters = wrapper.target;
         }
+
+        if (PlayerPrefs.HasKey(prefix + "PlacedObjects"))
+        {
+
+            string dataObjectCustomRoom = PlayerPrefs.GetString(prefix + "PlacedObjects", "");
+            PlacedObjectsWrapper dataObjectCustomRoomWrapper = JsonUtility.FromJson<PlacedObjectsWrapper>(dataObjectCustomRoom);
+            var dataresult = dataObjectCustomRoomWrapper.placedObjects;
+
+            if (dataresult != null)
+            {
+                Debug.Log(slot + " User result : " + dataresult.Count());
+            }
+            else
+            {
+                Debug.Log(slot + " User result : Null");
+            }
+
+        }
+        if (currentUserGameData.placedObjects != null)
+        {
+            Debug.Log(slot + " User PLACED %%%%%%%% : " + currentUserGameData.placedObjects.Count());
+        }
+        else
+        {
+            Debug.Log(slot + " User PLACED %%%%%%%% : NULL");
+        }
+
+
         currentUserGameData = data;
+
+
+
         return data;
     }
 
@@ -314,6 +378,14 @@ public class GameManager : MonoBehaviour
         PlayerPrefs.SetInt(prefix + "Level", data.level);
         PlayerPrefs.SetInt(prefix + "Score", data.score);
         PlayerPrefs.SetInt(prefix + "HasData", 1); // Mark slot as used
+        if (data.placedObjects != null)
+        {
+            string resultPlaced = JsonUtility.ToJson(new Serializable<PlacedObjectData[]>(data.placedObjects));
+            PlayerPrefs.SetString(prefix + "PlacedObjects", resultPlaced);
+        }
+
+
+
         string learnedJson = JsonUtility.ToJson(new Serializable<List<string>>(data.learnedCharacters));
         PlayerPrefs.SetString(prefix + "LearnedCharacters", learnedJson);
         currentUserGameData = data;
@@ -343,6 +415,25 @@ public class GameManager : MonoBehaviour
 
         }
 
+
+        // if (GetMockData() != null)
+        // {
+        //     string resultPlaced = JsonUtility.ToJson(new Serializable<PlacedObjectData[]>(GetMockData()));
+        //     PlayerPrefs.SetString(prefix + "PlacedObjects", resultPlaced);
+        //     if (resultPlaced != null)
+        //     {
+        //         Debug.Log("Placed Boy" + resultPlaced);
+        //         Debug.Log("Placed Boy" + learnedJson);
+
+        //     }
+        //     else
+        //     {
+        //         Debug.Log("No placed");
+        //     }
+        // }
+
+
+
         PlayerPrefs.SetString(prefix + "LearnedCharacters", learnedJson);
         currentUserGameData = data;
         PlayerPrefs.Save();
@@ -358,15 +449,38 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    public void UpdateScore(int newScore)
+    public void AddScore(int score)
     {
+
+        Debug.Log("Add Score 0000");
+
         if (currentUserGameData != null)
         {
-
-            currentUserGameData.score = newScore;
+            Debug.Log("Add Score 111");
+            currentUserGameData.score += score;
             OnCoinEarned(currentUserGameData.score);
             SaveUserGameData();
         }
+    }
+
+    public void ReduceScore(int score)
+    {
+
+        Debug.Log("@@@@@@@@ REDUCE : " + score);
+        if (currentUserGameData != null)
+        {
+            Debug.Log("@@@@@@@@ REDUCE 2: " + score);
+
+            currentUserGameData.score -= score;
+            OnCoinEarned(currentUserGameData.score);
+            SaveUserGameData();
+        }
+    }
+
+    public void SaveCustomRommData(List<PlacedObjectData> placeableObjectsParams)
+    {
+        currentUserGameData.placedObjects = placeableObjectsParams.ToArray();
+        SaveUserGameData();
     }
 
 
@@ -389,9 +503,44 @@ public class GameManager : MonoBehaviour
         PlayerPrefs.SetInt(prefix + "Level", currentUserGameData.level);
         PlayerPrefs.SetInt(prefix + "Score", currentUserGameData.score);
         PlayerPrefs.SetInt(prefix + "HasData", 1);
+
+        if (currentUserGameData.placedObjects != null)
+        {
+            string resultPlaced = JsonUtility.ToJson(new Serializable<PlacedObjectData[]>(currentUserGameData.placedObjects));
+            PlayerPrefs.SetString(prefix + "PlacedObjects", resultPlaced);
+        }
+
+
+
         string learnedJson = JsonUtility.ToJson(new Serializable<List<string>>(currentUserGameData.learnedCharacters));
         PlayerPrefs.SetString(prefix + "LearnedCharacters", learnedJson);
         PlayerPrefs.Save();
+
+        if (PlayerPrefs.HasKey(prefix + "PlacedObjects"))
+        {
+
+            string dataObjectCustomRoom = PlayerPrefs.GetString(prefix + "PlacedObjects", "");
+            PlacedObjectsWrapper dataObjectCustomRoomWrapper = JsonUtility.FromJson<PlacedObjectsWrapper>(dataObjectCustomRoom);
+            var dataresult = dataObjectCustomRoomWrapper.placedObjects;
+
+            if (dataresult != null)
+            {
+                Debug.Log("User result : " + dataresult.Count());
+            }
+            else
+            {
+                Debug.Log("User result : Null");
+            }
+
+        }
+        if (currentUserGameData.placedObjects != null)
+        {
+            Debug.Log("User PLACED %%%%%%%% : " + currentUserGameData.placedObjects.Count());
+        }
+        else
+        {
+            Debug.Log("User PLACED %%%%%%%% : NULL");
+        }
 
         Debug.Log($"Updated slot {currentSelectedSlotGame}: {currentUserGameData.playerName}");
     }
@@ -400,12 +549,26 @@ public class GameManager : MonoBehaviour
 
     void InitializeUserGameData()
     {
+        SetMockGameManagerAndUserData();
         for (int i = 0; i < MAX_SAVE_SLOTS; i++)
         {
             UserGameData userGameData = LoadUserGameData(i);
             listUserGameData.Add(userGameData);
         }
     }
+
+    public void ReinizializeData()
+    {
+
+        listUserGameData.Clear();
+        Debug.Log("LIHAT 22");
+        for (int i = 0; i < MAX_SAVE_SLOTS; i++)
+        {
+            UserGameData userGameData = LoadUserGameData(i);
+            listUserGameData.Add(userGameData);
+        }
+    }
+
 
     void InitializeHangulData()
     {
@@ -414,6 +577,50 @@ public class GameManager : MonoBehaviour
         // hanguelManager.LoadHangulData("HangulJsonDatabaseSesi2");
         // CreateBasicVowelData();
         // CreateBasilKonsonanData();
+    }
+
+    public static string GetDisplaySceneName(string scene)
+    {
+        var map = new Dictionary<string, string>
+    {
+        { "HistoryHangulExplanationScene", "History Scene" },
+        { "QuizScene", "Quiz Scene" },
+        { "RuangSesi2", "Ruang Sesi 2" },
+        { "RuangSesi3", "Ruang Sesi 3" },
+        { "RuangSesi4", "Ruang Sesi 4" },
+        { "RuangSesi5", "Ruang Sesi 5" },
+        { "RuangSesi6", "Ruang Sesi 6" }
+    };
+
+        return map.TryGetValue(scene, out var displayName)
+            ? displayName
+            : scene; // fallback to original if not found
+    }
+
+    public PlacedObjectData[] GetMockData()
+    {
+        PlacedObjectData mockData = new PlacedObjectData();
+
+        // Store object info
+        mockData.objectName = "Pot1";
+
+        // Position
+        mockData.posX = 2.5f;
+        mockData.posY = 0.1f;
+        mockData.posZ = -1.2f;
+
+        // Rotation (45 degrees on Y-axis)
+        mockData.rotX = 0f;
+        mockData.rotY = 0.3826834f;
+        mockData.rotZ = 0f;
+        mockData.rotW = 0.9238795f;
+
+        // Scale
+        mockData.scaleX = 1.0f;
+        mockData.scaleY = 1.0f;
+        mockData.scaleZ = 1.0f;
+
+        return new PlacedObjectData[] { mockData };
     }
 
 
@@ -683,6 +890,8 @@ public class UserGameData
     public int level;
     public int score;
 
+    public PlacedObjectData[] placedObjects;
+
     public List<string> learnedCharacters = new List<string>();
 
     public bool hasData;
@@ -727,4 +936,10 @@ public class Serializable<T>
 {
     public T target;
     public Serializable(T target) { this.target = target; }
+}
+
+
+public class PlacedObjectsWrapper
+{
+    public PlacedObjectData[] placedObjects;
 }
