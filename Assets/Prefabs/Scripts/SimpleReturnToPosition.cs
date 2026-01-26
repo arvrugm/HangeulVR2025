@@ -6,7 +6,7 @@ public class SimpleReturnToPosition : MonoBehaviour
 {
     private Vector3 initialPosition;
     private Quaternion initialRotation;
-    private XRGrabInteractable grabInteractable;
+    private UnityEngine.XR.Interaction.Toolkit.Interactables.XRGrabInteractable grabInteractable;
 
     void Start()
     {
@@ -15,7 +15,7 @@ public class SimpleReturnToPosition : MonoBehaviour
         initialRotation = transform.rotation;
 
         // Get grab component
-        grabInteractable = GetComponent<XRGrabInteractable>();
+        grabInteractable = GetComponent<UnityEngine.XR.Interaction.Toolkit.Interactables.XRGrabInteractable>();
         grabInteractable.selectExited.AddListener(OnReleased);
     }
 
@@ -35,7 +35,7 @@ public class SimpleReturnToPosition : MonoBehaviour
         transform.rotation = initialRotation;
 
         // Stop movement
-        GetComponent<Rigidbody>().velocity = Vector3.zero;
+        GetComponent<Rigidbody>().linearVelocity = Vector3.zero;
         GetComponent<Rigidbody>().angularVelocity = Vector3.zero;
     }
 }

@@ -100,7 +100,7 @@ public class PersistentXRManager : MonoBehaviour
     private void SetupInteractablesInScene()
     {
         // Find all interactables that need the manager
-        var interactables = FindObjectsOfType<XRBaseInteractable>();
+        var interactables = FindObjectsOfType<UnityEngine.XR.Interaction.Toolkit.Interactables.XRBaseInteractable>();
 
         foreach (var interactable in interactables)
         {
@@ -111,7 +111,7 @@ public class PersistentXRManager : MonoBehaviour
         }
 
         // Find all interactors that need the manager
-        var interactors = FindObjectsOfType<XRBaseInteractor>();
+        var interactors = FindObjectsOfType<UnityEngine.XR.Interaction.Toolkit.Interactors.XRBaseInteractor>();
 
         foreach (var interactor in interactors)
         {

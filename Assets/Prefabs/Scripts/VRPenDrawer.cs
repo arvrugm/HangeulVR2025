@@ -5,17 +5,17 @@ using System; // For Action events
 public class VRPenDrawer : MonoBehaviour
 {
 
-    private XRGrabInteractable grabInteractable;
+    private UnityEngine.XR.Interaction.Toolkit.Interactables.XRGrabInteractable grabInteractable;
     private Rigidbody rb;
-    private XRBaseInteractor currentInteractor;
+    private UnityEngine.XR.Interaction.Toolkit.Interactors.XRBaseInteractor currentInteractor;
     private bool isGrabbed = false;
 
     // Store original movement type
-    private XRBaseInteractable.MovementType originalMovementType;
+    private UnityEngine.XR.Interaction.Toolkit.Interactables.XRBaseInteractable.MovementType originalMovementType;
 
     void Start()
     {
-        grabInteractable = GetComponent<XRGrabInteractable>();
+        grabInteractable = GetComponent<UnityEngine.XR.Interaction.Toolkit.Interactables.XRGrabInteractable>();
         rb = GetComponent<Rigidbody>();
         originalMovementType = grabInteractable.movementType;
 
@@ -26,10 +26,10 @@ public class VRPenDrawer : MonoBehaviour
     void OnGrabbed(SelectEnterEventArgs args)
     {
         isGrabbed = true;
-        currentInteractor = (XRBaseInteractor)args.interactorObject;
+        currentInteractor = (UnityEngine.XR.Interaction.Toolkit.Interactors.XRBaseInteractor)args.interactorObject;
 
         // Disable XR Grab movement, we'll handle it manually
-        grabInteractable.movementType = XRBaseInteractable.MovementType.Kinematic;
+        grabInteractable.movementType = UnityEngine.XR.Interaction.Toolkit.Interactables.XRBaseInteractable.MovementType.Kinematic;
         rb.isKinematic = false; // Keep physics active for collisions
     }
 

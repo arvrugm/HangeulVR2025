@@ -17,13 +17,13 @@ public class PencilStopandStick : MonoBehaviour
     private Vector3 collisionPoint;      // Where we're touching the whiteboard
     private Vector3 collisionNormal;     // Direction of the whiteboard surface
     private Rigidbody rb;                // Pencil's rigidbody
-    private XRGrabInteractable grabInteractable; // XR grab component
+    private UnityEngine.XR.Interaction.Toolkit.Interactables.XRGrabInteractable grabInteractable; // XR grab component
     private bool isBeingHeld = false;    // Is the pencil being held?
 
     void Start()
     {
         rb = GetComponent<Rigidbody>();
-        grabInteractable = GetComponent<XRGrabInteractable>();
+        grabInteractable = GetComponent<UnityEngine.XR.Interaction.Toolkit.Interactables.XRGrabInteractable>();
 
         if (grabInteractable != null)
         {
@@ -118,8 +118,8 @@ public class PencilStopandStick : MonoBehaviour
                 if (rb != null)
                 {
                     // Only cancel velocity in the direction of the normal
-                    Vector3 velocityIntoBoard = Vector3.Project(rb.velocity, collisionNormal);
-                    rb.velocity -= velocityIntoBoard;
+                    Vector3 velocityIntoBoard = Vector3.Project(rb.linearVelocity, collisionNormal);
+                    rb.linearVelocity -= velocityIntoBoard;
                 }
             }
 
